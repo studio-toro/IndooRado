@@ -134,13 +134,19 @@ export function makeSpectators(world, R, mat) {
   im.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(list.length * 3), 3);
   const c3 = new THREE.Color();
   list.forEach((p, i) => { const x = R.xAt(p.d), z = R.zAt(p.d), h = R.headAt(p.d), px = x + Math.cos(h) * p.lat, pz = z + Math.sin(h) * p.lat; p.pos = new THREE.Vector3(px, R.heightAt(px, pz), pz); p.ph = Math.random() * 6; m4.makeTranslation(p.pos.x, p.pos.y, p.pos.z); im.setMatrixAt(i, m4); im.setColorAt(i, c3.set(cols[i % cols.length])); });
-  im.castShadow = true; world.scene.add(im);
-  return { im, list };
+  im.castShadow = true; im.frustumCulled = false; world.scene.add(im);
+  return { im, list, loop: R.loop ? R.total : 0, col: im.instanceColor.array.slice(), at: null, vis: [] };
 }
 export function updateSpectators(SP, d, t, k = 0) {
   if (!SP) return;
-  const m4 = new THREE.Matrix4(); let dirty = false;
-  for (const [i, p] of SP.list.entries()) {
+  const m4 = SP.m4 ||= new THREE.Matrix4(); let dirty = false;
+  // Nur die Zuschauer der nächsten 500 m stehen in den Daten für die Grafikkarte (alle 10 m neu ausgewählt), nicht die der ganzen Strecke
+  if (SP.at == null || Math.abs(SP.at - d) > 10) {
+    SP.at = d; SP.vis.length = 0; const C = SP.im.instanceColor;
+    SP.list.forEach((p, i) => { let g = Math.abs(p.d - d); if (SP.loop) g = Math.min(g, SP.loop - g); if (g > 500) { p.j = 0; return; } const n = SP.vis.push(p) - 1; m4.makeTranslation(p.pos.x, p.pos.y + (p.j || 0), p.pos.z); SP.im.setMatrixAt(n, m4); C.array.set(SP.col.subarray(i * 3, i * 3 + 3), n * 3); });
+    SP.im.count = SP.vis.length; SP.im.visible = SP.vis.length > 0; C.needsUpdate = true; dirty = true;
+  }
+  for (let i = 0; i < SP.vis.length; i++) { const p = SP.vis[i];
     const near = Math.abs(p.d - d) < 45 + k * 25, j = near ? Math.abs(Math.sin(t * (7 + k * 4) + p.ph)) * (.35 + k * .45) : 0; // mehr Watt → höhere Sprünge
     if (!near && !p.j) continue;
     p.j = j; m4.makeTranslation(p.pos.x, p.pos.y + j, p.pos.z); SP.im.setMatrixAt(i, m4); dirty = true;

@@ -90,16 +90,17 @@ function swirlTex() {
 export function buildThemeExtras(world, R, H) {
   const th = R.theme, scene = world.scene, X = { t: 0, walkers: [], ptero: [], fish: null, jelly: [], smoke: [] };
   const up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), m4 = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1);
+  const keep = (im, max) => { scene.add(im); world.cull?.adopt(im, { max }); }; // Feststehendes nur zeichnen, wenn es im Bild liegt (worldcull.js), nicht die ganze Strecke auf einmal
 
   if (th.dinos) {
     const r = rng(71), sg = sauropodGeo(H), tg = trexGeo(H);
     const n = Math.min(40, Math.floor(R.total / 380)), im = new THREE.InstancedMesh(sg, world.vcMat, n); let k = 0;
     for (let i = 0; i < n; i++) { const d = r() * R.total, p = beside(R, d, (r() < .5 ? -1 : 1) * (35 + r() * 120), -.2); q.setFromAxisAngle(up, r() * 6.28); const s = .8 + r() * .6; m4.compose(p, q, new THREE.Vector3(s, s, s)); im.setMatrixAt(k++, m4); }
-    im.count = k; im.castShadow = true; scene.add(im);
+    im.count = k; im.castShadow = true; keep(im);
     // T-Rex direkt am Wegesrand, schaut auf die Straße
     const nt = Math.max(2, Math.floor(R.total / 2500)), it = new THREE.InstancedMesh(tg, world.vcMat, nt);
     for (let i = 0; i < nt; i++) { const d = (i + .5) / nt * R.total, side = i % 2 ? 1 : -1, p = beside(R, d, side * (R.roadW / 2 + 9), -.1); q.setFromAxisAngle(up, -R.headAt(d) + (side > 0 ? -Math.PI / 2 : Math.PI / 2)); m4.compose(p, q, one); it.setMatrixAt(i, m4); }
-    it.castShadow = true; scene.add(it);
+    it.castShadow = true; keep(it);
     // Einige Langhälse wandern neben der Straße mit
     for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(sg, world.vcMat); m.castShadow = true; scene.add(m); X.walkers.push({ m, d: R.total * (i + .2) / 4, off: (i % 2 ? 1 : -1) * (22 + i * 6), v: .9 + r() * .5 }); }
     // Flugsaurier kreisen
@@ -117,7 +118,7 @@ export function buildThemeExtras(world, R, H) {
     for (const [geo, n, near] of [[gg, Math.min(40, Math.floor(R.total / 500)), 18], [eg, Math.min(24, Math.floor(R.total / 900)), 35]]) {
       const im = new THREE.InstancedMesh(geo, world.vcMat, n);
       for (let i = 0; i < n; i++) { const d = r() * R.total, p = beside(R, d, (r() < .5 ? -1 : 1) * (near + r() * 110), -.1); q.setFromAxisAngle(up, r() * 6.28); const sc = .85 + r() * .3; m4.compose(p, q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(i, m4); }
-      im.castShadow = true; scene.add(im);
+      im.castShadow = true; keep(im);
     }
     // Ein paar Giraffen laufen gemächlich neben der Piste mit
     for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(gg, world.vcMat); m.castShadow = true; scene.add(m); X.walkers.push({ m, d: R.total * (i + .4) / 3, off: (i % 2 ? 1 : -1) * (16 + i * 5), v: 1.1 + r() * .4 }); }
@@ -129,7 +130,7 @@ export function buildThemeExtras(world, R, H) {
     const dots = []; for (let i = 0; i < 14; i++) { const a = i * 2.4, rr = 1 + (i % 3) * 1.05, yy = 5.8 + Math.sqrt(Math.max(0, 16 - rr * rr)) * .62; dots.push(H.colored(new THREE.SphereGeometry(.42, 8, 6).scale(1, .45, 1).translate(Math.cos(a) * rr, yy, Math.sin(a) * rr), '#ffffff')); }
     const g = H.merge([stem, cap, ...dots]), n = Math.min(260, Math.floor(R.total / 35)), im = new THREE.InstancedMesh(g, world.vcMat, n);
     for (let i = 0; i < n; i++) { const d = r() * R.total, p = beside(R, d, (r() < .5 ? -1 : 1) * (R.roadW / 2 + 5 + r() * 35), -.1); q.setFromAxisAngle(up, r() * 6.28); const sc = 1 + r() * 1.6; m4.compose(p, q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(i, m4); }
-    im.castShadow = true; scene.add(im);
+    im.castShadow = true; keep(im);
   }
   if (th.landmark === 'fuji') {
     const d = R.total * .4, p = beside(R, d, -1600), base = p.y - 30;
@@ -149,7 +150,7 @@ export function buildThemeExtras(world, R, H) {
   if (th.candy) {
     const r = rng(42), cg = caneGeo(H), n = Math.floor(R.total / 30), im = new THREE.InstancedMesh(cg, world.vcMat, n * 2); let k = 0;
     for (let i = 0; i < n; i++) { const d = i * 30 + 10; if (R.tunnelAt?.(d, 10)) continue; for (const side of [-1, 1]) { const p = beside(R, d, side * (R.roadW / 2 + 1.6), -.05); q.setFromAxisAngle(up, -R.headAt(d) + (side > 0 ? Math.PI : 0)); m4.compose(p, q, one); im.setMatrixAt(k++, m4); } }
-    im.count = k; im.castShadow = true; scene.add(im);
+    im.count = k; im.castShadow = true; keep(im, 900);
     // Riesenlollis
     const lm = new THREE.MeshLambertMaterial({ map: swirlTex() }), sm = new THREE.MeshLambertMaterial({ color: 0xffffff });
     for (let i = 0; i < Math.min(14, R.total / 700); i++) { const d = r() * R.total, p = beside(R, d, (r() < .5 ? -1 : 1) * (14 + r() * 40)), hgt = 6 + r() * 6, g = new THREE.Group();
@@ -159,7 +160,7 @@ export function buildThemeExtras(world, R, H) {
   if (th.crystals) {
     const r = rng(17), n = Math.floor(R.total / 22), im = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0).scale(.6, 2, .6), new THREE.MeshBasicMaterial({ color: 0xffffff }), n), cs = ['#7af7ff', '#ff6af0', '#a98bff', '#6affb4'].map(col);
     for (let i = 0; i < n; i++) { const d = r() * R.total, p = beside(R, d, (r() < .5 ? -1 : 1) * (6 + r() * 70), .5); q.setFromAxisAngle(new THREE.Vector3(r() - .5, 3, r() - .5).normalize(), r() * 6); const s = .5 + r() * 2.5; m4.compose(p, q, new THREE.Vector3(s, s, s)); im.setMatrixAt(i, m4); im.setColorAt(i, cs[i % 4]); }
-    scene.add(im);
+    keep(im);
   }
   return X;
 }

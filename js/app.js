@@ -198,6 +198,8 @@ setInterval(() => document.hidden || msgUpd(true), 15e3);
 setInterval(() => { if (document.hidden && profile.reminders === true && profile.notif?.msg !== false) msgUpd(true); }, 60e3); // im Hintergrund für Benachrichtigungen
 bus.on('online', () => setTimeout(() => msgUpd(true), 500)); bus.on('inbox', () => msgUpd(true));
 async function route() {
+  // Gleich zu Beginn, vor jedem Warten: Sonst überholt ein älterer Seitenwechsel den neueren. Langsame Seiten prüfen damit, ob sie noch angezeigt werden sollen
+  const tok = window.__routeTok = (window.__routeTok || 0) + 1, stale = () => tok !== window.__routeTok;
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query] = raw.split('?');
   const [key, ...params] = path.split('/');
@@ -212,13 +214,14 @@ async function route() {
     await window.__gymUpd?.();
     // Gespeichertes Profil sagt „nein“? Erst das frische Profil vom Server abwarten, bevor wir wegschicken
     if (!document.documentElement.classList.contains('gymok') && O.loggedIn() && !O.online.profileFresh) { try { await O.withTimeout(O.refreshProfile(), 8000); } catch (e) { } await window.__gymUpd?.(); }
+    if (stale()) return;
     if (!document.documentElement.classList.contains('gymok')) { toast('🏋️ Der Gym-Begleiter ist noch nicht für dein Konto freigeschaltet', 4000); history.replaceState(null, '', '#/'); k = wantsPhoneView() ? 'companion' : ''; }
   }
   // Handy-Ansicht: die Startseite ist dann die kompakte Ansicht (umschalten unter Einstellungen › App)
   if (k === '' && wantsPhoneView()) k = 'companion';
   // Laufende Fahrt beim Verlassen nicht verwerfen, sondern pausiert im Hintergrund parken
   let parked = false;
-  if (currentKey === 'ride' && k !== 'ride') { const ride = await rideMod(); if (ride.isRiding()) { ride.park(); parked = true; } }
+  if (currentKey === 'ride' && k !== 'ride') { const ride = await rideMod(); if (stale()) return; if (ride.isRiding()) { ride.park(); parked = true; } }
   if (!parked) { try { current?.leave?.(); } catch (e) { console.error(e); } }
   resumeBar(k);
   document.body.dataset.page = k || 'start';
@@ -229,15 +232,14 @@ async function route() {
   const sub = $('#subnav');
   sub.hidden = !grp?.tabs || k === 'ride';
   sub.innerHTML = grp?.tabs ? grp.tabs.map(([t, l]) => `<a href="#/${t}" class="${t === k ? 'on' : ''}${t === 'admin' ? ' admintab' : ''}">${l}</a>`).join('') : '';
-  window.__routeTok = (window.__routeTok || 0) + 1; // langsame Seiten prüfen damit, ob sie noch angezeigt werden sollen
   const el = $('#view'); el.innerHTML = '<div class="pageload"><div class="spinner"></div></div>';
   el.onclick = el.onchange = el.oninput = el.ondragover = el.ondrop = null;
   window.scrollTo(0, 0);
   try {
-    const mod = await PAGES[k]();
+    const mod = await PAGES[k](); if (stale()) return; // schon weitergeklickt, während die Seite noch geladen wurde: nicht mehr einsetzen
     current = mod; currentKey = k;
     el.innerHTML = '';
-    await mod.render(el, params.map(decodeURIComponent), query);
+    await mod.render(el, params.map(decodeURIComponent), query); if (stale()) return;
     // Einstellungen: Karten aufklappbar, seltene Bereiche anfangs eingeklappt
     if (['profile', 'ridesettings', 'notify', 'appsettings', 'devices'].includes(k)) import('./fold.js').then(F => {
       const page = k === 'ridesettings' && jump ? 'sound' : k, run = () => { if (currentKey !== k) return; if (k === 'ridesettings') { F.foldCards(el.children[0] || el, 'ridesettings'); F.foldCards(el.children[1] || el, 'sound'); } else if (k === 'appsettings') { F.foldCards(el.children[0] || el, 'appsettings'); F.foldCards(el.children[1] || el, 'connect'); } else F.foldCards(el, page); };
@@ -251,6 +253,7 @@ async function route() {
     if (k === 'lobby') announce(el);
     if (k === '' || k === 'companion') newsBar(el);
   } catch (e) {
+    if (stale()) return console.warn('Seite verlassen', e); // Fehler einer schon verlassenen Seite nicht in die neue schreiben
     console.error(e);
     // Nach einem Update können kurz alte und neue Dateien gemischt im Browser liegen: einmal frisch laden
     if (/is not a function|does not provide an export|Failed to fetch dynamically imported module|Importing a module script failed/.test(String(e)) && !sessionStorage.getItem('vvReloaded')) {

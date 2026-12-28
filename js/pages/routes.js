@@ -4,7 +4,7 @@ import { sel, saveSel, progress } from '../state.js';
 import { listRoutes, quickStats, parseGpx, saveRoute, deleteRoute, getRoute, THEMES, loadDem } from '../routes.js';
 import { profileChart, trackMap } from '../charts.js';
 import { routeMapSvg, routeSvg } from './start.js';
-import { routePreview, cachedPreview } from '../preview.js';
+import { routePreview, cachedPreview, shippedUrl } from '../preview.js';
 import { GROUP_OF, CATS, catOf } from '../routegroups.js';
 import { connected as stravaConnected, listRoutes as listStravaRoutes, routeGpx } from '../strava.js';
 
@@ -127,6 +127,10 @@ async function renderPage(el, [rid]) {
     for (const a of el.querySelectorAll('.ritem[data-id]')) {
       if (tok !== window.__routeTok) return;
       const r = routes.find(x => x.id === a.dataset.id); if (!r || a.querySelector('.rthumb img')) continue;
+      const box = a.querySelector('.rthumb');
+      if (shippedUrl(r)) { // liegt fertig bei: erst laden, wenn der Eintrag in Sicht kommt
+        const old = box.innerHTML, i = Object.assign(new Image(), { loading: 'lazy', decoding: 'async', alt: '', src: shippedUrl(r) }); i.onerror = () => box.innerHTML = old; box.replaceChildren(i); continue;
+      }
       let url = await cachedPreview(r);
       if (!url) { await new Promise(f => (window.requestIdleCallback || setTimeout)(f, { timeout: 1500 })); if (tok !== window.__routeTok) return; url = await routePreview(r); }
       if (url && tok === window.__routeTok) a.querySelector('.rthumb').innerHTML = `<img src="${url}" alt="">`;

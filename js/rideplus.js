@@ -156,7 +156,7 @@ export function plusHud(S, p3, c) {
   // Ring
   if (S.ringArc) {
     $('#prVal', el).setAttribute('d', f > .01 ? S.ringArc(0, Math.min(f, 1.6)) : 'M0,0'); $('#prVal', el).setAttribute('stroke', col);
-    $('#hPw', el).style.color = col; $('#prZ', el).textContent = 'Z' + ([.55, .75, .9, 1.05, 1.2, 1.5].filter(z => f >= z).length + 1) + ' · ' + Math.round(f * 100) + ' % FTP';
+    $('#hPw', el).style.color = col; { const z = $('#prZ', el), v = 'Z' + ([.55, .75, .9, 1.05, 1.2, 1.5].filter(z => f >= z).length + 1) + ' · ' + Math.round(f * 100) + ' % FTP'; if (z._t !== v) z.textContent = z._t = v; }
     const t = $('#prTgt', el);
     if (S.target != null) { const [x1, y1] = S.ringPt(S.target / ftp), [cx, cy] = [60, 60], k = 1.22; t.setAttribute('x1', x1); t.setAttribute('y1', y1); t.setAttribute('x2', cx + (x1 - cx) * k); t.setAttribute('y2', cy + (y1 - cy) * k); t.style.display = ''; } else t.style.display = 'none';
   }

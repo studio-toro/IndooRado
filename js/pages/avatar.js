@@ -42,7 +42,7 @@ export async function render(el) {
       <div class="card form" id="petCard">${petHtml()}</div>
       <div class="card form"><h2>Trikot</h2>${unlockRow('jersey', 'Grundfarbe')}${chips('pattern')}${colorRow('jersey2', 'Musterfarbe', NEUTRAL, av.jersey2)}${colorRow('shorts', 'Hose', NEUTRAL, av.shorts)}</div>
       <div class="card form"><h2>Kopf</h2>${chips('helmetStyle')}${unlockRow('helmet', 'Helmfarbe')}${chips('glasses')}${colorRow('lens', 'Glasfarbe', ['#20262c', '#3fa7f5', '#ff6a3d', '#f5c542', '#ff4fa3', '#4fd18b'], av.lens)}
-        <div class="f">Hautton<div class="swatches" data-k="skin">${SKINS.map(c => `<button style="background:${c}" data-c="${c}" aria-pressed="${profile.skin === c}"></button>`).join('')}</div></div>
+        <div class="f">Hautton<div class="swatches" data-k="skin">${SKINS.map((c, i) => `<button style="background:${c}" data-c="${c}" aria-pressed="${profile.skin === c}" aria-label="Hautton ${i + 1}"></button>`).join('')}</div></div>
         ${colorRow('hair', 'Haare und Bart', HAIR, av.hair)}<div class="row">${sw('beard', 'Bart')}${sw('ponytail', 'Zopf')}</div></div>
       <div class="card form"><h2>Rad und Zubehör</h2>${unlockRow('bikeColor', 'Rahmen')}${colorRow('socks', 'Socken', NEUTRAL, av.socks)}${colorRow('shoes', 'Schuhe', NEUTRAL, av.shoes)}
         <div class="row">${sw('bottle', 'Trinkflasche')}</div>${colorRow('bottleColor', 'Flasche', NEUTRAL, av.bottleColor)}
