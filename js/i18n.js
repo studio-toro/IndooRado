@@ -39,7 +39,7 @@ function pattern(s) {
   PAT ||= [...D].filter(([k]) => k.includes('§')).map(([k, v]) => [new RegExp('^' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/#/g, '(\\d+(?:[.,]\\d+)?)').replace(/§/g, '((?:(?! · ).)+?)') + '$', 'u'), k.match(/[#§]/g), v]).sort((a, b) => b[2].length - a[2].length);
   for (const [re, kinds, v] of PAT) {
     const m = s.match(re); if (!m) continue; const got = { '#': [], '§': [] };
-    kinds.forEach((c, i) => got[c].push(c === '§' ? m[i + 1].split(', ').map(x => core(x) ?? x).join(', ') : m[i + 1]));
+    kinds.forEach((c, i) => got[c].push(c === '§' ? core(m[i + 1]) ?? m[i + 1].split(', ').map(x => core(x) ?? x).join(', ') : m[i + 1]));
     return v.replace(/[#§]/g, c => got[c].shift() ?? c);
   }
   return null;
@@ -57,8 +57,13 @@ export function tr(s) {
   if (cache.has(t)) { const v = cache.get(t); return v === t ? s : s.replace(t, v); }
   let v = core(t);
   if (v == null && t.length < 400) { // Teile einzeln übersetzen
-    const parts = t.split(/( · | – | — |: |, | \/ | \| |\(|\)|\n)/); let hit = false;
-    if (parts.length > 1) { v = parts.map(p => { if (!/\p{L}{2}/u.test(p)) return p; const x = core(p.trim()); if (x == null) { MISS?.add(p.trim()); return p; } hit = true; return p.replace(p.trim(), x); }).join(''); if (!hit) v = null; }
+    // Erst nur an „ · “ trennen, damit ganze Namen mit Komma oder Doppelpunkt gefunden werden, dann feiner
+    let hit = false; const piece = (p, fine) => {
+      if (!/\p{L}{2}/u.test(p)) return p; const x = core(p.trim()); if (x != null) { hit = true; return p.replace(p.trim(), () => x); }
+      const q = fine ? p.split(/( – | — |: |, | \/ | \| |\(|\)|\n)/) : [p]; if (q.length > 1) return q.map(y => piece(y, false)).join('');
+      MISS?.add(p.trim()); return p;
+    };
+    v = t.split(/( · )/).map(p => piece(p, true)).join(''); if (!hit) v = null;
   }
   if (v == null) MISS?.add(t);
   v ??= t; if (cache.size > 5000) cache.clear(); cache.set(t, v);
@@ -73,6 +78,7 @@ function node(n) {
   if (n.nodeType === 3) { const p = n.parentElement; if (!p || p.closest(SKIP)) return; const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
   if (n.nodeType !== 1 || n.closest(SKIP)) return;
   for (const a of ATTRS) { const o = n.getAttribute(a); if (o) { const v = tr(o); if (v !== o) n.setAttribute(a, v); } }
+  for (const x of n.querySelectorAll('textarea[placeholder]')) { const v = tr(x.placeholder); if (v !== x.placeholder) x.placeholder = v; } // Inhalt bleibt unberührt, nur der Hinweis
   if (n.tagName === 'INPUT' && (n.type === 'button' || n.type === 'submit') && n.value) { const v = tr(n.value); if (v !== n.value) n.value = v; }
   const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: x => x.nodeType === 1 && x.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let c;
   while ((c = w.nextNode())) {

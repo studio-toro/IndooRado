@@ -52,8 +52,7 @@ document.addEventListener('input', e => { if (e.target.id === 'gmKey') window.__
 export async function card(box) {
   const c = await cfg();
   box.innerHTML = `<h2>Garmin Connect</h2>
-    <p class="small muted">${c?.key ? '✅ Verbunden (Personal API, nur lesend).' : 'Mit deinem persönlichen Garmin-Schlüssel: Outdoor-Fahrten in den Verlauf übernehmen, HRV, Schlaf, Ruhepuls und Body Battery in der Tagesform-Abfrage anzeigen, Gewicht übernehmen.'}
-    Hochladen zu Garmin geht über diese Schnittstelle nicht – dafür in der Auswertung „Garmin Connect“ (FIT-Datei importieren).</p>
+    <p class="small muted">${c?.key ? '✅ Verbunden (Personal API, nur lesend).' : 'Mit deinem persönlichen Garmin-Schlüssel: Outdoor-Fahrten in den Verlauf übernehmen, HRV, Schlaf, Ruhepuls und Body Battery in der Tagesform-Abfrage anzeigen, Gewicht übernehmen.'} Hochladen zu Garmin geht über diese Schnittstelle nicht – dafür in der Auswertung „Garmin Connect“ (FIT-Datei importieren).</p>
     ${c?.key ? `<label class="switch"><input type="checkbox" id="gmForm" ${c.form !== false ? 'checked' : ''}><span></span> <div class="swt">Garmin-Werte in der Tagesform-Abfrage<small class="muted">HRV-Status, Schlaf, Ruhepuls und Body Battery der letzten Nacht; schlägt eine passende Tagesform vor</small></div></label>
     <label class="switch"><input type="checkbox" id="gmKg" ${c.weight ? 'checked' : ''}><span></span> <div class="swt">Gewicht aus Garmin übernehmen<small class="muted">neueste Wägung der letzten 30 Tage, beim Öffnen der App höchstens einmal am Tag</small></div></label>` : ''}
     <div class="row"><button class="btn ${c?.key ? '' : 'pri'} sm" id="gmSet">${c?.key ? 'Schlüssel ändern / trennen' : 'Mit Garmin verbinden'}</button>${c?.key ? '<button class="btn sm" id="gmTest">Heutige Werte anzeigen</button><a class="btn sm" href="#/history">Fahrten übernehmen › Verlauf</a>' : ''}</div>`;

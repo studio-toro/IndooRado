@@ -2,6 +2,7 @@
 // welche Daten online landen, Abgleich zwischen Geräten, Sicherheit und Konto löschen.
 import { $, esc, toast, dialog, bus } from '../util.js';
 import { avatarSvg } from '../components.js';
+import { tr } from '../i18n.js';
 import { profile, progress, levelOf, saveProfile } from '../state.js';
 import * as O from '../online/client.js';
 
@@ -438,7 +439,7 @@ async function renderAccount(el) {
   $('#dAcc', el).onclick = async () => {
     let t = ''; const pr = dialog({ title: 'Konto endgültig löschen?', html: '<p class="muted">Login, Profil und alle Online-Daten werden gelöscht. Das lässt sich nicht rückgängig machen. Die Daten auf diesem Gerät bleiben.</p><p class="small">Zum Bestätigen <b>LÖSCHEN</b> eintippen:</p><input class="inp" id="dConf" autocomplete="off">', buttons: [{ label: 'Abbrechen', value: null }, { label: 'Konto löschen', value: 'ok', cls: 'danger' }] });
     const i = document.getElementById('dConf'); i.focus(); i.oninput = () => t = i.value.trim();
-    if (await pr !== 'ok' || t !== 'LÖSCHEN') { if (t) toast('Abgebrochen', 2000); return; }
+    if (await pr !== 'ok' || !['LÖSCHEN', tr('LÖSCHEN')].includes(t)) { if (t) toast('Abgebrochen', 2000); return; }
     try { await OS.deleteAccount(); toast('Konto gelöscht'); setTimeout(() => { location.hash = '#/'; location.reload(); }, 800); } catch (e) { toast(e.message, 6000); }
   };
 }
