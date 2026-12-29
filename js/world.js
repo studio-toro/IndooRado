@@ -7,7 +7,7 @@ import { buildToys } from './worldtoys.js';
 import { buildNear } from './worldnear.js';
 import { Post, STYLES } from './worldpost.js';
 import { buildGrass, crown } from './worldgrass.js';
-import { Culler, tintFrom } from './worldcull.js';
+import { Culler, TinyCull, tintFrom } from './worldcull.js';
 import { bakeRider } from './riderbake.js';
 import { buildVibe } from './worldvibe.js';
 import { buildRoadFx } from './worldroad.js';
@@ -37,8 +37,10 @@ export function autoQuality() {
 const col = s => new THREE.Color(s);
 
 /* ---------- Texturen aus Canvas ---------- */
-function canvasTex(w, h, draw, repeat = true) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+// key: fertig gemalte Fläche behalten (Portal, nächste Fahrt und Vorschauen malen Straße und Gelände sonst jedes Mal neu)
+const PAINTED = new Map();
+function canvasTex(w, h, draw, repeat = true, key = null) {
+  let c = key && PAINTED.get(key); if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); if (key) PAINTED.set(key, c); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
   t.anisotropy = 8; return t;
@@ -50,7 +52,8 @@ function roadTexture() {
     // Flicken (ausgebesserte Stellen), etwas dunkler bzw. heller
     for (let i = 0; i < 7; i++) { const v = r() < .6 ? 62 : 86; x.fillStyle = `rgba(${v},${v + 2},${v + 6},.55)`; const pw = 40 + r() * 120, ph = 60 + r() * 220; x.fillRect(r() * (w - pw), r() * (h - ph), pw, ph); }
     // Körnung: feiner Grundton plus einzelne helle Splitt-Körner
-    for (let i = 0; i < 42000; i++) { const v = 55 + r() * 60 | 0; x.fillStyle = `rgba(${v},${v},${v + 4},${.22 + r() * .38})`; x.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); }
+    const GR = Array.from({ length: 480 }, (_, i) => { const v = 55 + (i >> 3); return `rgba(${v},${v},${v + 4},${(.245 + (i & 7) * .0475).toFixed(3)})`; }); // 60 Helligkeiten × 8 Deckungen statt 42.000 neuer Farbangaben
+    for (let i = 0; i < 42000; i++) { x.fillStyle = GR[(r() * 60 | 0) * 8 + (r() * 8 | 0)]; x.fillRect(r() * w, r() * h, 1 + r() * 1.6, 1 + r() * 1.6); }
     for (let i = 0; i < 2600; i++) { const v = 140 + r() * 70 | 0; x.fillStyle = `rgba(${v},${v},${v - 6},${.35 + r() * .4})`; x.fillRect(r() * w, r() * h, 1.2, 1.2); }
     // feine Risse
     x.strokeStyle = 'rgba(28,30,34,.55)'; x.lineWidth = 1.2;
@@ -59,7 +62,7 @@ function roadTexture() {
     for (const u of [.25, .75]) { const g = x.createLinearGradient(w * (u - .12), 0, w * (u + .12), 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(20,22,26,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(w * (u - .12), 0, w * .24, h); }
     x.fillStyle = '#eceff1'; x.fillRect(w * .03, 0, w * .022, h); x.fillRect(w * .948, 0, w * .022, h);
     x.fillRect(w * .493, 0, w * .016, h * .375);
-  });
+  }, true, 'road');
 }
 // Wege abseits der Straße: Schotter, Feldweg, Waldpfad, Mondstaub (ohne Markierungen)
 export function pathTexture(kind) {
@@ -77,14 +80,14 @@ export function pathTexture(kind) {
     // Hallenboden: Gummi mit Neon-Randstreifen und Pfeilen
     if (kind === 'gym') { x.fillStyle = '#ff3fd0'; x.fillRect(0, 0, 10, h); x.fillStyle = '#3fd6ff'; x.fillRect(w - 10, 0, 10, h); x.strokeStyle = 'rgba(255,230,63,.75)'; x.lineWidth = 10; for (let y = 40; y < h; y += 128) { x.beginPath(); x.moveTo(w * .3, y + 40); x.lineTo(w / 2, y); x.lineTo(w * .7, y + 40); x.stroke(); } }
     if (kind === 'moon') { for (let i = 0; i < 40; i++) { const cx = r() * w, cy = r() * h, rr = 4 + r() * 14; x.strokeStyle = 'rgba(60,62,66,.5)'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, rr, 0, 7); x.stroke(); } }
-  });
+  }, true, 'path-' + kind);
 }
 function grassTexture() {
   return canvasTex(256, 256, (x, w, h) => {
     x.fillStyle = '#808080'; x.fillRect(0, 0, w, h);
     const r = rng(7);
     for (let i = 0; i < 6000; i++) { const v = 100 + r() * 70 | 0; x.fillStyle = `rgba(${v},${v},${v},.5)`; x.fillRect(r() * w, r() * h, 1, 2 + r() * 3); }
-  });
+  }, true, 'grass');
 }
 function labelTex(text, opt = {}) {
   const w = opt.w || 256, h = opt.h || 128;
@@ -515,7 +518,7 @@ export class World {
   // Shader vorab übersetzen (parallel im Treiber), damit das erste Bild nicht hängt. Bis dahin wird nicht gezeichnet.
   async warm(ms = 8000) {
     const r = this.renderer; this.hold = true;
-    try { r.setRenderTarget(this.post?.rt || null); const L = [r.compileAsync(this.scene, this.camera)]; r.setRenderTarget(null); if (this.post) L.push(...this.post.warm()); await Promise.race([Promise.all(L), new Promise(f => setTimeout(f, ms))]); } catch (e) { console.warn('Shader vorab', e); try { r.setRenderTarget(null); } catch (x) { } }
+    try { r.setRenderTarget(this.post?.rt || null); const L = [r.compileAsync(this.scene, this.camera)]; r.setRenderTarget(null); if (this.post) L.push(...this.post.warm()); this.warming = Promise.all(L).catch(() => { }).then(() => { this.warming = null; }); await Promise.race([this.warming, new Promise(f => setTimeout(f, ms))]); } catch (e) { console.warn('Shader vorab', e); try { r.setRenderTarget(null); } catch (x) { } }
     this.hold = false; this.pfT = 0;
   }
   // Dynamische Auflösung: bei Rucklern Pixeldichte senken, bei Luft vorsichtig wieder anheben. Ob Luft ist, zeigt nur ein Versuch:
@@ -554,6 +557,7 @@ export class World {
   draw1(dt, sprint) {
     if (this.loadOn && (this.shN = (this.shN || 0) + 1) % 2) this.renderer.shadowMap.needsUpdate = true;
     this.cull.update(this.camera, this.rider.root.position, this.sunDir); // auch für Fotos mit eigener Kamera
+    (this.tiny ||= new TinyCull(this.scene)).update(this.camera, this.renderer.domElement.height);
     if (this.post) { try { this.post.render(this.scene, this.camera, { dt, sprint: this.fx === false ? 0 : sprint, dark: this.darkK || 0, pulse: this.fx === false ? 0 : this.beatK || 0, rays: this.fx === false ? null : this.atmos?.rays, drops: this.atmos?.drops || 0, sky: this.skyMat.uniforms, mb: this.fx === false || this.photo || this.calmMode() ? 0 : 1, rider: this.riderMid(), dof: this.dofNow(), foc: this.camera.position.distanceTo(this.rider.root.position), flow: this.flowK || 0 }); return; } catch (e) { console.warn('Nachbearbeitung aus', e); this.post.dispose?.(); this.post = null; this.skyMat.uniforms.skyA.value = 1; this.renderer.setRenderTarget(null); } }
     this.renderer.render(this.scene, this.camera);
   }
@@ -782,7 +786,7 @@ export class World {
           m4.compose(pnt, q4, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(k, m4); im.setColorAt(k, cols[i % 5]); k++;
         }
       }
-      im.count = k; if (im.instanceColor) im.instanceColor.needsUpdate = true; this.scene.add(im);
+      im.count = k; if (im.instanceColor) im.instanceColor.needsUpdate = true; this.scene.add(im); this.cull.adopt(im, { max: 700 });
     }
     R.mapMarks = []; // Wahrzeichen für die Karte (werden beim Bau gesammelt)
     // Wahrzeichen in der Ferne: steiler Felsdom im Meer (Tropen) oder Tafelberge (Wüste)
@@ -810,7 +814,7 @@ export class World {
         const d = r() * R.total, h = R.headAt(d), off = (r() < .5 ? -1 : 1) * (9 + r() * 55), x = R.xAt(d) + Math.cos(h) * off, z = R.zAt(d) + Math.sin(h) * off;
         q.setFromAxisAngle(up, r() * 6.28); m4.compose(new THREE.Vector3(x, R.heightAt(x, z) - .05, z), q, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(k++, m4); this.cows.push(d);
       }
-      im.count = k; im.castShadow = true; this.scene.add(im);
+      im.count = k; im.castShadow = true; this.scene.add(im); this.cull.adopt(im, { max: 900 });
     }
     // Mond: die Erde am Himmel
     if (R.theme.moon) {
@@ -1594,9 +1598,10 @@ export class World {
   // Alles freigeben: Geometrien, Texturen, Materialien, GPU-Kontext
   // keep: Grafikkontext behalten (Portal: die nächste Welt nutzt ihn und die schon übersetzten Shader weiter)
   dispose(keep = false) {
+    if (this.warming && !keep) { this.hold = true; this.warming.then(() => this.dispose()); return; } // Shader werden noch übersetzt: erst danach freigeben, sonst greift three.js ins Leere
     for (const c of this.chunks.values()) c.mesh.geometry.dispose();
     this.chunks.clear();
-    this.scene.traverse(o => { o.geometry?.dispose?.(); o.dispose?.(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { x.map?.dispose?.(); x.dispose?.(); }); });
+    this.scene.traverse(o => { o.geometry?.dispose?.(); o.dispose?.(); o.skeleton?.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { for (const k in x) if (x[k]?.isTexture) x[k].dispose(); for (const k in x.uniforms || {}) if (x.uniforms[k]?.value?.isTexture) x.uniforms[k].value.dispose(); x.dispose?.(); }); }); // auch Relief-, Rauheits- und Shader-Texturen, nicht nur map
     this.scene.clear();
     this.post?.dispose(); this.post = null;
     this.renderer.renderLists?.dispose?.();

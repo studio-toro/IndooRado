@@ -2,6 +2,7 @@
 import { tr } from '../i18n.js';
 import { $, esc, fmtT, fmtKm, clamp, bus, toast, dialog, fitCanvas, zoneColor, ZONES, HRZONES } from '../util.js';
 import { profile, sel, live, progress, saveSel, levelOf } from '../state.js';
+import { kv } from '../db.js';
 import { setPower, setGrade, control, trainer, status, demo, click, setDemo, trimK, resLimits, resGuess } from '../ble.js';
 import { GEARS, gearPower, integrate, steadySpeed, setSurface, setGears, gearGrade, setUpgrades, env as physEnv, crrOf } from '../physics.js';
 import { upgradeEffect as partsEffect } from '../season.js';
@@ -205,6 +206,7 @@ async function start(el) {
   const FK = !wo && profile.forks !== false && !sessionStorage.getItem('groupRide') ? await import('../worldfork.js').catch(() => null) : null;
   const forks = FK && route.id !== 'b-portal' ? FK.planForks(route) : []; route.setBranches?.(forks);
   const season = await import('../worldseason.js').then(M => { const s = M.applySeason(route, profile.seasonMode || 'auto'); return s; }).catch(e => (console.warn('Jahreszeit', e), null)); // Blüten, Laub oder Schnee je nach Datum
+  if (!canvas?.isConnected) return; // Seite schon wieder verlassen, während noch geladen wurde: nichts mehr aufbauen
   let world;
   try { world = new World(canvas, route, profile); if (forks.length) world.forks = FK.buildForks(world, forks); if (location.hostname === 'localhost') { window.__world = world; window.__ride = () => S; } /* nur für lokale Messungen */ }
   catch (e) { console.error('WebGL', e); const lt = $('#loadTxt'); if (lt) lt.textContent = 'WebGL konnte nicht gestartet werden: ' + e.message; return; }
@@ -218,6 +220,7 @@ async function start(el) {
     adapt: { on: sel.adaptive !== false, lowCad: 0, okCad: 0, cap: false, hrHigh: 0, lastAdj: -999, note: '', noteT: 0, weak: 0 },
     np: { buf: [], bs: 0, s4: 0, n: 0 }, field: [], npcOn: sel.npcs !== false, odo: 0, beamed: false, lastBeep: -1, nextDrink: (profile.drinkEvery || 15) * 60,
   };
+  const Sx = S, gone = () => S !== Sx; // Fahrt während des Ladens verlassen: leave() hat schon aufgeräumt
   setSurface(route); // Belag und Schwerkraft der Strecke
   // Wind (Einstellung, nicht bei Workouts ohne Spiel-Extras, nicht im Weltall): Richtung und Stärke je Fahrt, mit Böen
   S.windOn = profile.windPhys === true && !S.gameOff && !route.theme?.gravity && !S.group;
@@ -232,20 +235,21 @@ async function start(el) {
   dressFun(world);
   // Geist: beste bisherige Fahrt auf dieser Strecke (nicht gebeamt)
   if (sel.ghost !== false) {
-    const cand = (await db.all('rides')).filter(r => r.routeId === route.id && !r.beamed && r.samples?.length > 120);
+    const cand = (await db.all('rides')).filter(r => r.routeId === route.id && !r.beamed && r.samples?.length > 120); if (gone()) return;
     const best = progress.routeBest[route.id] && cand.find(r => r.id === progress.routeBest[route.id].rideId) || cand.sort((a, b) => b.sum.avgV - a.sum.avgV)[0];
     if (best) { S.ghost = { d: Float32Array.from(best.samples, s => s.d), date: best.date }; world.setGhost(true); }
   }
   // Freunde-Geister dieser Strecke (bis zu 5)
-  { const fg = (await ghostsFor(route.id)).slice(0, 5); if (fg.length) { S.fg = fg.map((g, i) => ({ g, tr: track(g), name: g.name, lat: [.9, 2.1, 3, 1.4, 2.6][i], d: 0, v: 0, crank: 0, gap: 0, lead: null })); world.setFriendGhosts(S.fg.map(f => ({ ...f.g.look, name: '👻 ' + f.name }))); } }
+  { const fg = (await ghostsFor(route.id)).slice(0, 5); if (gone()) return; if (fg.length) { S.fg = fg.map((g, i) => ({ g, tr: track(g), name: g.name, lat: [.9, 2.1, 3, 1.4, 2.6][i], d: 0, v: 0, crank: 0, gap: 0, lead: null })); world.setFriendGhosts(S.fg.map(f => ({ ...f.g.look, name: '👻 ' + f.name }))); } }
   world.setPacer(!!S.pacer, S.pacer?.buddy ? BUDDY_LOOK : null, S.pacer?.name);
   world.view = VIEWS[profile.camView] ? +profile.camView : 0; world.showNames = profile.npcNames !== false;
   if (profile.fsOnRide && !document.fullscreenElement && !appFullscreen() && !(await import('../mobilefix.js')).fsHandled()) toggleFullscreen(); // installierte App: Vollbild schon beim Start, kein zweiter Browser-Hinweis
+  if (gone()) return;
   if (SPEED !== 1) { window.__tw = S; window.__twHud = () => hud(); window.__twMp = () => { mpInit(S); S.live.onMp = m => mpOnMsg(S, MPH, m); }; window.__twSync = () => syncRemote(); } // Testhilfe
   const plan = wo?.planId ? getPlan(wo.planId) : null;
   if (wo?.planId && progress.planAdapt) { S.wOff = progress.planAdapt; S.planAdaptMsg = true; }
   S.planLabel = plan ? `${plan.name} · Woche ${wo.week} · Einheit ${wo.n}` : null;
-  if (S.wo && !S.group && !sessionStorage.getItem('quickStart') && profile.askForm !== false) await dayForm(S);
+  if (S.wo && !S.group && !sessionStorage.getItem('quickStart') && profile.askForm !== false) { await dayForm(S); if (gone()) return; }
   if (route.video) videoSetup(S, el);
   { let st = null; try { st = JSON.parse(sessionStorage.getItem('tourStage') || 'null'); } catch (e) { } sessionStorage.removeItem('tourStage');
     if (st && st.id === route.id) { S.tour = st; $('#startCard', el).innerHTML = `<b>🏆 Tour de IndooRado · Etappe ${st.n}</b><span>${esc(st.name)}${st.loop ? ' – eine volle Runde' : ' bis ins Ziel'}. Die Zeit läuft ab dem ersten Tritt.</span>`; } }
@@ -261,11 +265,11 @@ async function start(el) {
   { const km = +sessionStorage.getItem('kidRide') || 0; sessionStorage.removeItem('kidRide'); if (km) { S.kidMin = km; $('#startCard', el).innerHTML = `<b>🧒 ${km} Minuten Abenteuer</b><span>Tritt los! Sammle Glocken und überhol die anderen.</span>`; const iv = setInterval(() => { if (!S?.alive) return clearInterval(iv); if (S.t >= km * 60) { clearInterval(iv); S.bonusXp = (S.bonusXp || 0) + 50; flash(`🎉 Super, ${km} Minuten geschafft! +50 XP`, 4000); sound.fanfare?.(); } }, 1000); } }
 
   { const lt = $('#loadTxt'); if (!lt || !el.isConnected) return; lt.textContent = 'Gelände wird erzeugt …'; } // Seite inzwischen verlassen: Aufbau abbrechen
-  await new Promise(r => setTimeout(r, 30));
+  await new Promise(r => setTimeout(r, 30)); if (gone()) return;
   if (!el.isConnected || !$('.hbox.main', el) || S?.world !== world) return; // inzwischen woanders hin oder neue Fahrt gestartet: diesen Aufbau abbrechen
   world.resize(); world.preload(0);
   if (S.npcOn) spawnField();
-  await plusInit(S); trafficSetup(S, flash); bellsSetup(S);
+  await plusInit(S); if (gone()) return; trafficSetup(S, flash); bellsSetup(S);
   if (!S.videoOn) { await world.warm(); if (!el.isConnected || S?.world !== world) return; }
   if (sessionStorage.getItem('dailyNext')) { sessionStorage.removeItem('dailyNext'); S.daily = daily(); $('#startCard', el).innerHTML = `<b>🗓️ Tagesherausforderung</b><span>${esc(S.daily.text)}. Tritt los, die Uhr startet mit dem ersten Tritt.</span>`; }
   { let ev = null; try { ev = JSON.parse(sessionStorage.getItem('eventRide') || 'null'); } catch (e) { } sessionStorage.removeItem('eventRide'); if (ev) $('#startCard', el).innerHTML = `<b>📅 Event: ${esc(ev.title)}</b><span>Alle Teilnehmer fahren auf dieser Strecke und sehen sich gegenseitig. Tritt los, wenn es losgeht!</span>`; }
@@ -292,7 +296,7 @@ async function start(el) {
   }
   if (S.joinRider) $('#startCard', el).innerHTML = `<b>🌐 Mitfahren bei ${esc(S.joinRider.name)}</b><span>Sobald die Verbindung steht, springst du direkt hinter ${esc(S.joinRider.name)}.</span><small class="livest" id="liveSt">Live: wird verbunden …</small>`;
   if (grp) { $('#startCard', el).innerHTML = `<b>👥 ${esc(grp.title)}</b><span>Gruppenfahrt: alle starten jetzt mit denselben Einstellungen${grp.isHost ? ' (du bist Gastgeber und bestimmst das Wetter)' : ''}.${S.wo ? ` Gemeinsames Training: <b>${esc(S.wo.name)}</b>, Ziele nach deiner FTP.` : ''} Tritt in die Pedale!</span>`; }
-  await xInit(S, XH); placeVillage(world); advInit(S, { flash, xpPop, say, cine, swap: swapWorld }); // Boss-Kampf, Ausscheidungsrennen, Teamzeitfahren (ridex.js)
+  await xInit(S, XH); if (gone()) return; placeVillage(world); advInit(S, { flash, xpPop, say, cine, swap: swapWorld }); // Boss-Kampf, Ausscheidungsrennen, Teamzeitfahren (ridex.js)
   // Nach einem Neuladen läuft die Anmeldung evtl. noch: kurz darauf warten, dann live beitreten
   const onlineReady = online.ready ? Promise.resolve() : new Promise(r => { const off = bus.on('online', () => { off(); r(); }); setTimeout(() => { off(); r(); }, 20000); });
   if (offline) { S.offline = true; setTimeout(() => S?.alive && flash('📴 Offline-Fahrt: ohne Live-Anzeige und Lobby', 3000), 1500); } // Offline-Fahrt: keine Lobby, kein Live-Kanal, keine Live-Anzeige
@@ -508,7 +512,9 @@ function bindUi() {
   const nextTrack = () => { if (!music.playing) { flash('🎵 Musik ist aus (Fahrt-Einstellungen › Ton)', 2200); return; } music.skip(); setTimeout(() => flash('🎵 ' + (music.trackName || 'Nächstes Stück'), 2000), 60); };
   $('#tMusic', el).onclick = nextTrack;
   $('#tTour', el).onclick = () => setTimeout(() => import('../tour.js').then(m => m.startTour(el)), 200);
-  if (!profile.tourDone && !profile.tourAuto) { profile.tourAuto = 1; setTimeout(() => S?.alive && !S.quick && import('../tour.js').then(m => m.startTour(el)), 2500); }
+  if (!profile.tourDone && !profile.tourAuto) { // erst, wenn das Willkommen zu ist (Direktlink zur Fahrt), sonst lägen zwei Einführungen übereinander
+    const Sx = S, go = async () => { const ok = await kv.get('onboarded', false); if (S !== Sx || !S.alive || S.quick) return; if (!ok) return void setTimeout(go, 1000); profile.tourAuto = 1; import('../tour.js').then(m => m.startTour(el)); }; setTimeout(go, 2500);
+  }
   $('#tKeys', el).onclick = () => import('../shortcuts.js').then(m => m.showShortcuts());
   // Mehr-Menü: klappt über der Knopfleiste auf, schließt nach Auswahl oder Tippen daneben
   // „Mehr“-Menü in zwei Gruppen: oben das Häufige, darunter (aufklappbar) alles Weitere
@@ -714,11 +720,11 @@ function shift(dir) {
 }
 function updGear() {
   const el = S.el;
-  if (S.ergOff) { $('#hGear', el).textContent = S.gear + 1; $('#hGearSub', el).textContent = 'Gang · ERG aus'; }
-  else if (S.mode === 'erg') { $('#hGear', el).textContent = S.ergW; $('#hGearSub', el).textContent = 'W fix'; }
-  else if (S.mode === 'sim') { $('#hGear', el).textContent = '–'; $('#hGearSub', el).textContent = 'Steigung'; }
-  else if (S.mode === 'hr') { $('#hGear', el).textContent = sel.hrTarget || 140; $('#hGearSub', el).textContent = 'Zielpuls · ' + Math.round(S.hrW || 0) + ' W'; }
-  else { $('#hGear', el).textContent = S.gear + 1; $('#hGearSub', el).textContent = 'Gang · ' + GEARS[S.gear].toFixed(2).replace('.', ','); }
+  if (S.ergOff) { put('#hGear', el, S.gear + 1); put('#hGearSub', el, 'Gang · ERG aus'); }
+  else if (S.mode === 'erg') { put('#hGear', el, S.ergW); put('#hGearSub', el, 'W fix'); }
+  else if (S.mode === 'sim') { put('#hGear', el, '–'); put('#hGearSub', el, 'Steigung'); }
+  else if (S.mode === 'hr') { put('#hGear', el, sel.hrTarget || 140); put('#hGearSub', el, 'Zielpuls · ' + Math.round(S.hrW || 0) + ' W'); }
+  else { put('#hGear', el, S.gear + 1); put('#hGearSub', el, 'Gang · ' + GEARS[S.gear].toFixed(2).replace('.', ',')); }
 }
 const MODES = { gear: 'Gänge', sim: 'Steigung', erg: 'ERG', hr: 'Puls' };
 function cycleMode() {
@@ -1021,7 +1027,7 @@ function endHint(on) {
 }
 /* ---------- Zuschauer-Link: Stand senden, Anfeuerungen zeigen ---------- */
 async function watchPush(p3) {
-  const M = window.__watchMod ||= await import('../watch.js');
+  const M = window.__watchMod ||= await import('../watch.js'); if (!S) return;
   // Fernseher-Bild: solange der Link aktiv ist, auf Fernseher warten und ihnen das Bild der Fahrt senden
   if (M.W.token !== S.tvTok) { S.tvTok = M.W.token; const T = await import('../tvstream.js'); if (M.W.token) T.startSender(M.W.token, () => { const v = $('#rideVid', S.el); if (S.videoOn && v?.captureStream) return v.captureStream(); return $('#gl', S.el)?.captureStream?.(24); }); else T.stopSender(); }
   if (!M.W.token) return;
@@ -1628,33 +1634,36 @@ function segTick(list, log, prev, kind) {
 }
 
 /* ---------- Anzeige ---------- */
+// Text nur schreiben, wenn er sich geändert hat: Auch gleicher Text würde sonst fünfmal pro Sekunde das Layout neu berechnen und
+// (in anderen Sprachen) die Übersetzung anwerfen. Verglichen wird mit dem zuletzt Geschriebenen, denn angezeigt wird evtl. die Übersetzung.
+function put(id, el, v) { const E = S.elc?.el === el ? S.elc : (S.elc = { el, m: new Map() }); let e = E.m.get(id); if (!e?.isConnected) E.m.set(id, e = $(id, el)); v = String(v); if (e._t !== v) { e._t = v; e.textContent = v; } }
 function hud() {
   const el = S.el, R = S.route, f = (v, d = 1) => v.toFixed(d).replace('.', ',');
   const p3 = S.p3.length ? S.p3.slice(-30).reduce((a, b) => a + b, 0) / S.p3.slice(-30).length : 0;
-  $('#hPw', el).textContent = Math.round(p3); $('#hWkg', el).textContent = f(p3 / profile.kg);
+  put('#hPw', el, Math.round(p3)); put('#hWkg', el, f(p3 / profile.kg));
   const zc = zoneColor(p3 / profile.ftp); $('#hPw', el).style.color = zc; { const es = live.est === 'hr' || live.est === 'cad'; $('#hPw', el).classList.toggle('est', es); if (es && !S.estUsed) { S.estUsed = live.est; flash(live.est === 'hr' ? '≈ Watt werden aus dem Puls geschätzt' : '≈ Watt werden aus der Trittfrequenz geschätzt', 2600); } }
   const zi = $('#hZone', el); zi.style.width = clamp(p3 / profile.ftp / 1.5 * 100, 0, 100) + '%'; zi.style.background = zc;
-  $('#hHr', el).textContent = live.heart ?? '--'; $('#hCad', el).textContent = live.cadence != null ? Math.round(live.cadence) : '--';
-  $('#hSpd', el).textContent = f(S.v * 3.6); $('#hDist', el).textContent = f(S.odo / 1000, 1);
+  put('#hHr', el, live.heart ?? '--'); put('#hCad', el, live.cadence != null ? Math.round(live.cadence) : '--');
+  put('#hSpd', el, f(S.v * 3.6)); put('#hDist', el, f(S.odo / 1000, 1));
   sound.update({ v: S.v, cad: live.cadence, hr: live.heart, power: p3, ftp: profile.ftp, theme: R.themeKey, tunnel: !!R.tunnelAt(S.dist, 15), surface: R.mixed ? R.surfaceAt(S.dist) : R.surface, fauna: S.world.faunaNear?.(S.dist), riding: S.state === 'riding', weather: S.env.weather, night: S.env.time === 'night' });
-  { const ht = $('#hTime', el), ps = S.state === 'paused' || S.state === 'auto'; ht.textContent = (ps ? '⏸ ' : '') + fmtT(S.t); ht.classList.toggle('paused', ps);
+  { const ht = $('#hTime', el), ps = S.state === 'paused' || S.state === 'auto'; put('#hTime', el, (ps ? '⏸ ' : '') + fmtT(S.t)); ht.classList.toggle('paused', ps);
     // Workout-Fortschritt als dezente Leiste in der oberen Kante des Watt-Rings
     const rg = ht.parentElement, tt = S.wo ? woTotal(S.wo) : 0; rg.classList.toggle('wop', !!tt); if (tt) rg.style.setProperty('--wop', Math.min(1, Math.max(0, S.wT / tt)).toFixed(4)); }
-  $('#hAsc', el).textContent = Math.round(S.asc);
+  put('#hAsc', el, Math.round(S.asc));
   // Zweite Zeile: Schnitt, NP, Arbeit, Kalorien, XP
   const n = S.samples.length, avg = n ? S.samples.reduce((a, s) => a + s.p, 0) / n : 0, np = S.np.n ? Math.pow(S.np.s4 / S.np.n, .25) : avg;
   const xp = Math.round(S.odo / 1000 * 20 + S.t / 60 * 2 + S.asc * .5 + S.overtakes + S.climbLog.length * 25 + S.sprintLog.length * 20 + S.gates * 5);
   const L = levelOf(progress.xp + xp);
   $('#hSub', el).hidden = profile.hudSub !== true; // kleine Zusatzwerte (Ø, NP, kJ, kcal) nur auf Wunsch, sonst in der Auswertung
-  { const cb = $('#clockBox', el); cb.hidden = profile.hudClock === false || (profile.hudClock !== true && (innerWidth <= 600 || innerHeight <= 500)); /* Handy: Uhr nur, wenn ausdrücklich eingeschaltet */ if (!cb.hidden) $('#hClock', el).textContent = new Date().toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit' }); }
-  $('#hSub', el).innerHTML = `${S.windOn ? `<span>${S.windHead > .8 ? '💨 Gegenwind' : S.windHead < -.8 ? '🍃 Rückenwind' : '〰️ Seitenwind'} ${Math.round(Math.abs(S.windHead) * 3.6)} km/h</span>` : ''}<span>Ø ${Math.round(avg)} W</span><span>NP ${Math.round(np)} W</span><span>${Math.round(S.kj)} kJ</span><span>${Math.round(S.kj / .24 / 4.184)} kcal</span>${S.overtakes ? `<span>${S.overtakes} überholt</span>` : ''}<span class="xp">+${xp} XP · Lv ${L.lv}<i style="width:${(L.frac * 100).toFixed(0)}%"></i></span>`;
-  const g = R.gradeAt(S.dist); $('#hGrade', el).textContent = f(g); $('.gradebox', el).dataset.g = g > 8 ? 4 : g > 5 ? 3 : g > 2.5 ? 2 : g < -2 ? 0 : 1;
+  { const cb = $('#clockBox', el); cb.hidden = profile.hudClock === false || (profile.hudClock !== true && (innerWidth <= 600 || innerHeight <= 500)); /* Handy: Uhr nur, wenn ausdrücklich eingeschaltet */ if (!cb.hidden) put('#hClock', el, new Date().toLocaleTimeString(document.documentElement.lang, { hour: '2-digit', minute: '2-digit' })); }
+  if (profile.hudSub === true) $('#hSub', el).innerHTML = `${S.windOn ? `<span>${S.windHead > .8 ? '💨 Gegenwind' : S.windHead < -.8 ? '🍃 Rückenwind' : '〰️ Seitenwind'} ${Math.round(Math.abs(S.windHead) * 3.6)} km/h</span>` : ''}<span>Ø ${Math.round(avg)} W</span><span>NP ${Math.round(np)} W</span><span>${Math.round(S.kj)} kJ</span><span>${Math.round(S.kj / .24 / 4.184)} kcal</span>${S.overtakes ? `<span>${S.overtakes} überholt</span>` : ''}<span class="xp">+${xp} XP · Lv ${L.lv}<i style="width:${(L.frac * 100).toFixed(0)}%"></i></span>`;
+  const g = R.gradeAt(S.dist); put('#hGrade', el, f(g)); $('.gradebox', el).dataset.g = g > 8 ? 4 : g > 5 ? 3 : g > 2.5 ? 2 : g < -2 ? 0 : 1;
   $('#gIcon', el).style.transform = `rotate(${-clamp(g * 1.6, -24, 24)}deg)`;
   if (S.mode !== 'gear') updGear();
 
 
   $('#draftBox', el).hidden = !(S.draft > .03);
-  if (S.draft > .03) $('#hDraft', el).textContent = '−' + Math.round(S.draft * 100) + ' % Luft';
+  if (S.draft > .03) put('#hDraft', el, '−' + Math.round(S.draft * 100) + ' % Luft');
   // Workout
   if (S.wo) woHud(el, f);
   // Anstieg oder Sprint
@@ -1663,12 +1672,12 @@ function hud() {
   if (c) {
     const isSprint = !c.gain, left = c.to - S.dist, frac = clamp((S.dist - c.from) / c.len, 0, 1), best = (isSprint ? progress.sprintBest || {} : progress.climbBest)[R.id + ':' + c.id];
     $('#climbBox', el).classList.toggle('sprint', isSprint);
-    $('#clName', el).textContent = c.name; $('#clLeft', el).textContent = (left >= 1000 ? f(left / 1000) + ' km' : Math.round(left) + ' m') + (isSprint ? ' bis zur Wertung' : ' bis zum Gipfel');
-    $('#clGrade', el).textContent = isSprint ? f(S.v * 3.6) + ' km/h' : 'Ø ' + f(c.avg) + ' %'; $('#clTime', el).textContent = fmtT(S.t - c.t0) + (best ? ' · Bestzeit ' + fmtT(best.time) : '');
+    put('#clName', el, c.name); put('#clLeft', el, (left >= 1000 ? f(left / 1000) + ' km' : Math.round(left) + ' m') + (isSprint ? ' bis zur Wertung' : ' bis zum Gipfel'));
+    put('#clGrade', el, isSprint ? f(S.v * 3.6) + ' km/h' : 'Ø ' + f(c.avg) + ' %'); put('#clTime', el, fmtT(S.t - c.t0) + (best ? ' · Bestzeit ' + fmtT(best.time) : ''));
     $('#clBar', el).style.width = (frac * 100).toFixed(1) + '%';
   }
   plusHud(S, p3, c); xHud(S); advHud(S);
-  if (S.pacer) { const gap = S.pacer.buddy ? gapOf(S.route, S.pacer.d, S.dist) : (S.pacer.d - S.dist); $('#hPacer', el).textContent = (gap >= 0 ? '+' : '−') + Math.abs(Math.round(gap)) + ' m' + (S.pacer.buddy ? ' · ' + Math.round(S.pacer.w) + ' W' : ''); }
+  if (S.pacer) { const gap = S.pacer.buddy ? gapOf(S.route, S.pacer.d, S.dist) : (S.pacer.d - S.dist); put('#hPacer', el, (gap >= 0 ? '+' : '−') + Math.abs(Math.round(gap)) + ' m' + (S.pacer.buddy ? ' · ' + Math.round(S.pacer.w) + ' W' : '')); }
   if ((S.npcOn || S.fg) && (S.rlN = (S.rlN || 0) + 1) % 3 === 0) riderList(el);
   if ((S.lyN = (S.lyN || 0) + 1) % 5 === 0) { if (isCustom()) arrange($('#rw', el)); else layout(); } // ohne eigene Anordnung: automatisch nachführen, wenn Widgets wachsen
   // Zusatz-Widgets
@@ -1694,24 +1703,25 @@ function hud() {
   drawElevStrip($('#elev', el));
   drawMini($('#mini', el));
 }
+const now1s = k => { const t = performance.now(), M = S.every1 ||= {}; if (t - (M[k] || -1e9) < 950) return false; M[k] = t; return true; };
 function woHud(el, f) {
   const wo = S.wo, wi = S.wi || woAt(wo, S.wT), tot = woTotal(wo), ftp = profile.ftp, k = 1 + S.wOff / 100;
-  $('#woOff', el).textContent = 100 + S.wOff;
+  put('#woOff', el, 100 + S.wOff);
   const A = S.adapt, ad = $('#adapt', el);
   ad.textContent = A.on ? (A.cap || S.ergOff ? '⚠ ERG' : 'auto') : 'fix'; ad.dataset.on = A.on; ad.title = A.note && performance.now() - A.noteT < 15000 ? A.note : 'Ziele passen sich an Kadenz, Puls und Trainer an. Klicken zum Umschalten.';
-  $('#woTot', el).textContent = `${fmtT(Math.min(S.wT, tot))} / ${fmtT(tot)}`;
+  put('#woTot', el, `${fmtT(Math.min(S.wT, tot))} / ${fmtT(tot)}`);
   woList(el, wo, wi, ftp, k);
   const hard = !!(wi && !wi.done && wi.target != null && wi.target >= 1.05) || (live.heart && live.heart >= profile.hrMax * .9);
   if (S.el.dataset.hard !== String(hard)) S.el.querySelector('.ridewrap')?.toggleAttribute('data-hard', hard), S.el.dataset.hard = String(hard);
   if (wi && !wi.done) {
     const g = wi.g, tgt = wi.target == null ? null : Math.round(Math.min(wi.target * ftp * k, A.cap ? ftp * .55 : 1e9));
-    { const cn = cadNote(g), st = $('#woStep', el); st.textContent = g.text || (wi.target == null ? 'Frei fahren' : ZONES[Math.max(0, ZONES.findIndex(z => wi.target < z.max))].n);
-      if (cn) { const s = document.createElement('span'); s.className = 'wo-stcad'; s.textContent = cn; st.append(' ', s); } }
-    $('#woSegN', el).textContent = `${wi.i + 1}/${wo.segs.length}`;
-    $('#woLeft', el).textContent = fmtT(wi.left);
+    { const cn = cadNote(g), st = $('#woStep', el), tx = g.text || (wi.target == null ? 'Frei fahren' : ZONES[Math.max(0, ZONES.findIndex(z => wi.target < z.max))].n);
+      if (st._t !== tx + '|' + cn) { st._t = tx + '|' + cn; st.textContent = tx; if (cn) { const s = document.createElement('span'); s.className = 'wo-stcad'; s.textContent = cn; st.append(' ', s); } } }
+    put('#woSegN', el, `${wi.i + 1}/${wo.segs.length}`);
+    put('#woLeft', el, fmtT(wi.left));
     $('#woSegBar', el).style.width = ((1 - wi.left / g.dur) * 100).toFixed(1) + '%';
-    const tg = $('#woTgt', el); tg.textContent = tgt == null ? 'frei' : tgt; tg.style.color = tgt == null ? '#c3ccd5' : zoneColor(wi.target);
-    $('#woCad', el).textContent = g.cad ? `${g.cad} rpm` : '';
+    const tg = $('#woTgt', el); put('#woTgt', el, tgt == null ? 'frei' : tgt); tg.style.color = tgt == null ? '#c3ccd5' : zoneColor(wi.target);
+    put('#woCad', el, g.cad ? `${g.cad} rpm` : '');
     // Kadenz-Ziel und Tipp
     const cr = cadRange(g), cadNow = live.cadence, ct = $('#cadT', el);
     ct.hidden = !cr || S.state !== 'riding';
@@ -1721,12 +1731,12 @@ function woHud(el, f) {
       $('#cadMark', el).style.left = P(cadNow ?? lo) + '%';
       const inR = cadNow != null && cadNow >= cr[0] && cadNow <= cr[1];
       ct.dataset.s = cadNow == null ? '' : inR ? 'ok' : 'off';
-      $('#cadTxt', el).textContent = `${cr[0]}–${cr[1]}`;
+      put('#cadTxt', el, `${cr[0]}–${cr[1]}`);
     }
     const tip = $('#woTip', el);
     tip.hidden = true; // Tipp steht jetzt in der Vorschau vor dem Intervall
     if (false) { S.tipSeg = wi.i; tip.textContent = '💡 ' + tipFor(g, wi.i, wo.segs[wi.i - 1]); }
-    const nx = wi.next; $('#woNext', el).textContent = nx ? 'danach ' + (nx.a == null ? 'frei' : Math.round((nx.a + nx.b) / 2 * ftp * k) + ' W') + ' · ' + fmtT(nx.dur) : 'letztes Intervall';
+    const nx = wi.next; put('#woNext', el, nx ? 'danach ' + (nx.a == null ? 'frei' : Math.round((nx.a + nx.b) / 2 * ftp * k) + ' W') + ' · ' + fmtT(nx.dur) : 'letztes Intervall');
     // Liegt die Leistung im Ziel?
     const p3 = S.p3.length ? S.p3.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, S.p3.length) : 0;
     const box = $('#onT', el);
@@ -1734,14 +1744,15 @@ function woHud(el, f) {
       const dev = (p3 - tgt) / tgt; box.hidden = false;
       const st = Math.abs(dev) < .05 ? 'ok' : dev < 0 ? 'low' : 'high';
       box.dataset.s = st; $('#onTi', el).style.left = clamp(50 + dev * 250, 2, 98) + '%';
-      $('#onTt', el).textContent = st === 'ok' ? '✓' : (dev < 0 ? '−' : '+') + Math.abs(Math.round(p3 - tgt)) + ' W';
+      put('#onTt', el, st === 'ok' ? '✓' : (dev < 0 ? '−' : '+') + Math.abs(Math.round(p3 - tgt)) + ' W');
     } else box.hidden = true;
   } else {
     $('#cadT', el).hidden = true; $('#woTip', el).hidden = true;
-    $('#woStep', el).textContent = 'Workout beendet'; $('#woLeft', el).textContent = ''; $('#woTgt', el).textContent = '–'; $('#woNext', el).textContent = 'Frei weiterfahren'; $('#woSegN', el).textContent = ''; $('#woCad', el).textContent = ''; $('#onT', el).hidden = true; $('#woSegBar', el).style.width = '100%';
+    put('#woStep', el, 'Workout beendet'); put('#woLeft', el, ''); put('#woTgt', el, '–'); put('#woNext', el, 'Frei weiterfahren'); put('#woSegN', el, ''); put('#woCad', el, ''); $('#onT', el).hidden = true; $('#woSegBar', el).style.width = '100%';
   }
+  if (now1s('woChart')) { // einmal pro Sekunde genügt (so oft kommen neue Messwerte); bei langen Workouts sind das Tausende Punkte
   const act = []; for (const s of S.samples) if (s.wt != null) act.push([s.wt, s.p]);
-  drawWorkout($('#woChart', el), wo, { pos: S.wT, actual: act.length > 600 ? act.filter((_, i) => i % 3 === 0) : act, ftp });
+  drawWorkout($('#woChart', el), wo, { pos: S.wT, actual: act.length > 600 ? act.filter((_, i) => i % 3 === 0) : act, ftp }); }
 }
 // Intervall-Liste im Workout-Widget: zwei gefahrene (Ø-Watt und ✓/✗), das aktuelle mit Fortschrittsbalken und die nächsten
 // (Dauer, Watt, bei vorgegebener Trittfrequenz „@ 85–95 rpm“)
@@ -1818,9 +1829,13 @@ function drawElevStrip(cv) {
   const R = S.route, span = Math.min(R.total, 6000), back = Math.min(2100, span * .35);
   let from = S.dist - back, to = from + span;
   if (!R.loop) { from = clamp(from, -back, Math.max(0, R.total - span)); to = from + span; }
+  // Neu zeichnen nur, wenn sich etwas um rund einen halben Bildpunkt verschoben hat, mindestens aber einmal pro Sekunde (Mitfahrer)
+  const cw = cv.clientWidth, ch = cv.clientHeight, key = Math.round(S.dist / span * cw * 2) + '|' + cw + 'x' + ch;
+  if (cv._k !== key || now1s('elev')) {
+  cv._k = key; (S.every1 ||= {}).elev = performance.now();
   const n = 200, dist = [], ele = [];
   for (let i = 0; i <= n; i++) { const d = from + (to - from) * i / n; dist.push(d - from); ele.push(R.eleAt(d)); }
-  const res = profileChart(cv, dist, ele, { pos: S.dist - from, ghost: S.pacer ? clamp(S.pacer.d - from, 0, span) : null, top: clamp(cv.clientHeight * .24, 14, 40) }); // Platz für die mitwachsende Beschriftung
+  const res = profileChart(cv, dist, ele, { pos: S.dist - from, ghost: S.pacer ? clamp(S.pacer.d - from, 0, span) : null, top: clamp(ch * .24, 14, 40) }); // Platz für die mitwachsende Beschriftung
   // Tunnel, Orte und Mitfahrer im Profil markieren
   if (res) {
     const { w, h, d: dpr } = fitCanvas(cv), c = cv.getContext('2d'), X = v => v / span * w;
@@ -1829,9 +1844,10 @@ function drawElevStrip(cv) {
     for (const t of R.towns) mark(t.from, t.to, '#ffd23f');
     if (S.npcOn) for (const nn of S.field) { let dd = nn.d; if (R.loop && dd < from) dd += R.total; if (dd < from || dd > to) continue; const i = Math.round((dd - from) / span * n), y = h - 4 * dpr - (ele[i] - res.mn) / (res.mx - res.mn) * (h - 22 * dpr); c.fillStyle = nn.look.jersey; c.beginPath(); c.arc(X(dd - from), y, 3 * dpr, 0, 7); c.fill(); }
   }
+  }
   const left = R.loop ? null : R.total - S.dist, tw = R.townAt(S.dist), tn = R.tunnelAt(S.dist);
   { const lb = $('#elevLap', S.el); if (lb) { const t = R.loop ? `Runde ${S.lap + 1}` : ''; /* nur die Runden dieser Fahrt */ lb.hidden = !t; if (t && lb.textContent !== t) lb.textContent = t; } }
-  $('#elevTxt', S.el).textContent = `${Math.round(R.eleAt(S.dist))} m ü. NN${left != null ? ' · noch ' + fmtKm(left) + ' km' : ''}${tw ? ' · ' + tw.name : ''}${tn ? ' · Tunnel' : ''}`;
+  put('#elevTxt', S.el, `${Math.round(R.eleAt(S.dist))} m ü. NN${left != null ? ' · noch ' + fmtKm(left) + ' km' : ''}${tw ? ' · ' + tw.name : ''}${tn ? ' · Tunnel' : ''}`);
 }
 // Minikarte: ganze Strecke mit aktueller Position, Antippen öffnet die große Karte
 function drawMini(cv) {

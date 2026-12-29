@@ -27,6 +27,10 @@ for (const vp of [{ width: 1280, height: 800, n: 'Desktop' }, { width: 390, heig
     const r = await p.evaluate(async () => { const P = await import('/js/routepick.js'), W = (await (await import('/js/workouts.js')).listWorkouts())[0], a = []; for (let i = 0; i < 6; i++) a.push((await P.randomRoute(W.id)).id); return new Set(a).size; });
     check(r === 6, `${vp.n}: Zufallsstrecke lost ohne Wiederholung`);
   }
+  { // Mitgelieferte Vorschaubilder: jede eingebaute Strecke hat eines (sonst rendert die Streckenseite sie auf dem Gerät, das ruckelt)
+    const miss = await p.evaluate(async () => { const { BUILTIN } = await import('/js/routes.js'), out = []; for (const r of BUILTIN) if (!(await fetch(`img/routes/${r.id}.webp`)).ok) out.push(r.id); return out; });
+    check(!miss.length, `${vp.n}: Vorschaubilder aller Strecken vorhanden${miss.length ? ', es fehlen (node tools/previews.mjs): ' + miss.join(', ') : ''}`);
+  }
   // Demo-Fahrt: Geräte simulieren, 6 s fahren, Strecke muss vorankommen
   await p.evaluate(async () => { const { setDemo } = await import('./js/ble.js'); setDemo(true); });
   await p.goto(BASE + '#/ride');

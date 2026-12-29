@@ -20,7 +20,7 @@ function todayCard(rides) {
   let head, text, pick;
   if (tsb < -25) { head = 'Heute lieber erholen'; text = `Deine Frische liegt bei ${tsb}. Eine lockere Runde hilft mehr als harte Intervalle.`; pick = 'w-easy'; }
   else if (tsb < -10) { head = 'Ruhige Grundlage'; text = `Etwas Müdigkeit im System (Frische ${tsb}). Gleichmäßig in Zone 2 ist heute ideal.`; pick = 'w-endu90'; }
-  else if (tsb > 10 || last > 3) { head = 'Frisch: Zeit für Intensität'; text = last > 3 ? `Deine letzte Fahrt ist ${Math.floor(last)} Tage her. Die Beine sind ausgeruht.` : `Frische ${tsb}: gute Voraussetzungen für eine harte Einheit.`; pick = 'w-vo5'; }
+  else if (tsb > 10 || last > 3) { head = rides[0] ? 'Frisch: Zeit für Intensität' : 'Willkommen: deine erste Fahrt'; text = !rides[0] ? 'Noch keine Fahrt gespeichert. Leg einfach los, danach richtet sich die Empfehlung nach deiner Form.' : last > 3 ? `Deine letzte Fahrt ist ${Math.floor(last)} Tage her. Die Beine sind ausgeruht.` : `Frische ${tsb}: gute Voraussetzungen für eine harte Einheit.`; pick = rides[0] ? 'w-vo5' : 'w-easy'; }
   else { head = 'Solide Trainingseinheit'; text = `Form im Gleichgewicht (Frische ${tsb}). Sweet Spot bringt viel für wenig Ermüdung.`; pick = 'w-ss3'; }
   if (nx) { pick = nx.id; text += tsb < -25 ? ` Die nächste Plan-Einheit „${esc(nx.name)}“ am besten mit 90 % Intensität fahren oder verschieben.` : ` Passend dazu als Nächstes im Plan: „${esc(nx.name)}“.`; }
   return `<section class="card today"><div class="row between"><div><div class="small muted">Empfehlung für heute</div><h2 style="margin:2px 0">${head}</h2><p class="small muted" style="margin:0">${text}</p></div><button class="btn pri" data-plango="${pick}">Jetzt fahren</button></div></section>`;

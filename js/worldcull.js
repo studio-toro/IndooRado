@@ -77,3 +77,30 @@ export class Culler {
     }
   }
 }
+
+// Einzelne Dinge (Schilder, Kreide, Zäune, Boote, ferne Tiere …), die am Bildschirm kleiner als rund 2 Bildpunkte wären, gar nicht erst
+// zeichnen: Auf langen Pässen lagen sonst Hunderte Zeichenaufrufe in Kilometern Entfernung. Läuft über die Ebenen (layers) und kommt
+// so der Sichtbarkeit (visible) nicht in die Quere, die viele Bausteine selbst schalten. Rechnet nur alle 15 Bilder oder nach Kamerasprüngen.
+export class TinyCull {
+  constructor(scene) { this.scene = scene; this.off = new Set(); this.n = 0; this.p = new THREE.Vector3(1e9, 0, 0); this.fov = 0; this.kids = 0; this.on = true; }
+  reset() { for (const o of this.off) o.layers.mask = 1; this.off.clear(); }
+  update(cam, h) {
+    const P = cam.position, jump = this.p.distanceToSquared(P) > 100 || Math.abs(this.fov - cam.fov) > 6, S = this.scene; if (!jump && ++this.n < 15) return;
+    this.n = 0; this.p.copy(P); this.fov = cam.fov; this.reset(); if (!this.on) return;
+    const px = P.x, py = P.y, pz = P.z, k = h / Math.tan(cam.fov * Math.PI / 360) / 2, fogR = S.fog?.far || Infinity; // Durchmesser in Bildpunkten = k · 2r / Abstand
+    const walk = o => {
+      if (!o.visible) return; // Unsichtbares hat evtl. eine veraltete Lage und bleibt unberührt
+      if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && o.frustumCulled && o.layers.mask === 1) {
+        const m = o.material, g = o.geometry;
+        if (m && !Array.isArray(m) && m.fog !== false && m.blending === THREE.NormalBlending && g) { // Leuchtendes und Himmel nie ausblenden
+          if (!g.boundingSphere) g.computeBoundingSphere(); const c = g.boundingSphere.center, e = o.matrixWorld.elements;
+          const s = Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10])), r = g.boundingSphere.radius * s;
+          const dx = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12] - px, dy = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13] - py, dz = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14] - pz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          if (r > 0 && (k * 2 * r < 2 * d || (r < 20 && d - r > fogR))) { o.layers.mask = 0; this.off.add(o); } // zu klein, oder ganz im Dunst (nur noch ein Fleck in Nebelfarbe)
+        }
+      }
+      for (const c of o.children) walk(c);
+    };
+    walk(S);
+  }
+}
