@@ -110,7 +110,7 @@ export class Post {
     // glätten, ohne über Kanten zu wischen
     this.mAoB = new THREE.ShaderMaterial({ uniforms: U({ tex: null, px: new THREE.Vector2() }), vertexShader: VERT, depthTest: false, depthWrite: false, toneMapped: false,
       fragmentShader: `uniform sampler2D tex; uniform vec2 px; varying vec2 vUv;
-        void main(){ vec2 c = texture2D(tex, vUv).rg; float s = 0.0, w = 0.0;
+        void main(){ vec2 c = texture2D(tex, vUv).rg; if (c.g > 130.0) { gl_FragColor = vec4(1.0, c.g, 0.0, 1.0); return; } float s = 0.0, w = 0.0; // in der Ferne gibt es keine Verdeckung
           for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++) { vec2 t = texture2D(tex, vUv + vec2(float(x), float(y)) * px).rg; float k = max(.001, 1.0 - abs(t.g - c.g) / (.15 + c.g * .04)); s += t.r * k; w += k; }
           gl_FragColor = vec4(s / w, c.g, 0.0, 1.0); }` });
     const g = this.g;
@@ -153,7 +153,7 @@ export class Post {
           // Sprint: leichte radiale Unschärfe zum Rand hin
           vec4 s = texture2D(tex, uv);
           if (speed > .01) { vec2 dv = p * .014 * speed; s = s*.4 + texture2D(tex, uv - dv)*.3 + texture2D(tex, uv - dv*2.0)*.3; }
-          vec3 P = vec3(0.0); if (ssr + mb + dof > .01) P = vp(uv);
+          vec3 P = vec3(0.0); if (mb + dof > .01 || (ssr > .01 && s.a > 1.02)) P = vp(uv);
           if (mb > .001) { vec4 o = preVP * (camW * vec4(P, 1.0)); vec2 vel = (uv - (o.xy / o.w * .5 + .5)) * mb; float l = length(vel); vel *= min(1.0, .035 / max(l, 1e-5)) * smoothstep(1.2, 2.6, distance(P, rid));
             if (o.w > 0.0 && l > .0006) { vec4 a = s; float j = h2(gl_FragCoord.xy) - .5; for (int i = 1; i < 7; i++) a += texture2D(tex, uv - vel * ((float(i) + j) / 6.0 - .5)); s = a / 7.0; } }
           if (dof > .01) { float c0 = coc(-P.z); vec4 a = s; float w = 1.0; for (int i = 0; i < 20; i++) { float k = (float(i) + .5) / 20.0, an = float(i) * 2.39996; vec2 t = uv + vec2(cos(an) / aspect, sin(an)) * sqrt(k) * .021 * dof; float z = dz(t), c = coc(z), g = z > -P.z ? min(c, c0) : c; g = smoothstep(sqrt(k) * .8 - .1, sqrt(k) * .8 + .12, g) ; vec4 q = texture2D(tex, t); g *= 1.0 + 2.0 * smoothstep(.8, 2.0, max(q.r, max(q.g, q.b))); a += q * g; w += g; } s = a / w; }
@@ -163,8 +163,9 @@ export class Post {
           if (aoK > .01) { float ao = mix(1.0, texture2D(aoT, uv).r, aoK * clamp(s.a, 0.0, 1.0)); s.rgb *= ao; }
           vec3 bc = pDisp(s);
           if (ssr > .01 && s.a > 1.02) { float f; vec3 m = mirror(uv, P, f); bc = mix(bc, m, clamp(f * (s.a - 1.0) * ssr, 0.0, .92)); }
-          // leicht nachschärfen (nur Oberflächen, nicht im Sprint; begrenzt, damit keine hellen Säume entstehen)
-          if (shp > .01 && speed < .01 && dof < .01 && STYLE == 0) { vec3 nb = (pDisp(texture2D(tex, uv + vec2(tpx.x, 0.0))) + pDisp(texture2D(tex, uv - vec2(tpx.x, 0.0))) + pDisp(texture2D(tex, uv + vec2(0.0, tpx.y))) + pDisp(texture2D(tex, uv - vec2(0.0, tpx.y)))) * .25; bc += clamp((bc - nb) * shp, -.05, .05) * clamp(s.a, 0.0, 1.0); }
+          // leicht nachschärfen (nur Oberflächen, nicht im Sprint; begrenzt, damit keine hellen Säume entstehen). Nachbarn erst mitteln (in Wurzel-Helligkeit), dann einmal umrechnen: spart je Pixel drei Tonemappings
+          if (s.a > .01 && shp > .01 && speed < .01 && dof < .01 && STYLE == 0) { vec4 n1 = texture2D(tex, uv + vec2(tpx.x, 0.0)), n2 = texture2D(tex, uv - vec2(tpx.x, 0.0)), n3 = texture2D(tex, uv + vec2(0.0, tpx.y)), n4 = texture2D(tex, uv - vec2(0.0, tpx.y));
+            vec3 nq = (sqrt(clamp(n1.rgb, 0.0, 4.0)) + sqrt(clamp(n2.rgb, 0.0, 4.0)) + sqrt(clamp(n3.rgb, 0.0, 4.0)) + sqrt(clamp(n4.rgb, 0.0, 4.0))) * .25, nb = pDisp(vec4(nq * nq, (n1.a + n2.a + n3.a + n4.a) * .25)); bc += clamp((bc - nb) * shp, -.05, .05) * clamp(s.a, 0.0, 1.0); }
           vec3 c = bc + texture2D(bloomT, uv).rgb * bloom * (1.0 + pulse * .9); c *= 1.0 + pulse * .06;
           if (raysK > .01) c += texture2D(raysT, uv).r * raysK * raysC * .55;
           c += dropL * .06;
