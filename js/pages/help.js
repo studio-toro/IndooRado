@@ -1,6 +1,8 @@
 // Anleitung: durchsuchbar, nach Themen gegliedert, Abschnitte zum Auf- und Zuklappen
+// Der deutsche Text steht hier; die anderen Sprachen liegen je in help/<sprache>.js und werden nur bei Bedarf geladen.
 import { RIDE } from '../shortcuts.js';
-const T = [
+const KEYS = `<table class="tbl keys"><tr><th>Taste</th><th>In der Fahrt</th></tr>${RIDE.map(([k, l]) => `<tr><td>${k.split(' / ').map(x => `<kbd>${x}</kbd>`).join(' / ')}</td><td>${l}</td></tr>`).join('')}</table>`;
+const DE = [
   ['nav', '🧭', 'Wo finde ich was?', `<ul class="tips">
     <li><b>Start</b>: Begrüßung, Empfehlung für heute, Strecke, Trainingsplan, Missionen, Geräte, Fahrt einrichten, Woche und letzte Fahrten. Mit <b>✏️ Startseite anpassen</b> (ganz unten) blendest du Felder aus und änderst die Reihenfolge.</li>
     <li><b>Training</b>: Workouts und Trainingspläne.</li>
@@ -94,7 +96,7 @@ const T = [
     <li><b>Geräusche</b> (Einstellungen › Fahrt & Ton): Fahrtwind, Reifen, Kette, Natur, Countdown, Fanfaren – jedes mit eigenem Regler. Taste M schaltet alles stumm.</li>
     <li><b>Musik</b>: zehn Stile (Chill, Lo-Fi, Ambient, Synthwave, House, Drive, Techno, Rock, Drum & Bass, 8-Bit) mit mehreren Stücken. Tempo nach Stil, fest oder <b>im Takt deiner Trittfrequenz</b>. Wird mit Leistung oder Puls intensiver. Nächstes Stück: Taste T oder Mehr › Nächstes Stück. Oder eigene Musikdateien.</li>
     <li><b>Sprachansagen</b>: eine Stimme sagt Intervalle, Anstiege, Gipfelzeiten, Bestleistungen, Runden und Zwischenstände (alle 1, 5 oder 10 km) an – ideal, wenn du nicht auf den Bildschirm schaust. Themen, Stimme und Tempo einstellbar.</li></ul>`],
-  ['tasten', '⌨️', 'Tastenkürzel und Barrierefreiheit', `<table class="tbl keys"><tr><th>Taste</th><th>In der Fahrt</th></tr>${RIDE.map(([k, l]) => `<tr><td>${k.split(' / ').map(x => `<kbd>${x}</kbd>`).join(' / ')}</td><td>${l}</td></tr>`).join('')}</table>
+  ['tasten', '⌨️', 'Tastenkürzel und Barrierefreiheit', `${KEYS}
     <ul class="tips"><li>Die Taste <kbd>?</kbd> zeigt die Übersicht überall in der App.</li>
     <li><b>Barrierefreiheit</b> (Einstellungen › App & Daten): Schriftgröße bis 130 %, hoher Kontrast, weniger Bewegung (keine Kamerafahrten und Animationen). Alles ist per Tastatur bedienbar, Dialoge schließen mit Esc, Meldungen werden Bildschirmlesern vorgelesen.</li></ul>`],
   ['daten', '🔒', 'Daten, Tresor und Strava', `<ul class="tips">
@@ -119,14 +121,23 @@ const T = [
     <li><b>Online-Probleme?</b> Einstellungen › Konto › Verbindung prüft Schritt für Schritt Anmeldung, Datenbank und Live-Verbindung. Das <b>Verbindungsprotokoll</b> darunter hält jeden Abriss fest (auch während der Fahrt); der Langzeittest prüft bis zu 2 Stunden lang alle 10 Sekunden.</li>
     <li><b>Neue Version?</b> Die App aktualisiert sich beim nächsten Öffnen. Die Versionsnummer steht unten links im Menü.</li></ul>`],
 ];
+const LOAD = { en: () => import('./help/en.js'), es: () => import('./help/es.js'), fr: () => import('./help/fr.js'), it: () => import('./help/it.js'), nl: () => import('./help/nl.js') };
+// Themen in der App-Sprache; fehlt ein Thema oder lädt die Datei nicht, bleibt der deutsche Text
+async function topics() {
+  const L = await LOAD[document.documentElement.lang]?.().then(m => m.default).catch(() => null); if (!L) return DE.map(t => [...t, false]);
+  return DE.map(t => {
+    const x = L[t[0]]; if (!x) return [...t, false]; const [title, items, note] = x, tag = t[0] === 'start' ? 'ol' : 'ul';
+    return [t[0], t[1], title, `${t[0] === 'tasten' ? KEYS : ''}<div data-noi18n><${tag} class="tips">${items.map(i => `<li>${i}</li>`).join('')}</${tag}>${note ? `<p class="small muted">${note}</p>` : ''}</div>`, true];
+  });
+}
 export async function render(el) {
+  const T = await topics();
   el.innerHTML = `
   <section class="pagehead"><h1>Anleitung</h1><span class="row"><button class="btn sm pri" id="hTour">🧭 Rundgang durch die App</button></span></section>
   <p class="small muted">Tippe auf ein Thema oder suche nach einem Stichwort.</p>
-  ${document.documentElement.lang !== 'de' ? '<p class="small muted">ℹ️ Die ausführliche Anleitung gibt es derzeit nur auf Deutsch. Einzelne Teile sind übersetzt.</p>' : ''}
   <div class="helpsearch"><input class="inp" id="hQ" type="search" placeholder="🔍 z. B. Geist, Tresor, Schalten, Musik …" aria-label="Anleitung durchsuchen"></div>
-  <nav class="helptiles">${T.map(([id, i, t]) => `<a href="#" data-go="${id}"><span>${i}</span>${t}</a>`).join('')}</nav>
-  <div class="helpbody">${T.map(([id, i, t, b], n) => `<details class="card help" id="h-${id}" ${n === 0 ? 'open' : ''}><summary><span>${i}</span> ${t}</summary><div class="helpin">${b}</div></details>`).join('')}</div>
+  <nav class="helptiles">${T.map(([id, i, t, , x]) => `<a href="#" data-go="${id}"><span>${i}</span><b class="ht"${x ? ' data-noi18n' : ''}>${t}</b></a>`).join('')}</nav>
+  <div class="helpbody">${T.map(([id, i, t, b, x], n) => `<details class="card help" id="h-${id}" ${n === 0 ? 'open' : ''}><summary><span>${i}</span> <span class="ht"${x ? ' data-noi18n' : ''}>${t}</span></summary><div class="helpin">${b}</div></details>`).join('')}</div>
   <section class="card"><h2>⚖️ Rechtliches</h2><p class="small"><a href="#/legal/impressum">Impressum</a> · <a href="#/legal/datenschutz">Datenschutzerklärung</a> · <a href="#/legal/nutzung">Nutzungsbedingungen</a> · <a href="#/legal/lizenzen">Lizenzen</a></p></section>
   <p class="small muted" id="hNone" hidden>Nichts gefunden. Probier ein anderes Wort.</p>`;
   el.querySelector('.helptiles').onclick = e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); const d = el.querySelector('#h-' + a.dataset.go); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
