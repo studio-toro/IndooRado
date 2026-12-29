@@ -623,12 +623,16 @@ async function init() {
     const hadCtrl = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => { });
     // Neue App-Version übernommen: einmal neu laden, damit alle Dateien zur selben Version gehören (während der Fahrt erst danach)
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
+    navigator.serviceWorker.addEventListener('controllerchange', async () => {
       if (!hadCtrl) return;
       const go = () => { toast('Neue Version geladen', 1500); setTimeout(() => location.reload(), 600); };
       if (currentKey === 'ride') bus.on('rideEnded', go);
       else if (document.body.dataset.busy) bus.on('notBusy', go); // z. B. Routenplaner speichert gerade
-      else go();
+      else {
+        // Neu laden trennt alle Bluetooth-Geräte: damit warten, bis keines mehr verbunden ist oder die nächste Fahrt vorbei ist
+        const B = await import('./ble.js'); if (!B.anyConnected()) return go();
+        let done = false; const once = () => { if (!done) { done = true; go(); } }; bus.on('rideEnded', once); bus.on('dev', () => { if (!B.anyConnected() && currentKey !== 'ride') once(); });
+      }
     });
   }
 }

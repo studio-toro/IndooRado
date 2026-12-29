@@ -665,6 +665,9 @@ function bindUi() {
     else if (e.key >= '1' && e.key <= '6') { S.world.view = e.key === '6' ? 6 : +e.key - 1; S.world.camInit = false; flash('Kamera: ' + VIEWS[S.world.view]); }
   };
   document.addEventListener('keydown', S.key);
+  // Gerät unterwegs verloren oder wieder da: kurz Bescheid geben, neu verbunden wird von selbst (btlink.js)
+  { const lostK = new Set(), N = { trainer: 'Trainer', hr: 'Pulsgurt', cad: 'Trittfrequenzsensor', click: 'Lenkertasten' };
+    S.offs.push(bus.on('dev', ({ kind, st }) => { if (!N[kind]) return; if (st === 'error' && !lostK.has(kind)) { lostK.add(kind); flash(`📡 ${N[kind]}: Verbindung weg, wird neu verbunden …`, 4000); } else if (st === 'on' && lostK.delete(kind)) flash(`✅ ${N[kind]} wieder verbunden`, 2500); else if (st === 'off') lostK.delete(kind); })); }
   S.offs.push(bus.on('shift', d => shift(d)));
   // Einstellungen aus dem Fenster über der Fahrt sofort übernehmen, soweit das ohne Neustart geht
   S.offs.push(bus.on('rideset', ({ k, v }) => {

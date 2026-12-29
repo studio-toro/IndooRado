@@ -1,6 +1,6 @@
 // Wiederverwendbare Bausteine der Oberfläche
 import { esc, bus, fmtKm, fmtDur, fmtDate, fmtT } from './util.js';
-import { KINDS, status, devs, connect, disconnect, support, demo, setDemo, reconnectKnown, knownDevices, reconnectByName, click } from './ble.js';
+import { KINDS, status, devs, connect, disconnect, support, demo, setDemo, reconnectKnown, knownDevices, reconnectByName, retryNow, click } from './ble.js';
 import { live, levelOf, progress } from './state.js';
 import { titleOf } from './game.js';
 
@@ -48,7 +48,7 @@ function liveVal(kind) {
   if (kind === 'cad') return live.cadence != null ? Math.round(live.cadence) : '–';
   return click.lastId ? 'Taste ' + click.lastId : 'bereit';
 }
-const stText = { off: 'Nicht verbunden', busy: 'Verbinde …', on: 'Verbunden', error: 'Verbindung verloren, versuche neu', demo: 'Demo' };
+const stText = { off: 'Nicht verbunden', busy: 'Verbinde …', on: 'Verbunden', error: 'Keine Verbindung', demo: 'Demo' };
 
 // Gerätekarten mit Live-Werten
 export function deviceCards(el) {
@@ -58,14 +58,16 @@ export function deviceCards(el) {
     <div class="devgrid">${Object.keys(KINDS).map(k => `
       <div class="devcard" data-kind="${k}">
         <div class="devicon">${ICON[k]}</div>
-        <div class="devinfo"><div class="devname">${KINDS[k].label}</div><div class="devstate small"></div></div>
+        <div class="devinfo"><div class="devname">${KINDS[k].label}</div><div class="devstate small"></div><div class="devwhy small muted" hidden></div></div>
         <div class="devval num"></div>
-        <div class="devbtns"><button class="btn sm pri" data-act="conn">Verbinden</button><button class="btn sm ghost" data-act="disc">Trennen</button></div>
+        <div class="devbtns"><button class="btn sm pri" data-act="conn">Verbinden</button><button class="btn sm" data-act="again">Erneut versuchen</button><button class="btn sm ghost" data-act="disc">Trennen</button></div>
       </div>`).join('')}</div>
     <div class="row" style="margin-top:10px">
       <button class="btn sm" data-act="known" title="Verbindet zuletzt genutzte Geräte ohne Auswahlfenster, wenn der Browser das erlaubt">Bekannte Geräte suchen</button>
       <label class="switch"><input type="checkbox" data-act="demo" ${demo.on ? 'checked' : ''}><span></span> Demo-Geräte</label>
     </div>
+    ${sup.ok ? `<div class="row wrap"><button class="btn sm ghost" data-act="any" aria-expanded="false">Gerät erscheint nicht in der Liste?</button></div>
+    <div class="devany" hidden><p class="small muted">Manche Geräte melden sich nicht als das, was sie sind. Wähle die Art, dann zeigt die Auswahl alle Bluetooth-Geräte in der Nähe.</p><div class="row wrap">${Object.keys(KINDS).map(k => `<button class="btn sm" data-act="all" data-k="${k}">${KINDS[k].label}</button>`).join('')}</div></div>` : ''}
     <div class="row wrap devquick" hidden><span class="small muted">Zuletzt genutzt:</span></div>
     <div class="row">
       ${demo.on ? `<label class="small muted row" style="gap:6px">Demo-Kadenz <input type="range" min="0" max="120" value="${demo.cad}" data-act="dcad" style="width:110px"></label>` : ''}
@@ -75,6 +77,8 @@ export function deviceCards(el) {
       const k = card.dataset.kind, st = status[k], d = devs[k];
       card.dataset.st = st;
       card.querySelector('.devstate').textContent = (d?.device?.name ? d.device.name + ' · ' : (st === 'off' ? KINDS[k].hint + ' · ' : '')) + stText[st] + (d?.battery != null ? ` · Akku ${d.battery} %` : '');
+      const why = card.querySelector('.devwhy'), wt = st === 'error' && d ? (d.msg ? `<span>Das Gerät ${esc(d.msg)}</span> ` : '') + (d.link.gaveUp ? '' : '<span>Die App versucht es automatisch weiter.</span>') : ''; if (why.dataset.t !== wt) { why.dataset.t = wt; why.innerHTML = wt; } why.hidden = !wt;
+      card.querySelector('[data-act=again]').hidden = st !== 'error' || !d;
       const v = liveVal(k);
       card.querySelector('.devval').innerHTML = (st === 'on' || st === 'demo') ? `${esc(v)}${unit[k] && v !== '–' ? `<small> ${unit[k]}</small>` : ''}` : '';
       card.querySelector('[data-act=conn]').hidden = st === 'on' || st === 'busy';
@@ -85,6 +89,9 @@ export function deviceCards(el) {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const k = b.closest('.devcard')?.dataset.kind;
     if (b.dataset.act === 'conn') connect(k);
+    if (b.dataset.act === 'again') retryNow(k);
+    if (b.dataset.act === 'any') { const box = el.querySelector('.devany'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); }
+    if (b.dataset.act === 'all') connect(b.dataset.k, true);
     if (b.dataset.act === 'disc') disconnect(k);
     if (b.dataset.act === 'quick') reconnectByName(b.dataset.k, b.dataset.n);
     if (b.dataset.act === 'known') reconnectKnown().then(async r => {

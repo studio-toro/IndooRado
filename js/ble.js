@@ -3,6 +3,7 @@
 import { live, profile } from './state.js';
 import { bus, clamp } from './util.js';
 import { kv } from './db.js';
+import { Link, write, wait, within, reason } from './btlink.js';
 
 const U = {
   ftms: 0x1826, ibd: 0x2ad2, cp: 0x2ad9, resRange: 0x2ad6, powRange: 0x2ad8, hr: 0x180d, hrm: 0x2a37, csc: 0x1816, cscm: 0x2a5b, batt: 0x180f, battL: 0x2a19,
@@ -38,56 +39,57 @@ const OPTS = {
   click: { filters: [{ services: [U.zw] }, { services: [U.zwFc] }], optionalServices: [U.zw, U.zwFc, U.batt] },
 };
 
-export async function connect(kind) {
+// all: Auswahl ohne Filter, für Geräte, die ihren Dienst nicht im Funksignal nennen
+export async function connect(kind, all = false) {
   const s = support();
   if (!s.ok) { log(s.text); bus.emit('bt-unsupported', s); return; }
-  let device;
-  try { device = await navigator.bluetooth.requestDevice(OPTS[kind]); }
-  catch (e) { if (e.name !== 'NotFoundError') log('Auswahl: ' + e.message); else log('Auswahl abgebrochen.'); return; }
-  const map = await kv.get('devmap', {}); map[device.id] = { kind, name: device.name || '', at: Date.now() }; kv.set('devmap', map);
-  attach(kind, device);
+  let device; const O = OPTS[kind];
+  try { device = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [...new Set([...O.filters.flatMap(f => f.services), ...O.optionalServices])] } : O); }
+  catch (e) { pickFailed(e); return; }
+  remember(kind, device); attach(kind, device);
 }
-function attach(kind, device) {
-  if (devs[kind] && devs[kind].device !== device) disconnect(kind);
-  const d = { kind, device, tries: 0, manual: false, battery: null };
-  devs[kind] = d;
-  device.addEventListener('gattserverdisconnected', () => onLost(d));
-  return setup(d);
+function pickFailed(e, name) {
+  if (e.name === 'NotFoundError' && !/adapter|bluetooth.*(off|unavailable|not available)/i.test(e.message)) { log(name ? 'Auswahl abgebrochen oder ' + name + ' nicht gefunden (eingeschaltet und in der Nähe?).' : 'Auswahl abgebrochen.'); return; }
+  log('Auswahl: ' + e.message); bus.emit('toast', e.name === 'NotFoundError' ? 'Bluetooth ist an diesem Gerät ausgeschaltet. Bitte einschalten und noch einmal versuchen.' : 'Bluetooth-Auswahl nicht möglich: ' + e.message);
 }
-async function setup(d) {
-  set(d.kind, 'busy', { name: d.device.name });
-  log('Verbinde ' + (d.device.name || d.kind) + ' …');
-  try {
-    const srv = await withTimeout(d.device.gatt.connect(), 15000);
-    if (d.kind === 'trainer') await setupTrainer(d, srv);
-    else if (d.kind === 'hr') await setupHr(d, srv);
-    else if (d.kind === 'cad') await setupCsc(d, srv);
-    else await setupClick(d, srv);
-    readBattery(d, srv);
-    d.tries = 0; set(d.kind, 'on', { name: d.device.name });
-    log((d.device.name || d.kind) + ' verbunden.');
-  } catch (e) {
-    log('Fehler bei ' + (d.device.name || d.kind) + ': ' + e.message);
-    set(d.kind, 'error', { name: d.device.name });
-    if (!d.manual && d.tries < 4) { d.tries++; setTimeout(() => devs[d.kind] === d && setup(d), 2000 * d.tries); }
-  }
+async function remember(kind, device, name) { const map = await kv.get('devmap', {}); map[device.id] = { kind, name: device.name || name || '', at: Date.now() }; kv.set('devmap', map); }
+const SETUP = { trainer: (d, s) => setupTrainer(d, s), hr: (d, s) => setupHr(d, s), cad: (d, s) => setupCsc(d, s), click: (d, s) => setupClick(d, s) };
+// quiet: bekanntes Gerät still im Hintergrund suchen; sichtbar wird es erst, wenn die Verbindung steht
+const seekers = new Set();
+function attach(kind, device, quiet = false) {
+  if (!quiet) { disconnect(kind); for (const x of [...seekers]) if (x.kind === kind || x.device === device) { seekers.delete(x); x.link.stop(); } }
+  const d = { kind, device, battery: null, msg: '' };
+  d.link = new Link(device, {
+    quiet, log,
+    setup: async srv => { await SETUP[kind](d, srv); },
+    onLost: () => released(d),
+    onState: (st, err) => {
+      if (st === 'on' && seekers.delete(d)) { if (devs[kind]) { d.link.stop(); return; } devs[kind] = d; for (const x of [...seekers]) if (x.kind === kind) { seekers.delete(x); x.link.stop(); } }
+      if (devs[kind] !== d) return;
+      d.msg = err ? reason(err) : ''; if (st === 'error') released(d);
+      if (st === 'on') { log((device.name || kind) + ' verbunden.'); remember(kind, device); if (kind === 'trainer') resume(); }
+      set(kind, st, { name: device.name });
+    },
+    // Trainer: nur wenn zuletzt getreten wurde (manche senden im Stand nichts). Pulsgurte senden immer.
+    stale: { trainer: 8000, hr: 15000 }[kind], active: kind === 'trainer' ? () => live.power > 0 || live.cadTrainer > 0 : null,
+  });
+  if (quiet) seekers.add(d); else { devs[kind] = d; log('Verbinde ' + (device.name || kind) + ' …'); }
+  return d.link.start();
 }
-function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('Zeitüberschreitung')), ms))]); }
-function onLost(d) {
-  if (d.kind === 'trainer') { T.cp = null; T.ready = false; }
-  if (d.kind === 'click') clearInterval(d.ka);
-  if (devs[d.kind] !== d) return;
-  set(d.kind, d.manual ? 'off' : 'error', { name: d.device.name });
-  log((d.device.name || d.kind) + ' getrennt.');
-  if (!d.manual && d.tries < 6) { d.tries++; setTimeout(() => devs[d.kind] === d && setup(d), 1500 * d.tries); }
+// Verbindung weg: Steuerung stilllegen, aber nur, wenn sie noch zu diesem Gerät gehört
+function released(d) {
+  if (d.kind === 'trainer' && T.dev === d) { T.cp = null; T.ready = false; T.busy = false; T.ack = null; }
+  if (d.kind === 'click') { clearInterval(d.ka); click.state = {}; }
 }
+// Sofort noch einmal versuchen, statt auf den nächsten automatischen Versuch zu warten
+export function retryNow(kind) { const l = devs[kind]?.link; if (l) { l.gaveUp = false; l.missing = 0; l.tries = 0; l.kick(); } }
+export const anyConnected = () => Object.values(devs).some(d => d && ['on', 'busy'].includes(d.link.state));
 export function disconnect(kind) {
   const d = devs[kind]; if (!d) return;
-  d.manual = true; try { d.device.gatt.disconnect(); } catch (e) { }
-  devs[kind] = null; set(kind, 'off');
+  devs[kind] = null; released(d); d.link.stop(); log((d.device.name || kind) + ' getrennt.'); set(kind, 'off');
 }
 async function readBattery(d, srv) {
-  try { const s = await srv.getPrimaryService(U.batt); const c = await s.getCharacteristic(U.battL); d.battery = (await c.readValue()).getUint8(0); bus.emit('dev', { kind: d.kind, st: status[d.kind] }); } catch (e) { }
+  try { const c = await within((await within(srv.getPrimaryService(U.batt), 2500)).getCharacteristic(U.battL), 2500); d.battery = (await within(c.readValue(), 2500)).getUint8(0); } catch (e) { }
 }
 
 // Zuletzt genutzte Geräte (Name je Art), für die Schnellauswahl
@@ -101,10 +103,9 @@ export async function knownDevices() {
 export async function reconnectByName(kind, name) {
   const s = support(); if (!s.ok) { log(s.text); bus.emit('bt-unsupported', s); return false; }
   let device;
-  try { device = await navigator.bluetooth.requestDevice({ filters: [{ name }], optionalServices: OPTS[kind].optionalServices }); }
-  catch (e) { log(e.name === 'NotFoundError' ? 'Auswahl abgebrochen oder ' + name + ' nicht gefunden (eingeschaltet und in der Nähe?).' : 'Auswahl: ' + e.message); return false; }
-  const map = await kv.get('devmap', {}); map[device.id] = { kind, name: device.name || name, at: Date.now() }; kv.set('devmap', map);
-  attach(kind, device); return true;
+  try { device = await navigator.bluetooth.requestDevice({ filters: [{ name }], optionalServices: [...OPTS[kind].filters.flatMap(f => f.services), ...OPTS[kind].optionalServices] }); }
+  catch (e) { pickFailed(e, name); return false; }
+  remember(kind, device, name); attach(kind, device); return true;
 }
 // Bereits erlaubte Geräte ohne Auswahldialog neu verbinden. Das geht nur, wenn der Browser der App ihre erlaubten
 // Geräte zurückgibt (navigator.bluetooth.getDevices). Chrome macht das bisher oft nur mit einer Zusatzeinstellung.
@@ -117,41 +118,37 @@ export async function reconnectKnown() {
   try { list = await navigator.bluetooth.getDevices(); } catch (e) { return { n: 0, why: 'noapi' }; }
   if (!list.length) return { n: 0, why: Object.keys(map).length ? 'empty' : 'none' };
   for (const device of list) {
-    const v = map[device.id], kind = typeof v === 'string' ? v : v?.kind; if (!kind || devs[kind]) continue;
-    n++;
-    try {
-      if (device.watchAdvertisements) {
-        const ac = new AbortController();
-        device.addEventListener('advertisementreceived', () => { ac.abort(); attach(kind, device); }, { once: true });
-        await device.watchAdvertisements({ signal: ac.signal });
-        setTimeout(() => ac.abort(), 30000);
-      } else attach(kind, device);
-    } catch (e) { attach(kind, device); }
+    const v = map[device.id], kind = typeof v === 'string' ? v : v?.kind; if (!kind || !KINDS[kind] || devs[kind]) continue;
+    n++; const x = [...seekers].find(x => x.device === device); if (x) x.link.kick(); else attach(kind, device, true);
   }
   if (n) log(n + ' bekannte Geräte werden gesucht …');
   return { n, why: n ? '' : 'connected' };
 }
 
 /* ---------------- FTMS ---------------- */
-const T = { cp: null, ready: false, busy: false, pending: null, last: '', lastT: 0, resRange: null, powRange: null };
+const T = { cp: null, ready: false, busy: false, pending: null, last: '', lastT: 0, resRange: null, powRange: null, dev: null, ack: null, cmd: null };
 export const trainer = T;
 async function setupTrainer(d, srv) {
+  T.dev = d; T.mute = 0; T.cp = null; T.ready = false; T.busy = false; T.ack = null; T.last = '';
   const s = await srv.getPrimaryService(U.ftms);
   const ibd = await s.getCharacteristic(U.ibd);
-  ibd.addEventListener('characteristicvaluechanged', e => parseIbd(e.target.value));
+  ibd.addEventListener('characteristicvaluechanged', e => { d.link.beat(); parseIbd(e.target.value); });
   await ibd.startNotifications();
-  T.cp = await s.getCharacteristic(U.cp);
-  T.cp.addEventListener('characteristicvaluechanged', e => {
-    const v = e.target.value;
-    if (v.getUint8(0) === 0x80 && v.getUint8(2) !== 1) log('Trainer lehnt Befehl 0x' + v.getUint8(1).toString(16) + ' ab (Code ' + v.getUint8(2) + ')');
-  });
-  await T.cp.startNotifications();
-  await T.cp.writeValueWithResponse(new Uint8Array([0x00]));
-  await T.cp.writeValueWithResponse(new Uint8Array([0x07]));
+  let cp = null;
+  try { cp = await s.getCharacteristic(U.cp); } catch (e) { if (e.name !== 'NotFoundError') throw e; log('Dieser Trainer sendet nur Werte, er lässt sich nicht steuern.'); }
+  if (cp) {
+    cp.addEventListener('characteristicvaluechanged', e => { const v = e.target.value; if (v.getUint8(0) === 0x80) T.ack?.(v.getUint8(1), v.getUint8(2)); });
+    await cp.startNotifications();
+    const res = await order(cp, [0x00]); // Steuerung anfordern, nur wer sie hat, darf regeln
+    if (res && res !== 1) log('Der Trainer gibt die Steuerung noch nicht frei (Code ' + res + '). Ist eine andere App verbunden?');
+    await order(cp, [0x07]);
+  }
   // Bereiche, die der Trainer selbst meldet: Widerstandsstufen (0,1er Schritte) und Leistung (W)
   try { const v = await (await s.getCharacteristic(U.resRange)).readValue(); T.resRange = { min: v.getInt16(0, true) / 10, max: v.getInt16(2, true) / 10, inc: v.getUint16(4, true) / 10 }; log(`Widerstand einstellbar: ${T.resRange.min} … ${T.resRange.max} (Schritt ${T.resRange.inc})`); } catch (e) { T.resRange = null; }
   try { const v = await (await s.getCharacteristic(U.powRange)).readValue(); T.powRange = { min: v.getInt16(0, true), max: v.getInt16(2, true), inc: v.getUint16(4, true) }; log(`Leistung regelbar: ${T.powRange.min} … ${T.powRange.max} W`); } catch (e) { T.powRange = null; }
-  T.ready = true; T.last = '';
+  await readBattery(d, srv);
+  if (devs.trainer !== d && !seekers.has(d)) return; // inzwischen getrennt oder ersetzt
+  T.cp = cp; T.ready = !!cp;
   // Modell am Namen erkennen und passende Voreinstellungen (z. B. Max-Leistung) übernehmen
   try { const DB = await import('./devicedb.js'), t = DB.onTrainer(d.device?.name, T); log(t ? `Erkannt: ${t.name} – max. ${profile.maxW} W` : `Unbekannter Trainer „${d.device?.name || '?'}“ – Einstellungen unter Geräte prüfen`); } catch (e) { }
   bus.emit('trainerInfo');
@@ -171,17 +168,36 @@ function parseIbd(v) {
   if (f & 512) { const h = v.getUint8(o); if (h && !devs.hr) { live.hr = h; live.hrT = performance.now(); } o += 1; }
   bus.emit('data');
 }
+// Befehl schreiben und kurz auf die Antwort des Trainers warten. Ergebnis: 1 = angenommen, 0 = keine Antwort, sonst Fehlercode
+async function order(cp, bytes) {
+  let got; const answer = new Promise(r => { got = r; }); T.ack = (op, res) => { if (op === bytes[0]) got(res); };
+  await write(cp, new Uint8Array(bytes));
+  const res = await Promise.race([answer, wait(T.mute >= 3 ? 0 : 1500).then(() => 0)]);
+  T.mute = res ? 0 : (T.mute || 0) + 1; return res; // Trainer, die nie antworten, bremsen die Steuerung nicht aus
+}
 function queue(bytes) {
+  T.cmd = bytes; // letzter Wunsch: wird nach einer Unterbrechung erneut gesendet
   const key = Array.from(bytes).join(',');
   if (key === T.last && performance.now() - T.lastT < 4000) return;
   T.pending = bytes; pump();
 }
+// Nach dem (Wieder-)Verbinden: Ziel von vorher erneut setzen, sonst bliebe der Trainer ohne Widerstand
+function resume() { if (T.cmd && (control.target != null || control.grade != null || control.res != null)) queue(T.cmd); }
+let fails = 0;
 async function pump() {
   if (T.busy || !T.pending || !T.cp || !T.ready) return;
-  T.busy = true; const b = T.pending; T.pending = null;
-  try { await T.cp.writeValueWithResponse(b); T.last = Array.from(b).join(','); T.lastT = performance.now(); }
-  catch (e) { log('Senden fehlgeschlagen: ' + e.message); }
-  T.busy = false; if (T.pending) pump();
+  T.busy = true; const cp = T.cp, b = T.pending; T.pending = null; let again = 0;
+  try {
+    const res = await order(cp, b); if (T.cp !== cp) { T.pending ||= b; return; } // Verbindung wurde inzwischen erneuert
+    fails = 0; T.last = Array.from(b).join(','); T.lastT = performance.now();
+    if (res > 1) log('Trainer lehnt Befehl 0x' + b[0].toString(16) + ' ab (Code ' + res + ')');
+    if (res === 5 && performance.now() - (T.askT ?? -1e9) > 5000) { T.askT = performance.now(); log('Steuerung wird neu angefordert …'); await order(cp, [0x00]); await order(cp, [0x07]); T.pending ||= b; T.last = ''; } // Steuerung verloren (z. B. an eine andere App)
+  } catch (e) {
+    if (T.cp !== cp) { T.pending ||= b; return; }
+    T.pending ||= b; again = 400; log('Senden fehlgeschlagen: ' + e.message);
+    if (++fails >= 4) { fails = 0; T.busy = false; T.cp = null; T.ready = false; log('Trainer nimmt keine Befehle mehr an, verbinde neu …'); T.dev?.link.close(); return; }
+  } finally { if (T.cp === cp) T.busy = false; }
+  if (T.pending) setTimeout(pump, again);
 }
 export const control = { target: null, grade: null, sent: null, res: null };
 // Rollen-Trimm: Faktor je Wattstufe (Profil › ergTrim = [[W, k], …]), linear dazwischen
@@ -235,20 +251,20 @@ export function setGrade(g) {
 async function setupHr(d, srv) {
   const c = await (await srv.getPrimaryService(U.hr)).getCharacteristic(U.hrm);
   c.addEventListener('characteristicvaluechanged', e => {
-    const v = e.target.value, f = v.getUint8(0);
+    d.link.beat(); const v = e.target.value, f = v.getUint8(0);
     const h = f & 1 ? v.getUint16(1, true) : v.getUint8(1);
     if (h > 0) { live.hr = h; live.hrT = performance.now(); bus.emit('data'); }
-    if (f & 16) import('./sensors.js').then(m => m.addRr('main-hr', m.hrFrom(v).rr, d.name || 'Pulsgurt')).catch(() => { }); // RR-Abstände → HRV
+    if (f & 16) import('./sensors.js').then(m => m.addRr('main-hr', m.hrFrom(v).rr, d.device.name || 'Pulsgurt')).catch(() => { }); // RR-Abstände → HRV
   });
-  await c.startNotifications();
+  await c.startNotifications(); await readBattery(d, srv);
 }
 
 /* ---------------- Trittfrequenz ---------------- */
 const C = { rev: null, time: null, lastChange: 0 };
 async function setupCsc(d, srv) {
   const c = await (await srv.getPrimaryService(U.csc)).getCharacteristic(U.cscm);
-  c.addEventListener('characteristicvaluechanged', e => parseCsc(e.target.value));
-  await c.startNotifications();
+  c.addEventListener('characteristicvaluechanged', e => { d.link.beat(); parseCsc(e.target.value); });
+  C.rev = null; await c.startNotifications(); await readBattery(d, srv);
 }
 function parseCsc(v) {
   const f = v.getUint8(0); let o = 1;
@@ -272,8 +288,8 @@ async function setupClick(d, srv) {
   try { s = await srv.getPrimaryService(U.zw); } catch (e) { s = await srv.getPrimaryService(U.zwFc); v2 = true; }
   const chars = await s.getCharacteristics();
   const find = n => chars.find(c => c.uuid.startsWith('0000000' + n));
-  const notify = find(2), write = find(3), ind = find(4);
-  if (!notify || !write) throw new Error('Controller-Merkmale nicht gefunden');
+  const notify = find(2), wr = find(3), ind = find(4);
+  if (!notify || !wr) throw new Error('Controller-Merkmale nicht gefunden');
   notify.addEventListener('characteristicvaluechanged', e => parseClick(e.target.value));
   await notify.startNotifications();
   if (ind) {
@@ -286,9 +302,9 @@ async function setupClick(d, srv) {
   }
   const ride = [0x52, 0x69, 0x64, 0x65, 0x4f, 0x6e];
   const hs = new Uint8Array(v2 ? ride.concat([2, 3]) : ride);
-  await write.writeValueWithResponse(hs);
-  clearInterval(d.ka);
-  if (v2) d.ka = setInterval(() => write.writeValueWithResponse(hs).catch(() => { }), 3000);
+  await write(wr, hs); await readBattery(d, srv);
+  clearInterval(d.ka); let ping = false;
+  if (v2) d.ka = setInterval(async () => { if (ping) return; ping = true; try { await write(wr, hs); } catch (e) { } ping = false; }, 3000);
   d.v2 = v2;
 }
 function varints(b, o) {

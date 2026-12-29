@@ -134,7 +134,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .devcard[data-st=on] .devicon{color:var(--ok)}.devcard[data-st=demo] .devicon{color:var(--cad)}.devcard[data-st=busy] .devicon{color:var(--warn)}.devcard[data-st=error] .devicon{color:var(--hr)}
 .devname{font-weight:600}.devstate{color:var(--soft)}
 .devval{font-size:30px;font-weight:700;text-align:right}.devval small{font-size:14px;color:var(--soft);font-weight:500}
-.devbtns{grid-column:2/4;display:flex;gap:6px;justify-content:flex-end}
+.devbtns{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.devbtns .btn{flex:none}
+.devwhy{margin-top:3px;line-height:1.35}.devany{margin:6px 0}.row:has(>[data-act=any]){margin-top:8px}
 .routepick{display:flex;gap:10px;padding-bottom:6px;scroll-snap-type:x mandatory}
 .rcard{flex:0 0 210px;scroll-snap-align:start;text-align:left;background:var(--panel2);border:2px solid transparent;border-radius:13px;padding:10px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
 .rcard.on{border-color:var(--acc);background:var(--panel3)}

@@ -5,6 +5,7 @@ import { live, profile } from './state.js';
 import { bus } from './util.js';
 import { kv } from './db.js';
 import { log, support } from './ble.js';
+import { Link, write } from './btlink.js';
 
 const STD = { cp: 0x1818, cpm: 0x2a63, csc: 0x1816, cscm: 0x2a5b, hr: 0x180d, hrm: 0x2a37, rsc: 0x1814, batt: 0x180f, temp: 0x1809, env: 0x181a };
 // Damit der Browser Zugriff gewährt, muss jeder Dienst vorher genannt werden: alle Standard-Dienste plus bekannte Herstellerdienste
@@ -56,17 +57,20 @@ export async function addSensor(extra = [], preset = 'any') {
   await connectSensor(entry, device);
   return entry;
 }
-export async function removeSensor(id) { const c = sensors.conn.get(id); c && (c.manual = true); try { c?.device.gatt.disconnect(); } catch (e) { } sensors.conn.delete(id); sensors.list = sensors.list.filter(x => x.id !== id); await save(); emit(); }
+export async function removeSensor(id) { const c = sensors.conn.get(id); c?.link.stop(); clearInterval(c?.pollT); sensors.conn.delete(id); sensors.list = sensors.list.filter(x => x.id !== id); await save(); emit(); }
 export async function updateSensor(entry) { const i = sensors.list.findIndex(x => x.id === entry.id); if (i >= 0) sensors.list[i] = entry; await save(); const c = sensors.conn.get(entry.id); if (c) c.entry = entry; emit(); }
 
 // Verbinden: alle Dienste und Messwerte auflisten, Standards auswerten, Zuordnungen abonnieren
-export async function connectSensor(entry, device) {
-  const c = { entry, device, status: 'busy', services: [], values: {}, manual: false };
+export async function connectSensor(entry, device, quiet = false) {
+  const old = sensors.conn.get(entry.id); if (old) { old.link.stop(); clearInterval(old.pollT); }
+  const c = { entry, device, status: quiet ? 'off' : 'busy', services: [], values: {} };
+  c.link = new Link(device, { quiet, log, setup: srv => readAll(c, srv), onState: st => { if (sensors.conn.get(entry.id) !== c) return; c.status = st; if (st === 'on') { log((device.name || 'Sensor') + ' verbunden (' + c.services.length + ' Dienste).'); if (c.fan) startFan(c); } emit(); } });
   sensors.conn.set(entry.id, c); emit();
-  device.addEventListener('gattserverdisconnected', () => { c.status = 'error'; emit(); if (!c.manual) setTimeout(() => sensors.conn.get(entry.id) === c && connectSensor(entry, device).catch(() => { }), 3000); });
-  try {
-    const srv = await device.gatt.connect();
-    for (const s of await srv.getPrimaryServices()) {
+  return c.link.start();
+}
+async function readAll(c, srv) {
+  const entry = c.entry; c.services = []; c.polls = []; c.fan = null; clearInterval(c.pollT);
+  for (const s of await srv.getPrimaryServices()) {
       const svc = { uuid: s.uuid, label: serviceLabel(s.uuid), chars: [] };
       let chars = []; try { chars = await s.getCharacteristics(); } catch (e) { }
       for (const ch of chars) {
@@ -83,11 +87,7 @@ export async function connectSensor(entry, device) {
       }
       c.services.push(svc);
     }
-    c.status = 'on'; log((device.name || 'Sensor') + ' verbunden (' + c.services.length + ' Dienste).');
-    if (c.polls?.length) { clearInterval(c.pollT); c.pollT = setInterval(() => c.status === 'on' ? c.polls.forEach(f => f()) : clearInterval(c.pollT), 30000); } // Raumklima u. Ä. nur lesbar: alle 30 s abfragen
-    if (c.fan) startFan(c);
-  } catch (e) { c.status = 'error'; log('Sensor ' + (device.name || '') + ': ' + e.message); }
-  emit();
+    if (c.polls.length) c.pollT = setInterval(() => { if (c.status === 'on') c.polls.forEach(f => f()); }, 30000); // Raumklima u. Ä. nur lesbar: alle 30 s abfragen
 }
 // Bekannte Geräte beim Start wieder verbinden (wo der Browser es kann)
 export async function reconnectSensors() {
@@ -95,10 +95,7 @@ export async function reconnectSensors() {
   if (!sensors.list.length || !support().ok || !navigator.bluetooth.getDevices) return;
   for (const device of await navigator.bluetooth.getDevices()) {
     const entry = sensors.list.find(x => x.id === device.id); if (!entry || sensors.conn.has(entry.id)) continue;
-    try {
-      if (device.watchAdvertisements) { const ac = new AbortController(); device.addEventListener('advertisementreceived', () => { ac.abort(); connectSensor(entry, device); }, { once: true }); await device.watchAdvertisements({ signal: ac.signal }); setTimeout(() => ac.abort(), 30000); }
-      else connectSensor(entry, device);
-    } catch (e) { }
+    connectSensor(entry, device, true);
   }
 }
 
@@ -122,10 +119,11 @@ export function addRr(id, list, src = 'Pulsgurt') {
 /* ---------- Lüfter: folgt Tempo oder Puls ---------- */
 const fans = new Set();
 function startFan(c) {
+  c.fanPct = null;
   fans.add(c);
-  (async () => { try { await c.fan.writeValueWithResponse(new Uint8Array([0x04, 0x04])); } catch (e) { } })(); // Handsteuerung
+  (async () => { try { await write(c.fan, new Uint8Array([0x04, 0x04])); } catch (e) { } })(); // Handsteuerung
 }
-export async function fanSet(c, pct) { const v = Math.max(0, Math.min(100, Math.round(pct))); if (c.fanPct === v) return; c.fanPct = v; try { await c.fan.writeValueWithResponse(new Uint8Array([0x02, v])); } catch (e) { } }
+export async function fanSet(c, pct) { const v = Math.max(0, Math.min(100, Math.round(pct))); if (c.fanPct === v || c.fanBusy) return; c.fanBusy = true; try { await write(c.fan, new Uint8Array([0x02, v])); c.fanPct = v; } catch (e) { } c.fanBusy = false; }
 // Alle 2 s: Lüfterstärke nach Einstellung (profile.fanMode: speed | hr | fixed | off)
 setInterval(() => {
   if (!fans.size) return; const m = profile.fanMode || 'speed', now = performance.now();

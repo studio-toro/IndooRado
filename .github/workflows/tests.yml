@@ -36,3 +36,5 @@ jobs:
         run: (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2 && curl -sf http://localhost:8765/ >/dev/null
       - name: Rauchtest
         run: node tests/smoke.mjs
+      - name: Bluetooth-Verbindung (nachgebaute Geräte)
+        run: node tests/ble.mjs
