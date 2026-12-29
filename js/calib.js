@@ -17,7 +17,7 @@ export function calibCard(box) {
   const L = () => resLimits();
   const draw = () => {
     const R = trainer.resRange, P = trainer.powRange, on = status.trainer === 'on' || demo.on;
-    box.innerHTML = `<h2>🎚️ Rolle trimmen</h2>
+    box.innerHTML = `
       <p class="small muted">Wenn der Trainer die Ziel-Watt nicht ganz erreicht (z. B. über 350–400 W bei normaler Trittfrequenz), hier nachschärfen. Der Trimm gilt danach für Workouts, ERG und virtuelle Gänge.</p>
       <p class="small">${R ? `Der Trainer meldet einstellbaren Widerstand <b>${R.min} … ${R.max}</b> (Schritt ${R.inc})` : 'Der Trainer meldet keinen Widerstandsbereich (die App nimmt 0 … 100 an)'}${P ? ` und regelbare Leistung <b>${P.min} … ${P.max} W</b>.` : '.'} Max. Trainerleistung im Profil: <b>${profile.maxW} W</b>.</p>
       <div class="seg sm" id="cMode"><button aria-pressed="${!res()}" data-m="erg">ERG + Trimm (Trainer regelt)</button><button aria-pressed="${res()}" data-m="res">Widerstand (App regelt nach)</button></div>

@@ -58,69 +58,65 @@ function liveVal(kind) {
 }
 const stText = { off: 'Nicht verbunden', busy: 'Verbinde …', on: 'Verbunden', error: 'Keine Verbindung', demo: 'Demo' };
 
-// Gerätekarten mit Live-Werten
+// Geräteliste mit Live-Werten: je Gerät eine Zeile und genau eine Hauptaktion, alles Seltene steckt im ⋯-Menü
 export function deviceCards(el) {
-  const sup = support();
+  const sup = support(); let known = {};
   el.innerHTML = `
     ${sup.ok ? '' : `<div class="warn"><b>Bluetooth ist hier nicht verfügbar.</b> ${esc(sup.text)}<div class="small" style="margin-top:6px">Ohne Geräte kannst du alles im Demo-Modus ausprobieren.</div></div>`}
-    <div class="devgrid">${Object.keys(KINDS).map(k => `
+    <div class="devrows">${Object.keys(KINDS).map(k => `
       <div class="devcard" data-kind="${k}">
         <div class="devicon">${ICON[k]}</div>
-        <div class="devinfo"><div class="devname">${KINDS[k].label}</div><div class="devstate small"></div><div class="devwhy small muted" hidden></div></div>
+        <div class="devinfo"><div class="devname">${KINDS[k].label}</div><div class="devstate small"></div></div>
         <div class="devval num"></div>
-        <div class="devbtns"><button class="btn sm pri" data-act="conn">Verbinden</button><button class="btn sm" data-act="again">Erneut versuchen</button><button class="btn sm ghost" data-act="disc">Trennen</button></div>
+        <button class="btn sm devgo"></button>
+        <details class="devmenu"><summary aria-label="Weitere Aktionen" title="Weitere Aktionen">⋯</summary><div class="devpop">
+          <button data-act="conn">Anderes Gerät wählen</button><button data-act="all">Alle Bluetooth-Geräte zeigen</button><button data-act="disc" class="danger">Trennen</button></div></details>
+        <div class="devwhy small" hidden></div>
       </div>`).join('')}</div>
-    <div class="row" style="margin-top:10px">
-      <button class="btn sm" data-act="known" title="Verbindet zuletzt genutzte Geräte ohne Auswahlfenster, wenn der Browser das erlaubt">Bekannte Geräte suchen</button>
+    <div class="devfoot">
       <label class="switch"><input type="checkbox" data-act="demo" ${demo.on ? 'checked' : ''}><span></span> Demo-Geräte</label>
-    </div>
-    ${sup.ok ? `<div class="row wrap"><button class="btn sm ghost" data-act="any" aria-expanded="false">Gerät erscheint nicht in der Liste?</button>${canAuto() ? '' : '<button class="btn sm ghost" data-act="auto">⚡ Automatisch verbinden einrichten</button>'}</div>
-    <div class="devany" hidden><p class="small muted">Manche Geräte melden sich nicht als das, was sie sind. Wähle die Art, dann zeigt die Auswahl alle Bluetooth-Geräte in der Nähe.</p><div class="row wrap">${Object.keys(KINDS).map(k => `<button class="btn sm" data-act="all" data-k="${k}">${KINDS[k].label}</button>`).join('')}</div></div>` : ''}
-    <div class="row wrap devquick" hidden><span class="small muted">Zuletzt genutzt:</span></div>
-    <div class="row">
-      ${demo.on ? `<label class="small muted row" style="gap:6px">Demo-Kadenz <input type="range" min="0" max="120" value="${demo.cad}" data-act="dcad" style="width:110px"></label>` : ''}
+      ${demo.on ? `<label class="small muted row devcadl">Demo-Kadenz <input type="range" min="0" max="120" value="${demo.cad}" data-act="dcad"></label>` : ''}
+      ${!sup.ok ? '' : canAuto() ? '<button class="linkbtn small" data-act="known" title="Verbindet zuletzt genutzte Geräte ohne Auswahlfenster, wenn der Browser das erlaubt">Bekannte Geräte suchen</button>' : '<button class="linkbtn small" data-act="auto">⚡ Automatisch verbinden</button>'}
     </div>`;
+  const put = (n, t) => { if (n.textContent !== t) n.textContent = t; };
   const upd = () => {
     for (const card of el.querySelectorAll('.devcard')) {
-      const k = card.dataset.kind, st = status[k], d = devs[k];
+      const k = card.dataset.kind, st = status[k], d = devs[k], old = known[k], q = s => card.querySelector(s);
       card.dataset.st = st;
-      card.querySelector('.devstate').textContent = (d?.device?.name ? d.device.name + ' · ' : (st === 'off' ? KINDS[k].hint + ' · ' : '')) + stText[st] + (d?.battery != null ? ` · Akku ${d.battery} %` : '');
-      const why = card.querySelector('.devwhy'), wt = st === 'error' && d ? (d.msg ? `<span>Das Gerät ${esc(d.msg)}</span> ` : '') + (d.link.gaveUp ? '' : '<span>Die App versucht es automatisch weiter.</span>') : ''; if (why.dataset.t !== wt) { why.dataset.t = wt; why.innerHTML = wt; } why.hidden = !wt;
-      card.querySelector('[data-act=again]').hidden = st !== 'error' || !d;
-      const v = liveVal(k);
-      card.querySelector('.devval').innerHTML = (st === 'on' || st === 'demo') ? `${esc(v)}${unit[k] && v !== '–' ? `<small> ${unit[k]}</small>` : ''}` : '';
-      card.querySelector('[data-act=conn]').hidden = st === 'on' || st === 'busy';
-      card.querySelector('[data-act=disc]').hidden = !d;
+      put(q('.devstate'), d ? [d.device?.name, st === 'on' && d.battery != null ? `Akku ${d.battery} %` : st === 'on' && d.device?.name ? '' : stText[st]].filter(Boolean).join(' · ') : st === 'demo' ? stText.demo : old ? `Zuletzt: ${old.name}` : KINDS[k].hint);
+      const v = liveVal(k), h = (st === 'on' || st === 'demo') ? `${esc(v)}${unit[k] && v !== '–' ? `<small> ${unit[k]}</small>` : ''}` : '', V = q('.devval');
+      if (V.dataset.h !== h) { V.dataset.h = h; V.innerHTML = h; }
+      const go = q('.devgo'), act = st === 'error' && d ? 'again' : 'go'; go.dataset.act = act; go.classList.toggle('pri', act === 'go');
+      put(go, st === 'busy' ? stText.busy : act === 'again' ? 'Erneut versuchen' : 'Verbinden'); go.disabled = st === 'busy'; go.hidden = !sup.ok || st === 'on' || st === 'demo';
+      q('.devmenu').hidden = !sup.ok; q('[data-act=disc]').hidden = !d;
+      const why = q('.devwhy'), wt = st === 'error' && d ? (d.msg ? `<span>Das Gerät ${esc(d.msg)}</span> ` : '') + (d.link.gaveUp ? '' : '<span>Die App versucht es automatisch weiter.</span>') : '';
+      if (why.dataset.t !== wt) { why.dataset.t = wt; why.innerHTML = wt; } why.hidden = !wt;
     }
   };
+  const shut = e => { for (const m of el.querySelectorAll('.devmenu[open]')) if (!e || !m.contains(e.target) || e.target.closest('[data-act]')) m.open = false; };
+  document.addEventListener('click', shut);
+  const esk = e => { if (e.key === 'Escape') shut(); }; document.addEventListener('keydown', esk);
   el.onclick = e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
-    const k = b.closest('.devcard')?.dataset.kind;
-    if (b.dataset.act === 'conn') connect(k);
-    if (b.dataset.act === 'again') retryNow(k);
-    if (b.dataset.act === 'auto') autoHelp();
-    if (b.dataset.act === 'any') { const box = el.querySelector('.devany'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); }
-    if (b.dataset.act === 'all') connect(b.dataset.k, true);
-    if (b.dataset.act === 'disc') disconnect(k);
-    if (b.dataset.act === 'quick') reconnectByName(b.dataset.k, b.dataset.n);
-    if (b.dataset.act === 'known') reconnectKnown().then(async r => {
-      if (r.n) return;
-      const K = await knownDevices(), have = Object.keys(K).filter(k => !devs[k]);
-      const msg = { nobt: 'Bluetooth ist in diesem Browser nicht verfügbar.', connected: 'Alle bekannten Geräte sind schon verbunden.', none: 'Noch keine Geräte verbunden – einmal über „Verbinden“ auswählen, danach merkt sich die App sie.' }[r.why]
-        || (have.length ? 'Dein Browser gibt gespeicherte Geräte nicht ohne Auswahlfenster frei. Tippe auf den Gerätenamen unter „Zuletzt genutzt“ – dann erscheint nur noch dieses Gerät zur Auswahl.' : 'Dein Browser gibt gespeicherte Geräte nicht ohne Auswahlfenster frei. Verbinde sie einmal über „Verbinden“, danach erscheinen sie hier zum Schnellverbinden.');
-      bus.emit('toast', msg);
+    const k = b.closest('.devcard')?.dataset.kind, a = b.dataset.act;
+    if (a === 'go') { if (known[k]) reconnectByName(k, known[k].name); else connect(k); } // bekanntes Gerät: Auswahl zeigt nur noch dieses
+    if (a === 'conn') connect(k);
+    if (a === 'again') retryNow(k);
+    if (a === 'auto') autoHelp();
+    if (a === 'all') connect(k, true);
+    if (a === 'disc') disconnect(k);
+    if (a === 'known') reconnectKnown().then(r => {
+      if (r.n) return toast('Bekannte Geräte werden gesucht …', 2500);
+      toast({ connected: 'Alle bekannten Geräte sind schon verbunden.', none: 'Noch keine Geräte verbunden – einmal über „Verbinden“ auswählen, danach merkt sich die App sie.' }[r.why] || 'Der Browser hat sich noch keine Geräte gemerkt. Wähle sie einmal über „Verbinden“ aus.', 5000);
     });
   };
-  el.onchange = e => { if (e.target.dataset.act === 'demo') { setDemo(e.target.checked); deviceCards(el); } };
+  el.onchange = e => { if (e.target.dataset.act === 'demo') { setDemo(e.target.checked); off(); off = deviceCards(el); } };
   el.oninput = e => { if (e.target.dataset.act === 'dcad') demo.cad = +e.target.value; };
-  // Zuletzt genutzte Geräte als Ein-Klick-Knöpfe (Auswahlfenster zeigt dann nur dieses Gerät)
-  const quick = async () => { const q = el.querySelector('.devquick'); if (!q || !sup.ok) return; const K = await knownDevices(), ks = Object.keys(K).filter(k => KINDS[k] && status[k] !== 'on' && status[k] !== 'busy');
-    q.hidden = !ks.length; q.innerHTML = '<span class="small muted">Zuletzt genutzt:</span>' + ks.map(k => `<button class="btn sm" data-act="quick" data-k="${k}" data-n="${esc(K[k].name)}">🔁 ${esc(K[k].name)} <small class="muted">${esc(KINDS[k].label)}</small></button>`).join(''); };
-  quick();
-  upd();
-  const offs = [bus.on('dev', () => { upd(); quick(); })];
-  let t = setInterval(upd, 500);
-  return () => { offs.forEach(f => f()); clearInterval(t); };
+  const quick = async () => { known = await knownDevices(); upd(); };
+  quick(); upd();
+  const offDev = bus.on('dev', () => { upd(); quick(); }), t = setInterval(upd, 500);
+  let off = () => { offDev(); clearInterval(t); document.removeEventListener('click', shut); document.removeEventListener('keydown', esk); };
+  return () => off();
 }
 
 export function levelBar() {

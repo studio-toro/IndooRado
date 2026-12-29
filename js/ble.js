@@ -10,10 +10,10 @@ const U = {
   zw: '00000001-19ca-4651-86e5-fa29dcdd09d1', zwFc: '0000fc82-0000-1000-8000-00805f9b34fb',
 };
 export const KINDS = {
-  trainer: { label: 'Smart-Trainer', hint: 'Rolle mit Bluetooth-Steuerung (FTMS)' },
-  hr: { label: 'Herzfrequenz', hint: 'Brustgurt, Armband oder Uhr mit Pulsübertragung' },
+  trainer: { label: 'Smart-Trainer', hint: 'Rolle mit Bluetooth' },
+  hr: { label: 'Herzfrequenz', hint: 'Gurt, Armband oder Uhr' },
   cad: { label: 'Trittfrequenz', hint: 'Kurbel- oder Pedalsensor' },
-  click: { label: 'Lenkertasten', hint: 'Schalt-Controller – zum Aufwecken eine Taste drücken' },
+  click: { label: 'Lenkertasten', hint: 'Zum Aufwecken Taste drücken' },
 };
 export const devs = { trainer: null, hr: null, cad: null, click: null };
 export const status = { trainer: 'off', hr: 'off', cad: 'off', click: 'off' };

@@ -10,35 +10,44 @@ import * as DB from '../devicedb.js';
 import { trainer as TR } from '../ble.js';
 
 let off = [];
+// Kopf einer aufklappbaren Zeile: Symbol, Titel, kurze Erklärung (fold.js macht daraus die Zeile)
+const hd = (ic, t, d) => `<div class="row dgr"><span class="dgi" aria-hidden="true">${ic}</span><h2>${t}</h2><small>${d}</small></div>`;
 export async function render(el) {
   el.innerHTML = `
-  <section class="pagehead"><h1>Geräte</h1></section>
-  <section class="card"><div id="devs"></div></section>
-  <section class="grid2">
-    <div class="card"><h2>Lenkertasten</h2>
+  <section class="pagehead devhead"><h1>Geräte</h1><p class="muted" id="devSum"></p></section>
+  <section class="card devmain"><div id="devs"></div></section>
+  <h3 class="dgh">Trainer</h3>
+  <div class="devgroup">
+    <section class="card">${hd('⚙️', 'Trainer einstellen', 'Modell, Höchstleistung und Fahrgefühl')}<div class="form" id="devSet"></div></section>
+    <section class="card">${hd('🎚️', 'Rolle trimmen', 'Wenn die Zielwatt nicht genau ankommen')}<div id="calCard"></div></section>
+    <section class="card">${hd('🧪', 'Trainer testen', 'Nimmt er Befehle an?')}<div>
+      <p class="small muted">Prüft, ob der Trainer Befehle annimmt. Vorher treten.</p>
+      <div class="row"><button class="btn" data-w="100">ERG 100 W</button><button class="btn" data-w="200">ERG 200 W</button><button class="btn" data-g="0">Steigung 0 %</button><button class="btn" data-g="5">Steigung 5 %</button></div>
+    </div></section>
+  </div>
+  <h3 class="dgh">Sensoren und Tasten</h3>
+  <div class="devgroup">
+    <section class="card">${hd('📡', 'Weitere Sensoren', 'Powermeter, Raumklima, Lüfter und mehr')}<div class="form" id="snCard"></div></section>
+    <section class="card">${hd('🎛️', 'Lenkertasten', 'Schalten am Lenker, Tasten anlernen')}<div>
       <p class="small muted">Schalt-Controller und Bluetooth-Tasten am Lenker. Manche Modelle müssen regelmäßig in der App des Herstellers verbunden werden, sonst bleiben sie gesperrt. Falls + und − vertauscht sind oder nichts passiert: Taste anlernen.</p>
       <div class="row"><button class="btn" id="lUp">+ anlernen</button><button class="btn" id="lDn">− anlernen</button><button class="btn ghost" id="lRs">Zurücksetzen</button></div>
       <p class="small" id="cmap"></p><p class="small muted" id="clast"></p>
-    </div>
-    <div class="card"><h2>Trainer testen</h2>
-      <p class="small muted">Prüft, ob der Trainer Befehle annimmt. Vorher treten.</p>
-      <div class="row"><button class="btn" data-w="100">ERG 100 W</button><button class="btn" data-w="200">ERG 200 W</button><button class="btn" data-g="0">Steigung 0 %</button><button class="btn" data-g="5">Steigung 5 %</button></div>
-      <h3 class="sub">So klappt die Verbindung</h3>
-      <ul class="small muted tips"><li>Andere Trainings-Apps schließen – viele Trainer nehmen nur eine Verbindung gleichzeitig an.</li><li>Brustgurte senden oft erst, wenn sie leicht angefeuchtet anliegen.</li><li>Sensoren an Kurbel oder Rad kurz bewegen, damit sie aufwachen.</li><li>Auf Android braucht Chrome die Berechtigung „Geräte in der Nähe“.</li></ul>
-    </div>
-  </section>
-  <section class="card form" id="devSet"></section>
-  <section class="card"><h2>👥 Duo-Fahrt</h2><p class="small muted">Zwei Fahrer mit je einer Rolle nebeneinander auf einem Bildschirm (Tablet oder Laptop). Auch ohne Wattmesser: Leistung aus Puls oder Trittfrequenz schätzen.</p><a class="btn" href="#/duo">Duo-Fahrt einrichten</a></section>
-  <section class="card form" id="estCard"></section>
-  <section class="card" id="calCard"></section>
-  <section class="card form"><h2>Weitere Sensoren</h2><div class="form" id="snCard"></div></section>
-  <section class="card"><h2>Protokoll</h2><div class="log" id="log"></div></section>`;
+    </div></section>
+    <section class="card">${hd('🩺', 'Ersatzmodi ohne Wattmesser', 'Watt aus Puls oder Trittfrequenz schätzen')}<div class="form" id="estCard"></div></section>
+  </div>
+  <h3 class="dgh">Mehr</h3>
+  <div class="devgroup">
+    <section class="card">${hd('👥', 'Duo-Fahrt', 'Zu zweit auf einem Bildschirm')}<div><p class="small muted">Zwei Fahrer mit je einer Rolle nebeneinander auf einem Bildschirm (Tablet oder Laptop). Auch ohne Wattmesser: Leistung aus Puls oder Trittfrequenz schätzen.</p><a class="btn" href="#/duo">Duo-Fahrt einrichten</a></div></section>
+    <section class="card">${hd('💡', 'So klappt die Verbindung', 'Tipps, wenn ein Gerät nicht will')}<div><ul class="small muted tips"><li>Andere Trainings-Apps schließen – viele Trainer nehmen nur eine Verbindung gleichzeitig an.</li><li>Brustgurte senden oft erst, wenn sie leicht angefeuchtet anliegen.</li><li>Sensoren an Kurbel oder Rad kurz bewegen, damit sie aufwachen.</li><li>Auf Android braucht Chrome die Berechtigung „Geräte in der Nähe“.</li></ul></div></section>
+    <section class="card">${hd('📋', 'Protokoll', 'Was beim Verbinden passiert ist')}<div class="log" id="log"></div></section>
+  </div>`;
+  { const sum = () => { const n = ['trainer', 'hr', 'cad', 'click'].filter(k => status[k] === 'on').length, e = $('#devSum', el); if (e) e.textContent = demo.on ? 'Demo-Geräte sind an' : n ? `${n} von 4 verbunden` : 'Noch nichts verbunden'; }; sum(); off.push(bus.on('dev', sum)); }
   off.push(deviceCards($('#devs', el)));
   // Ersatzmodi ohne Wattmesser: jeder Modus einzeln einschaltbar
   const estCard = () => {
     const box = $('#estCard', el); if (!box) return;
     const ck = (k, t, d) => `<label class="chk"><input type="checkbox" data-est="${k}" ${profile[k] ? 'checked' : ''}><span><b>${t}</b><small class="muted">${d}</small></span></label>`;
-    box.innerHTML = `<h2>🩺 Ersatzmodi ohne Wattmesser</h2>
+    box.innerHTML = `
       <p class="small muted">Für Fahrer ohne Leistungsmessung. Jeder Modus ist einzeln einschaltbar und greift nur, wenn keine echten Watt ankommen. Geschätzte Werte sind in der Fahrt mit „≈“ markiert und ungenauer als ein Wattmesser.</p>
       ${ck('estHr', '❤️ Watt aus Puls schätzen', 'Nur mit Pulsgurt. Rechnet über deine Herzfrequenz-Reserve und FTP (Profil: Ruhe- und Maximalpuls). Der Puls reagiert 20–40 s verzögert, Sprints werden unterschätzt.')}
       ${ck('estCad', '🔄 Watt aus Trittfrequenz schätzen', 'Nur mit Trittfrequenzsensor, z. B. an einer Rolle ohne Leistungsmessung. Gilt für eine feste Widerstandsstufe.')}
@@ -57,7 +66,7 @@ export async function render(el) {
     const box = $('#devSet', el); if (!box) return;
     const det = DB.byId(profile.trainerDetected), man = profile.trainerModel && profile.trainerModel !== 'auto' ? profile.trainerModel : 'auto', cur = man === 'auto' ? det : DB.byId(man);
     const R = TR.resRange, P = TR.powRange;
-    box.innerHTML = `<h2>⚙️ Geräte-Einstellungen</h2>
+    box.innerHTML = `
       <p class="small">${profile.trainerName ? `Zuletzt verbunden: <b>${esc(profile.trainerName)}</b> → ${det ? `erkannt als <b>${esc(det.name)}</b>` : 'kein bekanntes Modell'}` : 'Noch kein Trainer verbunden.'}${P ? ` · meldet ${P.min}–${P.max} W` : ''}${R ? ` · Widerstand ${R.min}–${R.max}` : ''}</p>
       <div class="grid2 tight">
         <label class="f">Trainer-Modell<select class="inp" id="dsModel"><option value="auto" ${man === 'auto' ? 'selected' : ''}>Automatisch erkennen${det ? ' (' + esc(det.name) + ')' : ''}</option>${DB.TRAINERS.map(t => `<option value="${t.id}" ${man === t.id ? 'selected' : ''}>${esc(t.name)} · max. ${t.maxW} W</option>`).join('')}<option value="other" ${man === 'other' ? 'selected' : ''}>Anderes / unbekanntes Gerät</option></select></label>

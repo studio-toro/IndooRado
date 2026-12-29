@@ -6498,3 +6498,28 @@ Den markierten Eintrag auf „Enabled“ stellen und den Browser neu starten.	Se
 Hier jedes Gerät noch einmal über „Verbinden“ auswählen.	Select each device here once more via “Connect”.
 Danach verbinden sich eingeschaltete Geräte beim App-Start von selbst. Die Einstellung ist im Browser noch als Versuch gekennzeichnet und kann sich ändern. Fehlt der Eintrag, kann dein Browser es noch nicht.	After that, switched-on devices connect by themselves when the app starts. The browser still marks this setting as experimental, so it may change. If the entry is missing, your browser does not support it yet.
 Zum Verbinden antippen:	Tap to connect:
+Weitere Aktionen	More actions
+Anderes Gerät wählen	Choose another device
+Alle Bluetooth-Geräte zeigen	Show all Bluetooth devices
+⚡ Automatisch verbinden	⚡ Connect automatically
+Zuletzt: §	Last used: §
+# von 4 verbunden	# of 4 connected
+Noch nichts verbunden	Nothing connected yet
+Demo-Geräte sind an	Demo devices are on
+Bekannte Geräte werden gesucht …	Searching for known devices …
+Der Browser hat sich noch keine Geräte gemerkt. Wähle sie einmal über „Verbinden“ aus.	The browser has not remembered any devices yet. Select them once via “Connect”.
+Trainer einstellen	Trainer settings
+Modell, Höchstleistung und Fahrgefühl	Model, maximum power and ride feel
+Wenn die Zielwatt nicht genau ankommen	If the target watts are not quite reached
+Nimmt er Befehle an?	Does it accept commands?
+Sensoren und Tasten	Sensors and buttons
+Powermeter, Raumklima, Lüfter und mehr	Power meter, room climate, fan and more
+Schalten am Lenker, Tasten anlernen	Shift on the handlebar, teach buttons
+Ersatzmodi ohne Wattmesser	Fallback modes without a power meter
+Watt aus Puls oder Trittfrequenz schätzen	Estimate watts from heart rate or cadence
+Zu zweit auf einem Bildschirm	Two riders on one screen
+Tipps, wenn ein Gerät nicht will	Tips when a device won’t connect
+Was beim Verbinden passiert ist	What happened while connecting
+Rolle mit Bluetooth	Trainer with Bluetooth
+Gurt, Armband oder Uhr	Strap, armband or watch
+Zum Aufwecken Taste drücken	Press a button to wake
