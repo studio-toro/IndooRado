@@ -6489,3 +6489,12 @@ Das Gerät bietet den benötigten Bluetooth-Dienst nicht an.	The device does not
 Das Gerät darf nicht verwendet werden. Bitte über „Verbinden“ neu auswählen.	The device may not be used. Please select it again via “Connect”.
 Gerät erscheint nicht in der Liste?	Device not showing in the list?
 Manche Geräte melden sich nicht als das, was sie sind. Wähle die Art, dann zeigt die Auswahl alle Bluetooth-Geräte in der Nähe.	Some devices do not announce what they are. Choose the type and the picker will show all Bluetooth devices nearby.
+⚡ Automatisch verbinden einrichten	⚡ Set up automatic connection
+Automatisch verbinden	Connect automatically
+Dein Browser fragt sonst nach jedem Neustart, welches Gerät er verbinden darf. Mit einer einmaligen Einstellung merkt er es sich.	Otherwise your browser asks after every restart which device it may connect. A one-time setting makes it remember.
+Adresse kopieren und in einem neuen Tab öffnen:	Copy the address and open it in a new tab:
+📋 Adresse kopieren	📋 Copy address
+Den markierten Eintrag auf „Enabled“ stellen und den Browser neu starten.	Set the highlighted entry to “Enabled” and restart the browser.
+Hier jedes Gerät noch einmal über „Verbinden“ auswählen.	Select each device here once more via “Connect”.
+Danach verbinden sich eingeschaltete Geräte beim App-Start von selbst. Die Einstellung ist im Browser noch als Versuch gekennzeichnet und kann sich ändern. Fehlt der Eintrag, kann dein Browser es noch nicht.	After that, switched-on devices connect by themselves when the app starts. The browser still marks this setting as experimental, so it may change. If the entry is missing, your browser does not support it yet.
+Zum Verbinden antippen:	Tap to connect:

@@ -4351,3 +4351,12 @@ Das Gerät bietet den benötigten Bluetooth-Dienst nicht an.	Het apparaat biedt 
 Das Gerät darf nicht verwendet werden. Bitte über „Verbinden“ neu auswählen.	Het apparaat mag niet worden gebruikt. Kies het opnieuw via ‘Verbinden’.
 Gerät erscheint nicht in der Liste?	Staat het apparaat niet in de lijst?
 Manche Geräte melden sich nicht als das, was sie sind. Wähle die Art, dann zeigt die Auswahl alle Bluetooth-Geräte in der Nähe.	Sommige apparaten melden niet wat ze zijn. Kies het type, dan toont de keuzelijst alle bluetoothapparaten in de buurt.
+⚡ Automatisch verbinden einrichten	⚡ Automatisch verbinden instellen
+Automatisch verbinden	Automatisch verbinden
+Dein Browser fragt sonst nach jedem Neustart, welches Gerät er verbinden darf. Mit einer einmaligen Einstellung merkt er es sich.	Anders vraagt je browser na elke herstart welk apparaat mag verbinden. Met een eenmalige instelling onthoudt hij het.
+Adresse kopieren und in einem neuen Tab öffnen:	Kopieer het adres en open het in een nieuw tabblad:
+📋 Adresse kopieren	📋 Adres kopiëren
+Den markierten Eintrag auf „Enabled“ stellen und den Browser neu starten.	Zet het gemarkeerde item op ‘Enabled’ en herstart de browser.
+Hier jedes Gerät noch einmal über „Verbinden“ auswählen.	Kies hier elk apparaat nog één keer via ‘Verbinden’.
+Danach verbinden sich eingeschaltete Geräte beim App-Start von selbst. Die Einstellung ist im Browser noch als Versuch gekennzeichnet und kann sich ändern. Fehlt der Eintrag, kann dein Browser es noch nicht.	Daarna verbinden ingeschakelde apparaten vanzelf bij het starten van de app. De instelling is nog experimenteel en kan veranderen. Ontbreekt het item, dan kan je browser het nog niet.
+Zum Verbinden antippen:	Tik om te verbinden:

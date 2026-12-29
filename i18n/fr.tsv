@@ -4375,3 +4375,12 @@ Das Gerät bietet den benötigten Bluetooth-Dienst nicht an.	L’appareil ne pro
 Das Gerät darf nicht verwendet werden. Bitte über „Verbinden“ neu auswählen.	L’appareil ne peut pas être utilisé. Sélectionne-le à nouveau via « Connecter ».
 Gerät erscheint nicht in der Liste?	L’appareil n’apparaît pas dans la liste ?
 Manche Geräte melden sich nicht als das, was sie sind. Wähle die Art, dann zeigt die Auswahl alle Bluetooth-Geräte in der Nähe.	Certains appareils n’annoncent pas leur type. Choisis-le et la sélection affichera tous les appareils Bluetooth à proximité.
+⚡ Automatisch verbinden einrichten	⚡ Configurer la connexion automatique
+Automatisch verbinden	Connexion automatique
+Dein Browser fragt sonst nach jedem Neustart, welches Gerät er verbinden darf. Mit einer einmaligen Einstellung merkt er es sich.	Sinon, ton navigateur demande après chaque redémarrage quel appareil connecter. Un réglage unique lui permet de s’en souvenir.
+Adresse kopieren und in einem neuen Tab öffnen:	Copie l’adresse et ouvre-la dans un nouvel onglet :
+📋 Adresse kopieren	📋 Copier l’adresse
+Den markierten Eintrag auf „Enabled“ stellen und den Browser neu starten.	Mets l’entrée surlignée sur « Enabled » et redémarre le navigateur.
+Hier jedes Gerät noch einmal über „Verbinden“ auswählen.	Sélectionne ici chaque appareil encore une fois via « Connecter ».
+Danach verbinden sich eingeschaltete Geräte beim App-Start von selbst. Die Einstellung ist im Browser noch als Versuch gekennzeichnet und kann sich ändern. Fehlt der Eintrag, kann dein Browser es noch nicht.	Ensuite, les appareils allumés se connectent seuls au démarrage de l’app. Ce réglage est encore expérimental et peut changer. Si l’entrée manque, ton navigateur ne le permet pas encore.
+Zum Verbinden antippen:	Touche pour connecter :

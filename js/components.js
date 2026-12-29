@@ -1,6 +1,6 @@
 // Wiederverwendbare Bausteine der Oberfläche
-import { esc, bus, fmtKm, fmtDur, fmtDate, fmtT } from './util.js';
-import { KINDS, status, devs, connect, disconnect, support, demo, setDemo, reconnectKnown, knownDevices, reconnectByName, retryNow, click } from './ble.js';
+import { esc, bus, dialog, toast, fmtKm, fmtDur, fmtDate, fmtT } from './util.js';
+import { KINDS, status, devs, connect, disconnect, support, demo, setDemo, reconnectKnown, knownDevices, reconnectByName, retryNow, canAuto, AUTO_FLAG, click } from './ble.js';
 import { live, levelOf, progress } from './state.js';
 import { titleOf } from './game.js';
 
@@ -41,6 +41,14 @@ export const ICON = {
   trophy: '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 20h8"/></svg>',
 };
 
+// Einmalige Einrichtung, damit sich Geräte beim App-Start ohne Antippen verbinden
+export function autoHelp() {
+  const pr = dialog({ title: 'Automatisch verbinden', html: `<div class="form autohelp"><p>Dein Browser fragt sonst nach jedem Neustart, welches Gerät er verbinden darf. Mit einer einmaligen Einstellung merkt er es sich.</p>
+    <ol class="tips"><li>Adresse kopieren und in einem neuen Tab öffnen:<br><code>${esc(AUTO_FLAG)}</code><br><button class="btn sm" data-copy>📋 Adresse kopieren</button></li><li>Den markierten Eintrag auf „Enabled“ stellen und den Browser neu starten.</li><li>Hier jedes Gerät noch einmal über „Verbinden“ auswählen.</li></ol>
+    <p class="small muted">Danach verbinden sich eingeschaltete Geräte beim App-Start von selbst. Die Einstellung ist im Browser noch als Versuch gekennzeichnet und kann sich ändern. Fehlt der Eintrag, kann dein Browser es noch nicht.</p></div>`, buttons: [{ label: 'Fertig', value: true, cls: 'pri' }] });
+  const c = document.querySelector('.autohelp [data-copy]'); if (c) c.onclick = async () => { try { await navigator.clipboard.writeText(AUTO_FLAG); toast('Kopiert', 1200); } catch (e) { toast('Kopieren nicht möglich', 2000); } };
+  return pr;
+}
 const unit = { trainer: 'W', hr: 'bpm', cad: 'rpm' };
 function liveVal(kind) {
   if (kind === 'trainer') return live.fresh ? Math.round(live.power) : '–';
@@ -66,7 +74,7 @@ export function deviceCards(el) {
       <button class="btn sm" data-act="known" title="Verbindet zuletzt genutzte Geräte ohne Auswahlfenster, wenn der Browser das erlaubt">Bekannte Geräte suchen</button>
       <label class="switch"><input type="checkbox" data-act="demo" ${demo.on ? 'checked' : ''}><span></span> Demo-Geräte</label>
     </div>
-    ${sup.ok ? `<div class="row wrap"><button class="btn sm ghost" data-act="any" aria-expanded="false">Gerät erscheint nicht in der Liste?</button></div>
+    ${sup.ok ? `<div class="row wrap"><button class="btn sm ghost" data-act="any" aria-expanded="false">Gerät erscheint nicht in der Liste?</button>${canAuto() ? '' : '<button class="btn sm ghost" data-act="auto">⚡ Automatisch verbinden einrichten</button>'}</div>
     <div class="devany" hidden><p class="small muted">Manche Geräte melden sich nicht als das, was sie sind. Wähle die Art, dann zeigt die Auswahl alle Bluetooth-Geräte in der Nähe.</p><div class="row wrap">${Object.keys(KINDS).map(k => `<button class="btn sm" data-act="all" data-k="${k}">${KINDS[k].label}</button>`).join('')}</div></div>` : ''}
     <div class="row wrap devquick" hidden><span class="small muted">Zuletzt genutzt:</span></div>
     <div class="row">
@@ -90,6 +98,7 @@ export function deviceCards(el) {
     const k = b.closest('.devcard')?.dataset.kind;
     if (b.dataset.act === 'conn') connect(k);
     if (b.dataset.act === 'again') retryNow(k);
+    if (b.dataset.act === 'auto') autoHelp();
     if (b.dataset.act === 'any') { const box = el.querySelector('.devany'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); }
     if (b.dataset.act === 'all') connect(b.dataset.k, true);
     if (b.dataset.act === 'disc') disconnect(k);

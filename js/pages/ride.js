@@ -297,6 +297,7 @@ async function start(el) {
   if (S.joinRider) $('#startCard', el).innerHTML = `<b>🌐 Mitfahren bei ${esc(S.joinRider.name)}</b><span>Sobald die Verbindung steht, springst du direkt hinter ${esc(S.joinRider.name)}.</span><small class="livest" id="liveSt">Live: wird verbunden …</small>`;
   if (grp) { $('#startCard', el).innerHTML = `<b>👥 ${esc(grp.title)}</b><span>Gruppenfahrt: alle starten jetzt mit denselben Einstellungen${grp.isHost ? ' (du bist Gastgeber und bestimmst das Wetter)' : ''}.${S.wo ? ` Gemeinsames Training: <b>${esc(S.wo.name)}</b>, Ziele nach deiner FTP.` : ''} Tritt in die Pedale!</span>`; }
   await xInit(S, XH); if (gone()) return; placeVillage(world); advInit(S, { flash, xpPop, say, cine, swap: swapWorld }); // Boss-Kampf, Ausscheidungsrennen, Teamzeitfahren (ridex.js)
+  startDevs(S, el);
   // Nach einem Neuladen läuft die Anmeldung evtl. noch: kurz darauf warten, dann live beitreten
   const onlineReady = online.ready ? Promise.resolve() : new Promise(r => { const off = bus.on('online', () => { off(); r(); }); setTimeout(() => { off(); r(); }, 20000); });
   if (offline) { S.offline = true; setTimeout(() => S?.alive && flash('📴 Offline-Fahrt: ohne Live-Anzeige und Lobby', 3000), 1500); } // Offline-Fahrt: keine Lobby, kein Live-Kanal, keine Live-Anzeige
@@ -407,6 +408,15 @@ function bindGl(gl) {
 }
 // Ein Fehler in einem einzelnen Bild (etwa ein Tier am Straßenrand) darf die Anzeige nicht einfrieren: melden und weiterzeichnen
 let frameErr = ''; function safeFrame(now) { try { S.frameFn(now); } catch (e) { if (frameErr !== e.message) { frameErr = e.message; console.error('Bild', e); } } }
+// Zuletzt genutzte Geräte direkt in der Startkarte verbinden, ohne Umweg über die Geräteseite
+async function startDevs(Sx, el) {
+  const B = await import('../ble.js'); if (!B.support().ok || demo.on) return; const K = await B.knownDevices(); if (S !== Sx || !Sx.alive) return;
+  const ks = ['trainer', 'hr', 'cad', 'click'].filter(k => K[k]); if (!ks.length) return;
+  const box = document.createElement('div'); box.className = 'scdev'; $('#startCard', el)?.append(box);
+  const upd = () => { const L = ks.filter(k => status[k] !== 'on'); box.hidden = !L.length || demo.on; box.innerHTML = '<small>Zum Verbinden antippen:</small>' + L.map(k => `<button class="btn sm" data-k="${k}" ${status[k] === 'busy' ? 'disabled' : ''}>${ICON[k]}<span>${esc(K[k].name)}</span></button>`).join(''); };
+  box.onclick = e => { e.stopPropagation(); const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; if (B.devs[k]) B.retryNow(k); else B.reconnectByName(k, K[k].name); };
+  upd(); Sx.offs.push(bus.on('dev', upd));
+}
 // Portal: dieselbe Strecke in einer anderen Landschaft weiterfahren (key) oder zurück in die eigene (null). Nur die 3D-Welt wird
 // getauscht; Strecke, Höhenprofil, Physik, Aufzeichnung und Wertung laufen unverändert weiter.
 async function swapWorld(key, pre) { // pre: schon vorbereitete Strecke (Promise) aus rideadv.js

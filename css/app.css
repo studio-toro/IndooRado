@@ -283,6 +283,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 .mpch .mprow{display:flex;justify-content:space-between;gap:10px;font-size:13px}.mpch .mprow b{color:#bff7ff}.mpbar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}.mpbar i{display:block;height:100%;background:linear-gradient(90deg,#2fe6ff,#4fd18b)}
 @media(max-width:700px){.mpch{top:auto;left:50%;transform:translateX(-50%);bottom:300px;max-width:92%;font-size:12px}}
 .startcard .livest{margin-top:6px;font-size:12px;opacity:.75}
+.scdev{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.scdev[hidden]{display:none}.scdev small{flex-basis:100%;opacity:.8}.scdev .btn{display:inline-flex;align-items:center;gap:6px}.scdev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.autohelp code{display:inline-block;margin:6px 0;word-break:break-all;user-select:all}.autohelp li{margin-bottom:10px}
 .shotflash{position:absolute;inset:0;background:#fff;opacity:.7;animation:flash .45s ease-out forwards;pointer-events:none;z-index:30}
 @keyframes flash{to{opacity:0}}
 @media(max-width:1100px){.hbox b{font-size:28px}.hbox.main b{font-size:46px}.hbox{min-width:64px;padding:4px 8px 3px}.hud-wo{width:250px}}

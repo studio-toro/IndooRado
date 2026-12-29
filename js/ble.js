@@ -98,6 +98,9 @@ export async function knownDevices() {
   for (const [id, v] of Object.entries(map)) { const e = typeof v === 'string' ? { kind: v, name: '' } : v; if (!e.name) continue; if (!out[e.kind] || (e.at || 0) > (out[e.kind].at || 0)) out[e.kind] = { ...e, id }; }
   return out;
 }
+// Gibt der Browser erlaubte Geräte ohne Auswahlfenster zurück? Chrome und Edge erst nach einem einmaligen Schalter (Stand Ende 2026)
+export const canAuto = () => !!navigator.bluetooth?.getDevices;
+export const AUTO_FLAG = (/Edg/.test(navigator.userAgent) ? 'edge' : 'chrome') + '://flags/#enable-web-bluetooth-new-permissions-backend';
 // Ein bekanntes Gerät mit einem Antippen wieder verbinden: Auswahlfenster zeigt nur noch dieses Gerät (geht in jedem
 // Browser mit Web Bluetooth, braucht aber wie jede Gerätewahl einen Klick)
 export async function reconnectByName(kind, name) {
