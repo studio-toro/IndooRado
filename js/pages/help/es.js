@@ -18,7 +18,7 @@ export default {
   geraete: ['Dispositivos', [
     `<b>Rodillo inteligente</b> (FTMS): da potencia y cadencia, y la app lo controla: vatios fijos (ERG), pendiente o marchas virtuales.`,
     `<b>Banda de pulso</b>: indicador de pulso, zonas de pulso, modo objetivo de pulso, música según el pulso y entrenamientos adaptativos.`,
-    `<b>Botones del manillar</b> y mandos: enseña los botones a la app en Dispositivos. Un clic cambia de marcha, tres clics rápidos en más avanzan en el entrenamiento, tres en menos retroceden.`,
+    `<b>Botones del manillar</b> y mandos: enseña los botones a la app en Dispositivos. Un clic cambia de marcha, tres clics rápidos en más avanzan en el entrenamiento, tres en menos retroceden. Algunos modelos (p. ej. Zwift Click v2) constan de dos mitades: conéctalas por separado; cada botón se puede asignar en Dispositivos › Botones del manillar.`,
     `La app conecta sola los dispositivos conocidos al arrancar. Los <b>dispositivos demo</b> también se activan y desactivan durante la salida en Más › Demo; esas salidas solo se guardan si lo permites en Ajustes › App y datos.`,
     `<b>El modo demo como minijuego</b>: con dispositivos demo aparece un control a la izquierda durante la salida: cadencia y vatios con − / + (mantén pulsado para ir rápido), mantener 🛑 para frenar, 🚀 esprint, carril ⬅ ➡. Teclado: Re Pág/Av Pág = vatios, Inicio/Fin = cadencia.`]],
   fahren: ['Rodar', [

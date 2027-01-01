@@ -411,9 +411,9 @@ let frameErr = ''; function safeFrame(now) { try { S.frameFn(now); } catch (e) {
 // Zuletzt genutzte Geräte direkt in der Startkarte verbinden, ohne Umweg über die Geräteseite
 async function startDevs(Sx, el) {
   const B = await import('../ble.js'); if (!B.support().ok || demo.on) return; const K = await B.knownDevices(); if (S !== Sx || !Sx.alive) return;
-  const ks = ['trainer', 'hr', 'cad', 'click'].filter(k => K[k]); if (!ks.length) return;
+  const ks = ['trainer', 'hr', 'cad', 'click', 'click2'].filter(k => K[k]); if (!ks.length) return;
   const box = document.createElement('div'); box.className = 'scdev'; $('#startCard', el)?.append(box);
-  const upd = () => { const L = ks.filter(k => status[k] !== 'on'); box.hidden = !L.length || demo.on; box.innerHTML = '<small>Zum Verbinden antippen:</small>' + L.map(k => `<button class="btn sm" data-k="${k}" ${status[k] === 'busy' ? 'disabled' : ''}>${ICON[k]}<span>${esc(K[k].name)}</span></button>`).join(''); };
+  const upd = () => { const L = ks.filter(k => status[k] !== 'on'); box.hidden = !L.length || demo.on; box.innerHTML = '<small>Zum Verbinden antippen:</small>' + L.map(k => `<button class="btn sm" data-k="${k}" ${status[k] === 'busy' ? 'disabled' : ''}>${ICON[k] || ICON.click}<span>${esc(K[k].name)}</span></button>`).join(''); };
   box.onclick = e => { e.stopPropagation(); const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; if (B.devs[k]) B.retryNow(k); else B.reconnectByName(k, K[k].name); };
   upd(); Sx.offs.push(bus.on('dev', upd));
 }
@@ -676,7 +676,7 @@ function bindUi() {
   };
   document.addEventListener('keydown', S.key);
   // Gerät unterwegs verloren oder wieder da: kurz Bescheid geben, neu verbunden wird von selbst (btlink.js)
-  { const lostK = new Set(), N = { trainer: 'Trainer', hr: 'Pulsgurt', cad: 'Trittfrequenzsensor', click: 'Lenkertasten' };
+  { const lostK = new Set(), N = { trainer: 'Trainer', hr: 'Pulsgurt', cad: 'Trittfrequenzsensor', click: 'Lenkertasten', click2: 'Lenkertasten, zweite Hälfte' };
     S.offs.push(bus.on('dev', ({ kind, st }) => { if (!N[kind]) return; if (st === 'error' && !lostK.has(kind)) { lostK.add(kind); flash(`📡 ${N[kind]}: Verbindung weg, wird neu verbunden …`, 4000); } else if (st === 'on' && lostK.delete(kind)) flash(`✅ ${N[kind]} wieder verbunden`, 2500); else if (st === 'off') lostK.delete(kind); })); }
   S.offs.push(bus.on('shift', d => shift(d)));
   // Einstellungen aus dem Fenster über der Fahrt sofort übernehmen, soweit das ohne Neustart geht

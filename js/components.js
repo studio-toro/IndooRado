@@ -1,6 +1,6 @@
 // Wiederverwendbare Bausteine der Oberfläche
 import { esc, bus, dialog, toast, fmtKm, fmtDur, fmtDate, fmtT } from './util.js';
-import { KINDS, status, devs, connect, disconnect, support, demo, setDemo, reconnectKnown, knownDevices, reconnectByName, retryNow, canAuto, AUTO_FLAG, click } from './ble.js';
+import { KINDS, status, devs, connect, disconnect, support, demo, setDemo, reconnectKnown, knownDevices, reconnectByName, retryNow, canAuto, AUTO_FLAG, click, clickName } from './ble.js';
 import { live, levelOf, progress } from './state.js';
 import { titleOf } from './game.js';
 
@@ -54,7 +54,7 @@ function liveVal(kind) {
   if (kind === 'trainer') return live.fresh ? Math.round(live.power) : '–';
   if (kind === 'hr') return live.heart ?? '–';
   if (kind === 'cad') return live.cadence != null ? Math.round(live.cadence) : '–';
-  return click.lastId ? 'Taste ' + click.lastId : 'bereit';
+  return click.lastId ? 'Taste ' + clickName(click.lastId) : 'bereit';
 }
 const stText = { off: 'Nicht verbunden', busy: 'Verbinde …', on: 'Verbunden', error: 'Keine Verbindung', demo: 'Demo' };
 
@@ -65,7 +65,7 @@ export function deviceCards(el) {
     ${sup.ok ? '' : `<div class="warn"><b>Bluetooth ist hier nicht verfügbar.</b> ${esc(sup.text)}<div class="small" style="margin-top:6px">Ohne Geräte kannst du alles im Demo-Modus ausprobieren.</div></div>`}
     <div class="devrows">${Object.keys(KINDS).map(k => `
       <div class="devcard" data-kind="${k}">
-        <div class="devicon">${ICON[k]}</div>
+        <div class="devicon">${ICON[k] || ICON.click}</div>
         <div class="devinfo"><div class="devname">${KINDS[k].label}</div><div class="devstate small"></div></div>
         <div class="devval num"></div>
         <button class="btn sm devgo"></button>
@@ -82,14 +82,14 @@ export function deviceCards(el) {
   const upd = () => {
     for (const card of el.querySelectorAll('.devcard')) {
       const k = card.dataset.kind, st = status[k], d = devs[k], old = known[k], q = s => card.querySelector(s);
-      card.dataset.st = st;
+      card.dataset.st = st; if (k === 'click2') card.hidden = !d && !old && !(devs.click?.c2 && status.click === 'on');
       put(q('.devstate'), d ? [d.device?.name, st === 'on' && d.battery != null ? `Akku ${d.battery} %` : st === 'on' && d.device?.name ? '' : stText[st]].filter(Boolean).join(' · ') : st === 'demo' ? stText.demo : old ? `Zuletzt: ${old.name}` : KINDS[k].hint);
       const v = liveVal(k), h = (st === 'on' || st === 'demo') ? `${esc(v)}${unit[k] && v !== '–' ? `<small> ${unit[k]}</small>` : ''}` : '', V = q('.devval');
       if (V.dataset.h !== h) { V.dataset.h = h; V.innerHTML = h; }
       const go = q('.devgo'), act = st === 'error' && d ? 'again' : 'go'; go.dataset.act = act; go.classList.toggle('pri', act === 'go');
       put(go, st === 'busy' ? stText.busy : act === 'again' ? 'Erneut versuchen' : 'Verbinden'); go.disabled = st === 'busy'; go.hidden = !sup.ok || st === 'on' || st === 'demo';
       q('.devmenu').hidden = !sup.ok; q('[data-act=disc]').hidden = !d;
-      const why = q('.devwhy'), wt = st === 'error' && d ? (d.msg ? `<span>Das Gerät ${esc(d.msg)}</span> ` : '') + (d.link.gaveUp ? '' : '<span>Die App versucht es automatisch weiter.</span>') : '';
+      const why = q('.devwhy'), wt = st === 'error' && d ? (d.msg ? `<span>Das Gerät ${esc(d.msg)}</span> ` : '') + (d.link.gaveUp ? '' : '<span>Die App versucht es automatisch weiter.</span>') : st === 'on' && d?.locked ? '<span>Diese Hälfte meldet sich als gesperrt. Verbinde sie einmal kurz in der Zwift-App und schließe Zwift danach ganz. Das hält etwa einen Tag.</span>' : '';
       if (why.dataset.t !== wt) { why.dataset.t = wt; why.innerHTML = wt; } why.hidden = !wt;
     }
   };

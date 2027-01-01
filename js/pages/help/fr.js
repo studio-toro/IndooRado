@@ -18,7 +18,7 @@ export default {
   geraete: ['Appareils', [
     `<b>Home trainer connecté</b> (FTMS) : fournit puissance et cadence et est piloté par l’app – watts fixes (ERG), pente ou vitesses virtuelles.`,
     `<b>Ceinture cardio</b> : affichage de la FC, zones de FC, mode cible de FC, musique selon la FC et séances adaptatives.`,
-    `<b>Boutons au guidon</b> et télécommandes : apprends les boutons à l’app sous Appareils. Un clic change de vitesse, trois clics rapides sur plus avancent dans la séance, trois sur moins reculent.`,
+    `<b>Boutons au guidon</b> et télécommandes : apprends les boutons à l’app sous Appareils. Un clic change de vitesse, trois clics rapides sur plus avancent dans la séance, trois sur moins reculent. Certains modèles (p. ex. Zwift Click v2) ont deux moitiés : connecte-les séparément ; chaque bouton se configure sous Appareils › Boutons au guidon.`,
     `L’app connecte d’elle-même les appareils connus au démarrage. Les <b>appareils démo</b> s’activent et se coupent aussi pendant la sortie via Plus › Démo ; ces sorties ne sont enregistrées que si tu l’autorises sous Réglages › App et données.`,
     `<b>Le mode démo comme mini-jeu</b> : avec les appareils démo, des commandes apparaissent à gauche pendant la sortie – cadence et watts avec − / + (appui long pour aller vite), maintenir 🛑 pour freiner, 🚀 sprint, couloir ⬅ ➡. Clavier : Page préc./suiv. = watts, Début/Fin = cadence.`]],
   fahren: ['Rouler', [

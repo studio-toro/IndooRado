@@ -18,7 +18,7 @@ export default {
   geraete: ['Dispositivi', [
     `<b>Rullo smart</b> (FTMS): fornisce potenza e cadenza e viene controllato dall’app: watt fissi (ERG), pendenza o marce virtuali.`,
     `<b>Fascia cardio</b>: indicatore FC, zone FC, modalità obiettivo FC, musica in base alla FC e allenamenti adattivi.`,
-    `<b>Pulsanti al manubrio</b> e telecomandi: insegna i pulsanti all’app in Dispositivi. Un clic cambia marcia, tre clic rapidi su più avanzano nell’allenamento, tre su meno tornano indietro.`,
+    `<b>Pulsanti al manubrio</b> e telecomandi: insegna i pulsanti all’app in Dispositivi. Un clic cambia marcia, tre clic rapidi su più avanzano nell’allenamento, tre su meno tornano indietro. Alcuni modelli (ad es. Zwift Click v2) sono composti da due metà: collegale separatamente; ogni pulsante si può assegnare in Dispositivi › Pulsanti al manubrio.`,
     `L’app collega da sola i dispositivi noti all’avvio. I <b>dispositivi demo</b> si accendono e spengono anche durante l’uscita da Altro › Demo; queste uscite vengono salvate solo se lo consenti in Impostazioni › App e dati.`,
     `<b>La modalità demo come minigioco</b>: con i dispositivi demo appare a sinistra un comando durante l’uscita: cadenza e watt con − / + (tieni premuto per andare veloce), tieni 🛑 per frenare, 🚀 sprint, corsia ⬅ ➡. Tastiera: Pag su/giù = watt, Inizio/Fine = cadenza.`]],
   fahren: ['Pedalare', [

@@ -18,7 +18,7 @@ export default {
   geraete: ['Apparaten', [
     `<b>Smarttrainer</b> (FTMS): levert vermogen en cadans en wordt door de app aangestuurd – vaste watts (ERG), helling of virtuele versnellingen.`,
     `<b>Hartslagband</b>: hartslagweergave, hartslagzones, hartslagdoelmodus, muziek op hartslag en adaptieve workouts.`,
-    `<b>Stuurknoppen</b> en afstandsbedieningen: leer de knoppen aan onder Apparaten. Eén klik schakelt, drie snelle klikken op plus springen vooruit in de workout, drie op min terug.`,
+    `<b>Stuurknoppen</b> en afstandsbedieningen: leer de knoppen aan onder Apparaten. Eén klik schakelt, drie snelle klikken op plus springen vooruit in de workout, drie op min terug. Sommige modellen (bijv. Zwift Click v2) bestaan uit twee helften: verbind ze apart; elke knop is vrij in te stellen onder Apparaten › Stuurknoppen.`,
     `Bekende apparaten verbindt de app bij het starten zelf. <b>Demo-apparaten</b> zet je ook tijdens de rit aan en uit via Meer › Demo; zulke ritten worden alleen opgeslagen als je dat toestaat onder Instellingen › App &amp; gegevens.`,
     `<b>Demomodus als minigame</b>: met demo-apparaten verschijnt links in de rit een bediening – cadans en watts met − / + (ingedrukt houden telt snel), 🛑 vasthouden om te remmen, 🚀 sprint, baan ⬅ ➡. Toetsenbord: Page Up/Down = watts, Home/End = cadans.`]],
   fahren: ['Fietsen', [

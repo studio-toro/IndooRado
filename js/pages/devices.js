@@ -1,8 +1,7 @@
 // Geräte im Detail: Verbindungen, Click-Tasten anlernen, Trainertest, Protokoll
 import { $, esc, bus, toast, dialog } from '../util.js';
 import { deviceCards } from '../components.js';
-import { click, logLines, setPower, setGrade, status, demo, devs } from '../ble.js';
-import { kv } from '../db.js';
+import { click, clickName, C2_NAMES, resetClickMap, setClickAct, logLines, setPower, setGrade, status, demo, devs } from '../ble.js';
 import { profile, saveProfile, live } from '../state.js';
 import * as SN from '../sensors.js';
 import { calibCard } from '../calib.js';
@@ -31,6 +30,7 @@ export async function render(el) {
     <section class="card">${hd('🎛️', 'Lenkertasten', 'Schalten am Lenker, Tasten anlernen')}<div>
       <p class="small muted">Schalt-Controller und Bluetooth-Tasten am Lenker. Manche Modelle müssen regelmäßig in der App des Herstellers verbunden werden, sonst bleiben sie gesperrt. Falls + und − vertauscht sind oder nichts passiert: Taste anlernen.</p>
       <div class="row"><button class="btn" id="lUp">+ anlernen</button><button class="btn" id="lDn">− anlernen</button><button class="btn ghost" id="lRs">Zurücksetzen</button></div>
+      <div class="form" id="c2map"></div>
       <p class="small" id="cmap"></p><p class="small muted" id="clast"></p>
     </div></section>
     <section class="card">${hd('🩺', 'Ersatzmodi ohne Wattmesser', 'Watt aus Puls oder Trittfrequenz schätzen')}<div class="form" id="estCard"></div></section>
@@ -91,12 +91,18 @@ export async function render(el) {
   };
   devSet(); off.push(bus.on('trainerInfo', devSet));
   let calOff = calibCard($('#calCard', el)); off.push(() => calOff()); off.push(bus.on('trainerInfo', () => { calOff(); calOff = calibCard($('#calCard', el)); }));
-  const showMap = () => { const n = { up: [], down: [] }; for (const k in click.map || {}) n[click.map[k]]?.push(k); $('#cmap', el).textContent = 'Hochschalten: ' + (n.up.join(', ') || '–') + ' · Runterschalten: ' + (n.down.join(', ') || '–'); };
+  const showMap = () => { const n = { up: [], down: [] }; for (const k in click.map || {}) if (!C2_NAMES[k]) n[click.map[k]]?.push(k); $('#cmap', el).textContent = 'Hochschalten: ' + (n.up.join(', ') || '–') + ' · Runterschalten: ' + (n.down.join(', ') || '–'); };
+  // Click v2: jede Taste frei belegbar
+  const C2_ACTS = [['none', 'Nichts'], ['up', 'Hochschalten'], ['down', 'Runterschalten'], ['left', 'Spur nach links'], ['right', 'Spur nach rechts'], ['cam', 'Kamera wechseln'], ['map', 'Karte auf/zu'], ['rideon', 'Ride On geben'], ['pause', 'Pause/Weiter'], ['music', 'Nächster Musiktitel'], ['pup', 'Power-up einsetzen'], ['photo', 'Foto'], ['next', 'Nächstes Intervall'], ['prev', 'Vorheriges Intervall'], ['restart', 'Intervall neu starten'], ['harder', 'Intensität +2 %'], ['easier', 'Intensität −2 %']];
+  const showC2 = () => { const b = $('#c2map', el); if (!b) return;
+    b.innerHTML = `<h3>Zwift Click v2</h3><p class="small muted">Beide Hälften einzeln verbinden: zuerst die eine, danach erscheint oben eine zweite Zeile für die andere. Die linke Hälfte gibt der Hersteller nur für etwa einen Tag frei, wenn sie in der Zwift-App verbunden war. Die rechte geht meist ohne.</p><div class="grid2 tight">${Object.entries(C2_NAMES).map(([id, n]) => `<label class="f">Taste ${n}<select class="inp" data-c2="${id}">${C2_ACTS.map(([v, l]) => `<option value="${v}" ${(click.map?.[id] || 'none') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`).join('')}</div>`; };
+  showC2(); off.push(bus.on('clickmap', showC2));
+  $('#c2map', el).onchange = e => { const id = e.target.dataset.c2; if (id) setClickAct(id, e.target.value); };
   showMap(); off.push(bus.on('clickmap', showMap));
-  off.push(bus.on('clickpress', id => { $('#clast', el).textContent = 'Zuletzt gedrückt: ' + id; }));
+  off.push(bus.on('clickpress', id => { $('#clast', el).textContent = 'Zuletzt gedrückt: ' + clickName(id); }));
   $('#lUp', el).onclick = () => { click.learn = 'up'; toast('Drücke jetzt die Taste für Hochschalten'); };
   $('#lDn', el).onclick = () => { click.learn = 'down'; toast('Drücke jetzt die Taste für Runterschalten'); };
-  $('#lRs', el).onclick = async () => { await kv.set('clickmap', null); click.map = { '37:1': 'up', '37:2': 'down', '23:4096': 'up', '23:8192': 'down', '23:256': 'up', '23:512': 'down', '23:2': 'up', '23:8': 'down' }; kv.set('clickmap', click.map); showMap(); };
+  $('#lRs', el).onclick = resetClickMap;
   el.querySelectorAll('[data-w],[data-g]').forEach(b => b.onclick = () => {
     if (status.trainer !== 'on' && !demo.on) { toast('Kein Trainer verbunden'); return; }
     if (b.dataset.w) setPower(+b.dataset.w); else setGrade(+b.dataset.g);

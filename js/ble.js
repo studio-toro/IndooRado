@@ -14,9 +14,10 @@ export const KINDS = {
   hr: { label: 'Herzfrequenz', hint: 'Gurt, Armband oder Uhr' },
   cad: { label: 'Trittfrequenz', hint: 'Kurbel- oder Pedalsensor' },
   click: { label: 'Lenkertasten', hint: 'Zum Aufwecken Taste drücken' },
+  click2: { label: 'Lenkertasten, zweite Hälfte', hint: 'Taste der anderen Hälfte drücken, dann verbinden' }, // manche Modelle sind zwei eigene Bluetooth-Geräte
 };
-export const devs = { trainer: null, hr: null, cad: null, click: null };
-export const status = { trainer: 'off', hr: 'off', cad: 'off', click: 'off' };
+export const devs = { trainer: null, hr: null, cad: null, click: null, click2: null };
+export const status = { trainer: 'off', hr: 'off', cad: 'off', click: 'off', click2: 'off' };
 export const logLines = [];
 export function log(m) {
   logLines.unshift(new Date().toLocaleTimeString(document.documentElement.lang) + '  ' + m);
@@ -36,16 +37,24 @@ const OPTS = {
   hr: { filters: [{ services: [U.hr] }], optionalServices: [U.batt] },
   cad: { filters: [{ services: [U.csc] }], optionalServices: [U.batt] },
   // Lenkertasten: Erkennung über seine Bluetooth-Dienste
-  click: { filters: [{ services: [U.zw] }, { services: [U.zwFc] }], optionalServices: [U.zw, U.zwFc, U.batt] },
+  click: { filters: [{ services: [U.zw] }, { services: [U.zwFc] }, { namePrefix: 'Zwift Click' }], optionalServices: [U.zw, U.zwFc, U.batt] },
 };
+OPTS.click2 = OPTS.click;
+const services = k => [...new Set([...OPTS[k].filters.flatMap(f => f.services || []), ...OPTS[k].optionalServices])];
+// Dieselbe Tastenhälfte nicht in beide Plätze legen
+function taken(kind, device) {
+  const o = { click: 'click2', click2: 'click' }[kind]; if (!o || devs[o]?.device !== device) return false;
+  bus.emit('toast', 'Diese Hälfte ist schon verbunden. Drücke eine Taste der anderen Hälfte und wähle sie aus.'); return true;
+}
 
 // all: Auswahl ohne Filter, für Geräte, die ihren Dienst nicht im Funksignal nennen
 export async function connect(kind, all = false) {
   const s = support();
   if (!s.ok) { log(s.text); bus.emit('bt-unsupported', s); return; }
-  let device; const O = OPTS[kind];
-  try { device = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: [...new Set([...O.filters.flatMap(f => f.services), ...O.optionalServices])] } : O); }
+  let device;
+  try { device = await navigator.bluetooth.requestDevice(all ? { acceptAllDevices: true, optionalServices: services(kind) } : OPTS[kind]); }
   catch (e) { pickFailed(e); return; }
+  if (taken(kind, device)) return;
   remember(kind, device); attach(kind, device);
 }
 function pickFailed(e, name) {
@@ -53,7 +62,7 @@ function pickFailed(e, name) {
   log('Auswahl: ' + e.message); bus.emit('toast', e.name === 'NotFoundError' ? 'Bluetooth ist an diesem Gerät ausgeschaltet. Bitte einschalten und noch einmal versuchen.' : 'Bluetooth-Auswahl nicht möglich: ' + e.message);
 }
 async function remember(kind, device, name) { const map = await kv.get('devmap', {}); map[device.id] = { kind, name: device.name || name || '', at: Date.now() }; kv.set('devmap', map); }
-const SETUP = { trainer: (d, s) => setupTrainer(d, s), hr: (d, s) => setupHr(d, s), cad: (d, s) => setupCsc(d, s), click: (d, s) => setupClick(d, s) };
+const SETUP = { trainer: (d, s) => setupTrainer(d, s), hr: (d, s) => setupHr(d, s), cad: (d, s) => setupCsc(d, s), click: (d, s) => setupClick(d, s), click2: (d, s) => setupClick(d, s) };
 // quiet: bekanntes Gerät still im Hintergrund suchen; sichtbar wird es erst, wenn die Verbindung steht
 const seekers = new Set();
 function attach(kind, device, quiet = false) {
@@ -79,7 +88,7 @@ function attach(kind, device, quiet = false) {
 // Verbindung weg: Steuerung stilllegen, aber nur, wenn sie noch zu diesem Gerät gehört
 function released(d) {
   if (d.kind === 'trainer' && T.dev === d) { T.cp = null; T.ready = false; T.busy = false; T.ack = null; }
-  if (d.kind === 'click') { clearInterval(d.ka); click.state = {}; }
+  if (d.kind.startsWith('click')) { clearInterval(d.ka); d.keys = {}; d.locked = false; }
 }
 // Sofort noch einmal versuchen, statt auf den nächsten automatischen Versuch zu warten
 export function retryNow(kind) { const l = devs[kind]?.link; if (l) { l.gaveUp = false; l.missing = 0; l.tries = 0; l.kick(); } }
@@ -106,8 +115,9 @@ export const AUTO_FLAG = (/Edg/.test(navigator.userAgent) ? 'edge' : 'chrome') +
 export async function reconnectByName(kind, name) {
   const s = support(); if (!s.ok) { log(s.text); bus.emit('bt-unsupported', s); return false; }
   let device;
-  try { device = await navigator.bluetooth.requestDevice({ filters: [{ name }], optionalServices: [...OPTS[kind].filters.flatMap(f => f.services), ...OPTS[kind].optionalServices] }); }
+  try { device = await navigator.bluetooth.requestDevice({ filters: [{ name }], optionalServices: services(kind) }); }
   catch (e) { pickFailed(e, name); return false; }
+  if (taken(kind, device)) return false;
   remember(kind, device, name); attach(kind, device); return true;
 }
 // Bereits erlaubte Geräte ohne Auswahldialog neu verbinden. Das geht nur, wenn der Browser der App ihre erlaubten
@@ -283,31 +293,41 @@ function parseCsc(v) {
 }
 
 /* ---------------- Lenkertasten ---------------- */
-export const click = { map: null, learn: null, state: {}, lastId: '' };
+export const click = { map: null, learn: null, lastId: '' };
 const DEFAULT_MAP = { '37:1': 'up', '37:2': 'down', '23:4096': 'up', '23:8192': 'down', '23:256': 'up', '23:512': 'down', '23:2': 'up', '23:8': 'down' };
-export async function loadClickMap() { click.map = await kv.get('clickmap', { ...DEFAULT_MAP }); }
+// Zwift Click v2: linke Hälfte mit Steuerkreuz und −, rechte mit A/B/Y/Z und +. Eigene Kennung „c2“, weil dort 256 Minus ist (sonst Plus links)
+export const C2_MAP = { 'c2:4096': 'up', 'c2:256': 'down', 'c2:1': 'left', 'c2:4': 'right', 'c2:2': 'cam', 'c2:8': 'map', 'c2:16': 'rideon', 'c2:32': 'pause', 'c2:64': 'music', 'c2:128': 'pup' };
+export const C2_NAMES = { 'c2:256': '−', 'c2:4096': '+', 'c2:1': '◀', 'c2:4': '▶', 'c2:2': '▲', 'c2:8': '▼', 'c2:16': 'A', 'c2:32': 'B', 'c2:64': 'Y', 'c2:128': 'Z' };
+export const clickName = id => C2_NAMES[id] || id;
+const withC2 = m => Object.keys(m).some(k => k.startsWith('c2:')) ? m : { ...m, ...C2_MAP };
+export async function loadClickMap() { click.map = withC2(await kv.get('clickmap', null) || { ...DEFAULT_MAP }); }
+export function resetClickMap() { click.map = withC2({ ...DEFAULT_MAP }); kv.set('clickmap', click.map); bus.emit('clickmap'); }
+export function setClickAct(id, act) { click.map[id] = act; kv.set('clickmap', click.map); bus.emit('clickmap'); }
+// Der Befehlskanal nimmt je nach Modell nur Schreiben ohne Bestätigung an
+const sendClick = (ch, bytes) => ch.properties?.writeWithoutResponse && !ch.properties.write && ch.writeValueWithoutResponse ? within(ch.writeValueWithoutResponse(bytes), 4000) : write(ch, bytes);
 async function setupClick(d, srv) {
+  d.keys = {}; d.locked = false; d.c2 = /zwift click/i.test(d.device.name || '');
   let s, v2 = false;
-  try { s = await srv.getPrimaryService(U.zw); } catch (e) { s = await srv.getPrimaryService(U.zwFc); v2 = true; }
+  try { s = await srv.getPrimaryService(U.zw); } catch (e) { if (e.name !== 'NotFoundError') throw e; s = await srv.getPrimaryService(U.zwFc); v2 = true; }
   const chars = await s.getCharacteristics();
   const find = n => chars.find(c => c.uuid.startsWith('0000000' + n));
   const notify = find(2), wr = find(3), ind = find(4);
   if (!notify || !wr) throw new Error('Controller-Merkmale nicht gefunden');
-  notify.addEventListener('characteristicvaluechanged', e => parseClick(e.target.value));
+  notify.addEventListener('characteristicvaluechanged', e => { d.link.beat(); parseClick(d, e.target.value); });
   await notify.startNotifications();
   if (ind) {
     ind.addEventListener('characteristicvaluechanged', e => {
-      const b = new Uint8Array(e.target.value.buffer);
-      if (b[0] === 0xff) log('Der Controller ist gesperrt. Manche Modelle müssen regelmäßig in der App des Herstellers verbunden werden.');
+      const v = e.target.value, b = new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+      if (b[0] === 0xff) { if (!d.locked && !d.pressed) { d.locked = true; log('Der Controller ist gesperrt. Manche Modelle müssen regelmäßig in der App des Herstellers verbunden werden.'); set(d.kind, status[d.kind], { name: d.device.name }); } }
       else if (b[0] === 0x52) log('Controller antwortet (RideOn).');
     });
     try { await ind.startNotifications(); } catch (e) { }
   }
   const ride = [0x52, 0x69, 0x64, 0x65, 0x4f, 0x6e];
   const hs = new Uint8Array(v2 ? ride.concat([2, 3]) : ride);
-  await write(wr, hs); await readBattery(d, srv);
+  d.pressed = false; await sendClick(wr, hs); await readBattery(d, srv);
   clearInterval(d.ka); let ping = false;
-  if (v2) d.ka = setInterval(async () => { if (ping) return; ping = true; try { await write(wr, hs); } catch (e) { } ping = false; }, 3000);
+  if (v2) d.ka = setInterval(async () => { if (ping) return; ping = true; try { await sendClick(wr, hs); } catch (e) { } ping = false; }, 3000);
   d.v2 = v2;
 }
 function varints(b, o) {
@@ -322,25 +342,30 @@ function varints(b, o) {
   }
   return out;
 }
-function parseClick(v) {
+function parseClick(d, v) {
   const b = new Uint8Array(v.buffer, v.byteOffset, v.byteLength), type = b[0];
-  if (type === 0x37) { const f = varints(b, 1); for (const k of [1, 2]) if (k in f) press('37:' + k, f[k] === 0); }
-  else if (type === 0x23) { const f = varints(b, 1); const m = f[1]; if (m == null) return; for (let bit = 1; bit <= 0x8000; bit <<= 1) press('23:' + bit, !(m & bit)); }
+  if (type === 0x37) { const f = varints(b, 1); for (const k of [1, 2]) if (k in f) press(d, '37:' + k, f[k] === 0); }
+  else if (type === 0x23) { const f = varints(b, 1); const m = f[1], pre = d.c2 ? 'c2:' : '23:'; if (m == null) return; for (let bit = 1; bit <= 0x8000; bit <<= 1) press(d, pre + bit, !(m & bit)); }
 }
-function press(id, down) {
-  const was = click.state[id]; click.state[id] = down;
+const lastPress = {}; // Taste → { d, t }
+function press(d, id, down) {
+  const was = d.keys[id]; d.keys[id] = down;
   if (!down || was) return;
+  d.pressed = true; if (d.locked) { d.locked = false; set(d.kind, status[d.kind], { name: d.device.name }); }
+  // Sind beide Hälften verbunden, kann eine die Tasten der anderen mitmelden: nur einmal werten
+  const L = lastPress[id], now = performance.now(); lastPress[id] = { d, t: now };
+  if (id.startsWith('c2:') && L && L.d !== d && (L.d.keys?.[id] || now - L.t < 250)) { lastPress[id] = L; return; }
   click.lastId = id;
   if (click.learn) {
     const pre = id.split(':')[0];
     for (const k in click.map) if (click.map[k] === click.learn && k.split(':')[0] === pre) delete click.map[k];
     click.map[id] = click.learn; kv.set('clickmap', click.map);
-    log('Taste ' + id + ' → ' + (click.learn === 'up' ? 'Hochschalten' : 'Runterschalten'));
+    log('Taste ' + clickName(id) + ' → ' + (click.learn === 'up' ? 'Hochschalten' : 'Runterschalten'));
     click.learn = null; bus.emit('clickmap'); return;
   }
   const a = click.map?.[id];
   bus.emit('clickpress', id);
-  if (a) clickTap(a === 'up' ? 1 : -1);
+  if (a === 'up' || a === 'down') clickTap(a === 'up' ? 1 : -1); else if (a && a !== 'none') bus.emit('remoteCmd', a);
 }
 
 // Mehrfachklicks auf Plus/Minus (Lenkertasten, Fernbedienung): 2×, 3×, 4× schnell hintereinander lösen eine einstellbare

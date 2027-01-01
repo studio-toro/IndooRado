@@ -18,7 +18,7 @@ export default {
   geraete: ['Devices', [
     `<b>Smart trainer</b> (FTMS): delivers power and cadence and is controlled by the app – fixed watts (ERG), gradient or virtual gears.`,
     `<b>Heart rate strap</b>: heart rate display, heart rate zones, heart rate target mode, music by heart rate and adaptive workouts.`,
-    `<b>Handlebar buttons</b> and remotes: teach the buttons under Devices. One click shifts, three quick clicks on plus jump forward in the workout, three on minus jump back.`,
+    `<b>Handlebar buttons</b> and remotes: teach the buttons under Devices. One click shifts, three quick clicks on plus jump forward in the workout, three on minus jump back. Some models (e.g. Zwift Click v2) consist of two halves: connect each one separately; every button can be assigned under Devices › Handlebar buttons.`,
     `The app connects known devices by itself at startup. <b>Demo devices</b> can also be switched on and off during the ride via More › Demo; such rides are only saved if you allow it under Settings › App &amp; data.`,
     `<b>Demo mode as a mini game</b>: with demo devices, a control panel appears on the left during the ride – cadence and watts with − / + (press and hold to count quickly), hold 🛑 to brake, 🚀 sprint, lane ⬅ ➡. Keyboard: Page Up/Down = watts, Home/End = cadence.`]],
   fahren: ['Riding', [

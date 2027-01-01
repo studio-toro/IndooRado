@@ -21,7 +21,7 @@ const DE = [
   ['geraete', '📡', 'Geräte', `<ul class="tips">
     <li><b>Smart-Trainer</b> (FTMS): liefert Leistung und Kadenz und wird gesteuert – feste Watt (ERG), Steigung oder virtuelle Gänge.</li>
     <li><b>Pulsgurt</b>: Pulsanzeige, Pulszonen, Puls-Ziel-Modus, Musik nach Puls und adaptive Workouts.</li>
-    <li><b>Lenkertasten</b> und Fernbedienungen: Tasten unter Geräte anlernen. Einmal klicken schaltet, dreimal schnell Plus springt im Workout vor, dreimal Minus zurück.</li>
+    <li><b>Lenkertasten</b> und Fernbedienungen: Tasten unter Geräte anlernen. Einmal klicken schaltet, dreimal schnell Plus springt im Workout vor, dreimal Minus zurück. Manche Modelle (z. B. Zwift Click v2) bestehen aus zwei Hälften: beide einzeln verbinden, jede Taste ist unter Geräte › Lenkertasten frei belegbar.</li>
     <li>Bekannte Geräte verbindet die App beim Start selbst. <b>Demo-Geräte</b> lassen sich auch während der Fahrt über Mehr › Demo an- und ausschalten; solche Fahrten werden nur gespeichert, wenn du das unter Einstellungen › App erlaubst.</li>
     <li><b>Demo-Modus als Minispiel</b>: Mit Demo-Geräten erscheint links in der Fahrt eine Steuerung – Trittfrequenz und Watt mit − / + (gedrückt halten zählt schnell), 🛑 Bremse halten, 🚀 Sprint, Spur ⬅ ➡. Tastatur: Bild ↑/↓ = Watt, Pos1/Ende = Trittfrequenz.</li></ul>`],
   ['fahren', '🚴', 'Fahren', `<ul class="tips">
