@@ -82,7 +82,6 @@ Abzeichen	Badges
 Letzte Fahrten	Laatste ritten
 Online-Infos werden geladen …	Online-info laden …
 Willkommen bei IndooRado	Welkom bij IndooRado
-Trainieren	Trainen
 Spielen	Spelen
 Deine Daten	Jouw gegevens
 Überspringen	Overslaan
@@ -309,7 +308,6 @@ Bestwerte gesamt	Records aller tijden
 Dauer	Duur
 aktuell W	huidig W
 Schätzung aus # min	Schatting uit # min
-Erste Fahrt	Eerste rit
 Die erste Fahrt gespeichert	Je eerste rit opgeslagen
 Stammgast	Vaste klant
 Unermüdlich	Onvermoeibaar
@@ -1523,7 +1521,6 @@ Automatisch (ultra)	Automatisch (ultra)
 Automatisch (mittel)	Automatisch (gemiddeld)
 Automatisch (niedrig)	Automatisch (laag)
 Automatisch (Grafik-Test)	Automatisch (grafische test)
-Ultra (detailreich)	Ultra (gedetailleerd)
 Grafik-Test starten	Grafische test starten
 Teste …	Bezig met testen …
 Ergebnis	Resultaat
@@ -4396,7 +4393,6 @@ MTB A	MTB A
 MTB B	MTB B
 Aero A	Aero A
 Aero B	Aero B
-FTP unbekannt? Schätzung: etwa # W/kg für Einsteiger, # W/kg für regelmäßig Fahrende. Ein FTP-Test liegt unter Workouts bereit.	FTP onbekend? Schatting: ongeveer # W/kg voor beginners, # W/kg voor wie regelmatig rijdt. Onder Workouts staat een FTP-test klaar.
 Kein Web-Bluetooth in diesem Browser (Chrome oder Edge nötig) · Offline-Betrieb nur über https	Geen Web Bluetooth in deze browser (Chrome of Edge nodig) · Offline gebruik alleen via https
 Starte auf dem Handy oder PC eine Fahrt und tippe dort auf	Start een rit op je telefoon of pc en tik daar op
 IndooRado direkt öffnen	IndooRado direct openen
@@ -4598,7 +4594,6 @@ Ride On von	Ride On van
 Hole # ein	Haal # in
 Hole § ein	Haal § in
 Anzeige, Ton und Hinweise	Weergave, geluid en meldingen
-In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	Tijdens de rit kun je met „Indelen” elke weergave verplaatsen, vergroten, verbergen of toevoegen. Sjablonen: #.
 Ziel und Plan	Doel en schema
 Möchtest du gleich mit einem Trainingsplan starten?	Wil je meteen met een trainingsschema beginnen?
 Plan später unter „Pläne“ wählen	Schema later kiezen onder „Schema’s”
@@ -7524,3 +7519,168 @@ Strava und Cloud-Speicher	Strava en cloudopslag
 bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	blijven alleen op dit apparaat. Ze worden nooit in het account opgeslagen. Koppel een NAS, OneDrive, Google Drive of Dropbox via Instellingen › Verbindingen om ze op je andere apparaten te zien.
 Steigungsgefühl und Widerstand stellst du unter	Stel hellingsgevoel en weerstand in onder
 Einstellungen › Fahrt	Instellingen › Rit
+So funktioniert IndooRado	Zo werkt IndooRado
+Verbinden, losfahren, Anzeige lesen	Verbinden, vertrekken, scherm lezen
+Radfahren zu Hause	Thuis fietsen
+Du trittst auf deinem Trainer, in der App fährst du durch eine #D-Welt. Mehr Kraft heißt mehr Tempo, bergauf wird es schwerer.	Je trapt op je trainer en rijdt in de app door een #D-wereld. Meer kracht is meer snelheid, bergop wordt het zwaarder.
+Trainer verbinden	Trainer verbinden
+Stell den Trainer an und tritt kurz, damit er aufwacht. Dann unter Geräte auf Verbinden tippen und ihn in der Liste auswählen.	Zet de trainer aan en trap even om hem te wekken. Tik dan onder Apparaten op Verbinden en kies hem in de lijst.
+Bluetooth geht mit Chrome oder Edge.	Bluetooth werkt met Chrome of Edge.
+Andere Apps vorher schließen: Die meisten Trainer sprechen nur mit einer App.	Sluit eerst andere apps: de meeste trainers praten maar met één app.
+Kein Trainer da? Die Demo-Geräte zeigen dir alles ohne Hardware.	Geen trainer? De demo-apparaten laten je alles zien zonder hardware.
+Die Anzeige lesen	Het scherm lezen
+Groß siehst du deine Watt. Die Farbe zeigt, wie anstrengend es gerade ist: Blau ist locker, Grün zügig, Gelb und Rot sind hart.	Het grote getal is je wattage. De kleur laat zien hoe zwaar het is: blauw is rustig, groen vlot, geel en rood zijn zwaar.
+Schalten und Steigung	Schakelen en helling
+In der freien Fahrt schaltest du wie draußen. Nimm bergauf einen leichteren Gang, damit die Beine weiter rund drehen.	Bij vrij fietsen schakel je net als buiten. Neem bergop een lichtere versnelling, zodat je benen soepel blijven draaien.
+Schalten mit ↑ und ↓, am Bildschirm oder mit Lenkertasten.	Schakel met ↑ en ↓, op het scherm of met stuurknoppen.
+Tippe auf Beenden: Die Fahrt wird gespeichert und ausgewertet. Alle Fahrten findest du im Menü unter Fahrten.	Tik op Beëindigen: de rit wordt opgeslagen en geanalyseerd. Al je ritten staan in het menu onder Ritten.
+Mit dem Training anfangen	Beginnen met trainen
+Wie oft, wie lange, wie hart	Hoe vaak, hoe lang, hoe zwaar
+Lieber oft als lang	Liever vaak dan lang
+Zwei bis drei Fahrten pro Woche mit je # bis # Minuten reichen am Anfang völlig. Lass dazwischen einen Tag Pause.	Twee tot drie ritten per week van # tot # minuten zijn in het begin ruim genoeg. Neem er een rustdag tussen.
+Meistens locker	Meestal rustig
+Fahr die meiste Zeit so, dass du noch in ganzen Sätzen reden kannst. Das fühlt sich fast zu leicht an, baut aber deine Ausdauer auf.	Rijd meestal zo dat je nog in hele zinnen kunt praten. Dat voelt bijna te makkelijk, maar bouwt je conditie op.
+Kannst du nur noch einzelne Wörter sagen, bist du zu schnell.	Kun je alleen nog losse woorden zeggen, dan ga je te hard.
+Hart fahren reicht ein- bis zweimal pro Woche.	Eén tot twee keer per week hard rijden is genoeg.
+Rund treten	Soepel trappen
+Angenehm sind meist # bis # Umdrehungen pro Minute. Das schont die Knie und spart Kraft. Am Anfang dürfen es auch # sein.	Meestal is # tot # omwentelingen per minuut prettig. Dat spaart je knieën en kracht. In het begin mag het ook # zijn.
+Stärker wirst du in der Pause	Sterker word je in de rust
+Das Training setzt den Reiz, die Erholung macht dich fitter. Steigere die Zeit langsam, um höchstens etwa # Prozent pro Woche.	Training geeft de prikkel, herstel maakt je fitter. Verhoog de tijd langzaam, met hooguit zo’n # procent per week.
+Schwere Beine oder schlecht geschlafen? Dann locker fahren oder pausieren.	Zware benen of slecht geslapen? Rijd rustig of neem pauze.
+Hör auf deinen Körper	Luister naar je lichaam
+Bei Schwindel, Brustschmerzen oder starker Atemnot sofort aufhören und ärztliche Hilfe holen.	Stop meteen en zoek medische hulp bij duizeligheid, pijn op de borst of ernstige benauwdheid.
+Nach langer Pause, bei Vorerkrankungen oder in der Schwangerschaft vorher ärztlich fragen.	Vraag na een lange pauze, bij een aandoening of tijdens een zwangerschap eerst een arts.
+Sitz und Ausrüstung	Zithouding en uitrusting
+Sattelhöhe, Ventilator, Trinken	Zadelhoogte, ventilator, drinken
+Sattelhöhe	Zadelhoogte
+Setz die Ferse aufs Pedal: Ganz unten soll das Bein gerade sein. Mit dem Fußballen auf dem Pedal bleibt dann ein leichter Knick im Knie.	Zet je hiel op het pedaal: helemaal onderaan moet je been recht zijn. Met de bal van je voet op het pedaal blijft je knie dan licht gebogen.
+Wackelt das Becken, ist der Sattel zu hoch.	Wiebelt je bekken, dan staat het zadel te hoog.
+Drückt es vorn am Knie, ist er oft zu tief.	Voel je druk voor op je knie, dan staat het vaak te laag.
+Kühl bleiben	Koel blijven
+Drinnen fehlt der Fahrtwind. Stell einen Ventilator vor dich, leg ein Handtuch über den Lenker und eine Trinkflasche bereit.	Binnen heb je geen rijwind. Zet een ventilator voor je, leg een handdoek over het stuur en een bidon klaar.
+Trink regelmäßig kleine Schlucke, etwa eine Flasche pro Stunde.	Drink regelmatig kleine slokjes, ongeveer één bidon per uur.
+Ein- und Ausrollen	In- en uitfietsen
+Beginne jede Fahrt mit # bis # Minuten locker und hör genauso auf. In den Workouts ist das schon eingebaut.	Begin elke rit met # tot # minuten rustig en eindig net zo. In de workouts zit dat al ingebouwd.
+Watt, FTP und Zonen	Watt, FTP en zones
+Die wichtigsten Begriffe einfach erklärt	De belangrijkste begrippen eenvoudig uitgelegd
+Was sind Watt?	Wat is watt?
+Watt zeigen, wie viel Leistung du aufs Pedal bringst. Anders als der Puls reagiert der Wert sofort auf jeden Tritt.	Watt laat zien hoeveel vermogen je op de pedalen zet. Anders dan je hartslag reageert de waarde meteen op elke trap.
+Was ist die FTP?	Wat is FTP?
+Die FTP ist die Leistung, die du etwa eine Stunde lang durchhalten könntest. Nach ihr richten sich alle Workouts, deshalb passen sie genau zu dir.	FTP is het vermogen dat je ongeveer een uur zou kunnen volhouden. Alle workouts zijn daarop gebaseerd en passen dus precies bij jou.
+W/kg ist die FTP geteilt durch dein Gewicht. Das zählt vor allem am Berg.	W/kg is je FTP gedeeld door je gewicht. Dat telt vooral bergop.
+Deine Zonen	Jouw zones
+Schieb den Regler und sieh, wie sich das anfühlt.	Verschuif de regelaar en zie hoe het aanvoelt.
+Berechnet mit deiner FTP von # W	Berekend met je FTP van # W
+Der FTP-Test	De FTP-test
+Welcher Test, Vorbereitung, Ablauf	Welke test, voorbereiding, verloop
+Warum testen?	Waarom testen?
+Mit der richtigen FTP sind Workouts weder zu leicht noch zu schwer. Für die ersten Fahrten reicht die Schätzung. Mach den Test, wenn du dich nach ein bis zwei Wochen sicher fühlst.	Met de juiste FTP zijn workouts niet te licht en niet te zwaar. Voor de eerste ritten is de schatting genoeg. Doe de test als je je na één à twee weken zeker voelt.
+Rampentest: gut für den Anfang	Rampentest: goed om mee te beginnen
+Jede Minute wird es etwas schwerer, bis du nicht mehr kannst. Wirklich hart sind nur die letzten Minuten. Meist ist er nach # bis # Minuten vorbei.	Elke minuut wordt het iets zwaarder, tot je niet meer kunt. Alleen de laatste minuten zijn echt zwaar. Meestal is hij na # tot # minuten klaar.
+#-Minuten-Test: für Erfahrene	#-minutentest: voor ervaren rijders
+Nach dem Aufwärmen fährst du # Minuten so hart, wie du es gleichmäßig schaffst. Das braucht Übung beim Einteilen. Insgesamt dauert er etwa # Minuten.	Na het opwarmen rijd je # minuten zo hard als je gelijkmatig volhoudt. Goed indelen vraagt oefening. In totaal duurt hij ongeveer # minuten.
+Gut vorbereitet	Goed voorbereid
+So wird dein Ergebnis verlässlich:	Zo wordt je resultaat betrouwbaar:
+Am Tag davor nur locker fahren oder ausruhen.	Rijd de dag ervoor rustig of neem rust.
+Etwa zwei Stunden vorher leicht essen und genug trinken.	Eet ongeveer twee uur vooraf licht en drink genoeg.
+Ventilator an und # Minuten einfahren, damit auch der Trainer warm ist.	Ventilator aan en # minuten infietsen, zodat ook de trainer warm is.
+Immer denselben Test nehmen, dann kannst du vergleichen.	Gebruik steeds dezelfde test, dan kun je vergelijken.
+Während des Tests	Tijdens de test
+Tritt gleichmäßig mit # bis # Umdrehungen. Bekommst du die Beine nicht mehr schnell genug herum, ist der Rampentest geschafft: Tippe auf Beenden.	Trap gelijkmatig met # tot # omwentelingen. Krijg je je benen niet snel genoeg meer rond, dan is de rampentest klaar: tik op Beëindigen.
+Du darfst jederzeit abbrechen.	Je mag altijd stoppen.
+Danach	Daarna
+Die Zusammenfassung zeigt deine neue FTP. Mit einem Tipp übernimmst du sie, und alle Workouts passen sich an. Wiederhole den Test alle # bis # Wochen.	De samenvatting toont je nieuwe FTP. Met één tik neem je die over en alle workouts passen zich aan. Herhaal de test elke # tot # weken.
+Rampentest starten	Rampentest starten
+#-Minuten-Test starten	#-minutentest starten
+Dein erstes Workout	Je eerste workout
+ERG, Trittfrequenz, Intensität	ERG, cadans, intensiteit
+Der Trainer hält die Watt	De trainer houdt het wattage vast
+In Workouts läuft der ERG-Modus: Der Trainer stellt den Widerstand so ein, dass deine Watt stimmen. Du musst nicht schalten, nur weitertreten.	In workouts werkt de ERG-modus: de trainer stelt de weerstand zo in dat je wattage klopt. Je hoeft niet te schakelen, alleen door te trappen.
+Immer in Bewegung bleiben	Blijf in beweging
+Trittst du langsamer, macht der Trainer schwerer. Halte deshalb die Trittfrequenz und erhöhe sie kurz vor einem harten Abschnitt ein wenig.	Trap je langzamer, dan wordt de trainer zwaarder. Houd dus je cadans vast en verhoog die iets vlak voor een zwaar stuk.
+Zu schwer? Kein Problem	Te zwaar? Geen probleem
+Du kannst die Intensität während der Fahrt senken oder einen Abschnitt überspringen. Ein leichteres Workout, das du schaffst, bringt mehr als ein abgebrochenes.	Je kunt tijdens de rit de intensiteit verlagen of een deel overslaan. Een lichtere workout die je afmaakt, levert meer op dan een afgebroken workout.
+Lockeres Workout starten	Rustige workout starten
+Dranbleiben mit Plan	Volhouden met een schema
+Trainingsplan, Fortschritt, Motivation	Schema, voortgang, motivatie
+Ein Plan denkt für dich	Een schema denkt voor je
+Er sagt dir, was als Nächstes dran ist, und steigert dich Schritt für Schritt. Für den Anfang passt „Erste Schritte“ mit # Fahrten pro Woche.	Het vertelt je wat er komt en bouwt je stap voor stap op. Om te beginnen past ‘Eerste stappen’ met # ritten per week.
+Fortschritt sehen	Je voortgang zien
+Unter Fahrten siehst du Fitness, Ermüdung und Frische. Die Fitness steigt über Wochen. Fällt die Frische stark, plane einen ruhigen Tag ein.	Onder Ritten zie je fitheid, vermoeidheid en frisheid. Fitheid groeit over weken. Daalt je frisheid sterk, plan dan een rustige dag.
+Bleib dran	Houd vol
+Missionen, Bestzeiten, Weltreise und gemeinsame Fahrten halten dich bei Laune. Fällt eine Woche aus, steig einfach locker wieder ein.	Missies, beste tijden, de wereldreis en samen rijden houden je gemotiveerd. Mis je een week, stap dan rustig weer in.
+Trainingsplan wählen	Trainingsschema kiezen
+Deine Leistung am Pedal, in jedem Moment.	Je vermogen op de pedalen, op elk moment.
+Leistung, die du etwa eine Stunde halten kannst.	Vermogen dat je ongeveer een uur kunt volhouden.
+Watt geteilt durch Körpergewicht.	Watt gedeeld door lichaamsgewicht.
+Der Trainer hält die Zielwatt von selbst.	De trainer houdt het doelwattage zelf vast.
+Trittfrequenz: Umdrehungen pro Minute.	Trapfrequentie: omwentelingen per minuut.
+Sweet Spot	Sweet spot
+Zügig, aber noch gut machbar: knapp unter der FTP.	Vlot maar goed te doen: net onder je FTP.
+Punkte für die Belastung: eine Stunde an der FTP sind #.	Punten voor belasting: een uur op FTP is #.
+Sehr harte Abschnitte von wenigen Minuten.	Heel zware stukken van enkele minuten.
+Ganz leicht, zum Erholen	Heel licht, om te herstellen
+Locker, Reden geht gut	Rustig, praten gaat goed
+Zügig, Reden in kurzen Sätzen	Vlot, praten in korte zinnen
+Hart, nur noch einzelne Wörter	Zwaar, alleen losse woorden
+Sehr hart, wenige Minuten möglich	Heel zwaar, een paar minuten vol te houden
+Kaum zwei Minuten möglich	Nauwelijks twee minuten vol te houden
+Voller Sprint, nur Sekunden	Volle sprint, alleen seconden
+Selten oder nie	Zelden of nooit
+Ab und zu	Af en toe
+Jede Woche	Elke week
+Mehrmals pro Woche	Meerdere keren per week
+Nächste Lektion	Volgende les
+Grundlagen lernen	Basis leren
+Zwei kurze Lektionen	Twee korte lessen
+Erste Fahrt	Eerste rit
+# Minuten locker reichen	# rustige minuten zijn genoeg
+Regelmäßig fahren	Regelmatig fietsen
+Trainingsplan wählen oder # Fahrten machen	Kies een schema of maak # ritten
+Nach ein bis zwei Wochen	Na één à twee weken
+Ich fange gerade an	Ik begin net
+Kurze Einrichtung und ein kleiner Kurs: App, Training, FTP-Test	Snelle instelling en een korte cursus: app, training, FTP-test
+Ich trainiere schon	Ik train al
+FTP eintragen, Geräte verbinden, Rundgang	FTP invullen, apparaten verbinden, rondleiding
+Erst mal umsehen	Eerst rondkijken
+Sofort los mit Demo-Geräten, ohne Trainer	Meteen aan de slag met demo-apparaten, zonder trainer
+Wähle oben aus, was passt	Kies hierboven wat past
+Vorsichtig geschätzt	Voorzichtig geschat
+Möchtest du einen Trainingsplan?	Wil je een trainingsschema?
+Alles bereit!	Alles klaar!
+Kurs starten	Cursus starten
+Zwei Minuten: So funktionieren App und Training	Twee minuten: zo werken app en training
+Gleich losfahren	Meteen vertrekken
+Freie Fahrt, die Anzeigen werden dabei erklärt	Vrij fietsen, het scherm wordt onderweg uitgelegd
+Kurs und Rundgang findest du jederzeit unter Hilfe	De cursus en rondleiding vind je altijd onder Help
+In einer Minute weißt du, wo alles ist.	In één minuut weet je waar alles staat.
+Deine aktuelle Strecke. Freie Fahrt startet sofort, daneben gibt es Rennen gegen Bots und Spielmodi.	Je huidige route. Vrij fietsen start meteen, daarnaast zijn er races tegen bots en spelmodi.
+Kurs und Hilfe	Cursus en hulp
+Unter Hilfe findest du den Kurs „Radtraining lernen“, diesen Rundgang und die ganze Anleitung.	Onder Help vind je de cursus ‘Leren trainen’, deze rondleiding en de hele handleiding.
+Loslegen	Beginnen
+Noch einmal ansehen	Nog eens bekijken
+Weiterlernen	Verder leren
+Deine ersten Schritte	Je eerste stappen
+Radtraining zu Hause mit #D-Strecken, Workouts und Mitfahrern. Wie möchtest du anfangen?	Thuis fietstraining met #D-routes, workouts en medefietsers. Hoe wil je beginnen?
+FTP schätzen	FTP schatten
+Ich kenne meine FTP	Ik ken mijn FTP
+Wie oft fährst du Rad?	Hoe vaak fiets je?
+Deine FTP	Jouw FTP
+Die FTP ist die Leistung, die du etwa eine Stunde halten kannst. Danach richtet sich, wie schwer Workouts sind. Später misst du sie genau mit einem Test.	FTP is het vermogen dat je ongeveer een uur kunt volhouden. Die bepaalt hoe zwaar workouts zijn. Later meet je hem precies met een test.
+Trainer einschalten und kurz treten, dann auf Verbinden tippen. Das geht auch später. Ohne Geräte schaltest du die Demo-Geräte ein.	Zet de trainer aan, trap even en tik op Verbinden. Dat kan ook later. Zonder apparaten zet je de demo-apparaten aan.
+Erst mal frei fahren	Eerst vrij fietsen
+Einen Plan kannst du jederzeit unter Training wählen	Je kunt altijd een schema kiezen onder Training
+Empfohlen	Aanbevolen
+Wie geht es weiter?	Hoe nu verder?
+Deine Daten bleiben in diesem Browser. Mit einem Konto oder Cloud-Speicher hast du sie auch auf anderen Geräten.	Je gegevens blijven in deze browser. Met een account of cloudopslag heb je ze ook op andere apparaten.
+Radtraining lernen	Leren trainen
+Kurze Lektionen für den Einstieg: App, Training und FTP-Test.	Korte lessen om te beginnen: app, training en FTP-test.
+Begriffe	Begrippen
+Kurs, Rundgang und Anleitung	Cursus, rondleiding en handleiding
+Kurzer Kurs: App, Training und FTP-Test	Korte cursus: app, training en FTP-test
+Hallo §	Hallo §
+Z# Erholung	Z# Herstel
+Z# Grundlage	Z# Duur
+Z# Tempo	Z# Tempo
+Z# Schwelle	Z# Drempel
+Z# Anaerob	Z# Anaeroob

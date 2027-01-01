@@ -11,6 +11,7 @@ import { sync, syncReady, getLive, pushNow, loadSync, isConfigured, liveFresh } 
 let liveMiss = 0;
 import * as OC from '../online/client.js';
 import { missionState } from '../game.js';
+import { starterHtml, starterClick } from '../learn.js';
 import { titleOf } from '../game.js';
 
 let timer = null;
@@ -32,6 +33,7 @@ export async function render(el) {
       ${nas ? `<button class="btn sm" id="cRefresh">↻ Abgleichen</button>` : ""}</div>
     <div class="small muted" id="cSync">${nas ? syncText() : OC.hasStoredSession() ? onlineState() : '<details class="compnote"><summary>ℹ️ Nur Daten dieses Geräts</summary>Melde dich unter Einstellungen › Konto an oder verbinde unter Einstellungen › Verbindungen einen Cloud-Speicher. Dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.</details>'}</div>
 
+    ${starterHtml(rides, !!pr)}
     <div class="card live livewrap" id="cLiveWrap" hidden>
       ${OC.loggedIn() ? `<div class="seg lvtabs" id="lvTabs" role="tablist"><button data-lt="live" aria-pressed="${!sessionStorage.getItem('vvLvTab') || sessionStorage.getItem('vvLvTab') === 'live'}">📊 Live</button><button data-lt="remote" aria-pressed="${sessionStorage.getItem('vvLvTab') === 'remote'}">🎮 Fernbedienung</button></div>` : ''}
       <div id="cLive"></div>
@@ -52,7 +54,7 @@ export async function render(el) {
       </div>` : ''}
     </div>
 
-    <div class="card"><div class="row between"><h2>Nächste Fahrt</h2><a class="small" href="#/plans">Plan</a></div>
+    <div class="card" id="cNext"><div class="row between"><h2>Nächste Fahrt</h2><a class="small" href="#/plans">Plan</a></div>
       ${next ? `<div class="compnext"><div><div class="small muted">${esc(pr.p.name)} · Woche ${next.week}</div><b>${esc(next.name)}</b><div class="small muted num">${fmtDur(wStats(next).dur)} · TSS ${wStats(next).tss}</div></div>${sel.workoutId === next.id ? '<span class="tag ok">✓ vorgemerkt</span>' : `<button class="btn sm pri" data-pick="${next.id}">Vormerken</button>`}</div>` : '<p class="small muted">Kein Trainingsplan aktiv.</p>'}
       ${chosen ? `<div class="row" style="margin-bottom:8px"><a class="btn sm pri" href="#/ride">🏋️ Mit Workout fahren</a><a class="btn sm" href="#/ride" data-free title="Nur diese Strecke fahren, ohne Workout">🚴 Freie Fahrt</a></div>` : ''}
       <details class="compsel"><summary>${chosen ? `🏋️ ${esc(chosen.name)}` : '🚴 Freie Fahrt'}${route ? ` · ${esc(route.name)}` : ''}<span class="small">Ändern</span></summary>
@@ -94,6 +96,7 @@ export async function render(el) {
   // Langes Halten auf der Fernbedienung: kein Kontextmenü (Kopieren/Teilen) auf dem Handy
   el.addEventListener('contextmenu', e => { if (e.target.closest('.remote')) e.preventDefault(); });
   el.onclick = async e => {
+    const stp = e.target.closest('[data-starter]'); if (stp) { starterClick(stp.dataset.starter, () => { const c = el.querySelector('.starter'); if (c) c.outerHTML = starterHtml(rides, !!pr); }); return; }
     if (e.target.closest('[data-yg]')) { HC.editYearGoal(() => render(el)); return; }
     if (e.target.closest('[data-modes]')) { import('../ridemodes.js').then(m => m.openModes()); return; }
     const lt = e.target.closest('[data-lt]'); if (lt) { lvTab(lt.dataset.lt); return; }

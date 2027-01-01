@@ -86,7 +86,6 @@ Letzte Fahrten	Dernières sorties
 Alle	Tous
 Online-Infos werden geladen …	Chargement des infos en ligne …
 Willkommen bei IndooRado	Bienvenue sur IndooRado
-Trainieren	S'entraîner
 Spielen	Jouer
 Deine Daten	Tes données
 Überspringen	Passer
@@ -318,7 +317,6 @@ Dauer	Durée
 Watt	Watts
 aktuell W	actuel W
 Schätzung aus # min	Estimation sur # min
-Erste Fahrt	Première sortie
 Die erste Fahrt gespeichert	Première sortie enregistrée
 Stammgast	Habitué
 Unermüdlich	Infatigable
@@ -1526,7 +1524,6 @@ Automatisch (ultra)	Automatique (ultra)
 Automatisch (mittel)	Automatique (moyenne)
 Automatisch (niedrig)	Automatique (basse)
 Automatisch (Grafik-Test)	Automatique (test graphique)
-Ultra (detailreich)	Ultra (détaillé)
 Grafik-Test starten	Lancer le test graphique
 Teste …	Test en cours …
 Ergebnis	Résultat
@@ -4346,7 +4343,6 @@ Was beim Verbinden passiert ist	Ce qui s’est passé à la connexion
 Rolle mit Bluetooth	Home trainer Bluetooth
 Gurt, Armband oder Uhr	Ceinture, brassard ou montre
 Zum Aufwecken Taste drücken	Appuie sur un bouton pour réveiller
-FTP unbekannt? Schätzung: etwa # W/kg für Einsteiger, # W/kg für regelmäßig Fahrende. Ein FTP-Test liegt unter Workouts bereit.	FTP inconnue ? Estimation : environ # W/kg pour débuter, # W/kg si tu roules régulièrement. Un test FTP t’attend dans les séances.
 Kein Web-Bluetooth in diesem Browser (Chrome oder Edge nötig) · Offline-Betrieb nur über https	Pas de Web Bluetooth dans ce navigateur (Chrome ou Edge requis) · Mode hors ligne uniquement via https
 Starte auf dem Handy oder PC eine Fahrt und tippe dort auf	Démarre une sortie sur le téléphone ou le PC et touche là-bas
 IndooRado direkt öffnen	Ouvrir IndooRado directement
@@ -4536,7 +4532,6 @@ Echter Ride On von	Vrai Ride On de
 Ride On von	Ride On de
 Hole # ein	Rattrape #
 Anzeige, Ton und Hinweise	Affichage, son et infos
-In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	Pendant la sortie, « Disposer » permet de déplacer, agrandir, masquer ou ajouter chaque affichage. Modèles : #.
 Ziel und Plan	Objectif et plan
 Möchtest du gleich mit einem Trainingsplan starten?	Veux-tu commencer tout de suite avec un plan d’entraînement ?
 Plan später unter „Pläne“ wählen	Choisir un plan plus tard sous « Plans »
@@ -7519,3 +7514,168 @@ Strava und Cloud-Speicher	Strava et stockage cloud
 bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	restent sur cet appareil. Elles ne sont jamais enregistrées dans le compte. Connecte un NAS, OneDrive, Google Drive ou Dropbox sous Réglages › Connexions pour les voir sur tes autres appareils.
 Steigungsgefühl und Widerstand stellst du unter	Règle la sensation de pente et la résistance sous
 Einstellungen › Fahrt	Réglages › Sortie
+So funktioniert IndooRado	Comment fonctionne IndooRado
+Verbinden, losfahren, Anzeige lesen	Connecter, partir, lire l’affichage
+Radfahren zu Hause	Rouler à la maison
+Du trittst auf deinem Trainer, in der App fährst du durch eine #D-Welt. Mehr Kraft heißt mehr Tempo, bergauf wird es schwerer.	Tu pédales sur ton home trainer et tu traverses un monde #D dans l’app. Plus de puissance, c’est plus de vitesse, et en montée c’est plus dur.
+Trainer verbinden	Connecter le home trainer
+Stell den Trainer an und tritt kurz, damit er aufwacht. Dann unter Geräte auf Verbinden tippen und ihn in der Liste auswählen.	Allume le home trainer et pédale un peu pour le réveiller. Touche ensuite Connecter sous Appareils et choisis-le dans la liste.
+Bluetooth geht mit Chrome oder Edge.	Le Bluetooth fonctionne avec Chrome ou Edge.
+Andere Apps vorher schließen: Die meisten Trainer sprechen nur mit einer App.	Ferme d’abord les autres apps : la plupart des home trainers ne parlent qu’à une seule.
+Kein Trainer da? Die Demo-Geräte zeigen dir alles ohne Hardware.	Pas de home trainer ? Les appareils démo te montrent tout sans matériel.
+Die Anzeige lesen	Lire l’affichage
+Groß siehst du deine Watt. Die Farbe zeigt, wie anstrengend es gerade ist: Blau ist locker, Grün zügig, Gelb und Rot sind hart.	Le grand chiffre, ce sont tes watts. La couleur montre l’effort : bleu, c’est facile, vert, soutenu, jaune et rouge, dur.
+Schalten und Steigung	Vitesses et pente
+In der freien Fahrt schaltest du wie draußen. Nimm bergauf einen leichteren Gang, damit die Beine weiter rund drehen.	En sortie libre, tu changes de vitesse comme dehors. En montée, prends une vitesse plus facile pour garder des jambes qui tournent.
+Schalten mit ↑ und ↓, am Bildschirm oder mit Lenkertasten.	Change de vitesse avec ↑ et ↓, à l’écran ou avec les boutons au guidon.
+Tippe auf Beenden: Die Fahrt wird gespeichert und ausgewertet. Alle Fahrten findest du im Menü unter Fahrten.	Touche Terminer : la sortie est enregistrée et analysée. Tu retrouves tout dans le menu sous Sorties.
+Mit dem Training anfangen	Commencer l’entraînement
+Wie oft, wie lange, wie hart	Combien de fois, combien de temps, à quelle intensité
+Lieber oft als lang	Plutôt souvent que longtemps
+Zwei bis drei Fahrten pro Woche mit je # bis # Minuten reichen am Anfang völlig. Lass dazwischen einen Tag Pause.	Au début, deux à trois sorties par semaine de # à # minutes suffisent largement. Laisse un jour de repos entre deux.
+Meistens locker	Le plus souvent en douceur
+Fahr die meiste Zeit so, dass du noch in ganzen Sätzen reden kannst. Das fühlt sich fast zu leicht an, baut aber deine Ausdauer auf.	Roule la plupart du temps de façon à pouvoir parler en phrases complètes. Ça paraît presque trop facile, mais ça développe ton endurance.
+Kannst du nur noch einzelne Wörter sagen, bist du zu schnell.	Si tu ne peux plus dire que quelques mots, tu vas trop vite.
+Hart fahren reicht ein- bis zweimal pro Woche.	Rouler fort une à deux fois par semaine suffit.
+Rund treten	Pédaler rond
+Angenehm sind meist # bis # Umdrehungen pro Minute. Das schont die Knie und spart Kraft. Am Anfang dürfen es auch # sein.	Le plus agréable est en général de # à # tours par minute. Cela ménage les genoux et économise la force. Au début, # conviennent aussi.
+Stärker wirst du in der Pause	C’est au repos que tu progresses
+Das Training setzt den Reiz, die Erholung macht dich fitter. Steigere die Zeit langsam, um höchstens etwa # Prozent pro Woche.	L’entraînement donne le stimulus, la récupération te rend plus fort. Augmente la durée doucement, d’environ # pour cent par semaine au maximum.
+Schwere Beine oder schlecht geschlafen? Dann locker fahren oder pausieren.	Jambes lourdes ou mauvaise nuit ? Roule doucement ou repose-toi.
+Hör auf deinen Körper	Écoute ton corps
+Bei Schwindel, Brustschmerzen oder starker Atemnot sofort aufhören und ärztliche Hilfe holen.	En cas de vertiges, de douleurs à la poitrine ou de fort essoufflement, arrête tout de suite et demande une aide médicale.
+Nach langer Pause, bei Vorerkrankungen oder in der Schwangerschaft vorher ärztlich fragen.	Après une longue pause, en cas de maladie ou pendant une grossesse, demande d’abord un avis médical.
+Sitz und Ausrüstung	Position et équipement
+Sattelhöhe, Ventilator, Trinken	Hauteur de selle, ventilateur, boisson
+Sattelhöhe	Hauteur de selle
+Setz die Ferse aufs Pedal: Ganz unten soll das Bein gerade sein. Mit dem Fußballen auf dem Pedal bleibt dann ein leichter Knick im Knie.	Pose le talon sur la pédale : tout en bas, la jambe doit être droite. Avec l’avant du pied sur la pédale, le genou reste alors légèrement plié.
+Wackelt das Becken, ist der Sattel zu hoch.	Si le bassin bascule, la selle est trop haute.
+Drückt es vorn am Knie, ist er oft zu tief.	Si l’avant du genou fait mal, elle est souvent trop basse.
+Kühl bleiben	Rester au frais
+Drinnen fehlt der Fahrtwind. Stell einen Ventilator vor dich, leg ein Handtuch über den Lenker und eine Trinkflasche bereit.	À l’intérieur, il n’y a pas de vent. Place un ventilateur devant toi, une serviette sur le guidon et une gourde à portée de main.
+Trink regelmäßig kleine Schlucke, etwa eine Flasche pro Stunde.	Bois régulièrement de petites gorgées, environ une gourde par heure.
+Ein- und Ausrollen	S’échauffer et récupérer
+Beginne jede Fahrt mit # bis # Minuten locker und hör genauso auf. In den Workouts ist das schon eingebaut.	Commence chaque sortie par # à # minutes faciles et termine de la même façon. Dans les séances, c’est déjà prévu.
+Watt, FTP und Zonen	Watts, FTP et zones
+Die wichtigsten Begriffe einfach erklärt	Les termes clés expliqués simplement
+Was sind Watt?	Que sont les watts ?
+Watt zeigen, wie viel Leistung du aufs Pedal bringst. Anders als der Puls reagiert der Wert sofort auf jeden Tritt.	Les watts indiquent la puissance que tu mets dans les pédales. Contrairement au pouls, la valeur réagit aussitôt à chaque coup de pédale.
+Was ist die FTP?	Qu’est-ce que la FTP ?
+Die FTP ist die Leistung, die du etwa eine Stunde lang durchhalten könntest. Nach ihr richten sich alle Workouts, deshalb passen sie genau zu dir.	La FTP est la puissance que tu pourrais tenir environ une heure. Toutes les séances s’y adaptent, elles te correspondent donc exactement.
+W/kg ist die FTP geteilt durch dein Gewicht. Das zählt vor allem am Berg.	Les W/kg, c’est la FTP divisée par ton poids. Cela compte surtout en montée.
+Deine Zonen	Tes zones
+Schieb den Regler und sieh, wie sich das anfühlt.	Déplace le curseur et vois ce que l’on ressent.
+Berechnet mit deiner FTP von # W	Calculé avec ta FTP de # W
+Der FTP-Test	Le test FTP
+Welcher Test, Vorbereitung, Ablauf	Quel test, préparation, déroulement
+Warum testen?	Pourquoi faire un test ?
+Mit der richtigen FTP sind Workouts weder zu leicht noch zu schwer. Für die ersten Fahrten reicht die Schätzung. Mach den Test, wenn du dich nach ein bis zwei Wochen sicher fühlst.	Avec la bonne FTP, les séances ne sont ni trop faciles ni trop dures. Pour les premières sorties, l’estimation suffit. Fais le test quand tu te sens à l’aise, après une à deux semaines.
+Rampentest: gut für den Anfang	Test rampe : idéal pour débuter
+Jede Minute wird es etwas schwerer, bis du nicht mehr kannst. Wirklich hart sind nur die letzten Minuten. Meist ist er nach # bis # Minuten vorbei.	Chaque minute, c’est un peu plus dur, jusqu’à ce que tu n’en puisses plus. Seules les dernières minutes sont vraiment dures. En général, c’est fini après # à # minutes.
+#-Minuten-Test: für Erfahrene	Test de # minutes : pour les habitués
+Nach dem Aufwärmen fährst du # Minuten so hart, wie du es gleichmäßig schaffst. Das braucht Übung beim Einteilen. Insgesamt dauert er etwa # Minuten.	Après l’échauffement, tu roules # minutes aussi fort que tu peux tenir régulièrement. Bien doser demande de l’habitude. En tout, il dure environ # minutes.
+Gut vorbereitet	Bien préparé
+So wird dein Ergebnis verlässlich:	Pour un résultat fiable :
+Am Tag davor nur locker fahren oder ausruhen.	La veille, roule doucement ou repose-toi.
+Etwa zwei Stunden vorher leicht essen und genug trinken.	Mange léger environ deux heures avant et bois assez.
+Ventilator an und # Minuten einfahren, damit auch der Trainer warm ist.	Ventilateur allumé et # minutes de roulage, pour que le home trainer soit chaud aussi.
+Immer denselben Test nehmen, dann kannst du vergleichen.	Fais toujours le même test pour pouvoir comparer.
+Während des Tests	Pendant le test
+Tritt gleichmäßig mit # bis # Umdrehungen. Bekommst du die Beine nicht mehr schnell genug herum, ist der Rampentest geschafft: Tippe auf Beenden.	Pédale régulièrement entre # et # tr/min. Quand tes jambes ne tournent plus assez vite, le test rampe est terminé : touche Terminer.
+Du darfst jederzeit abbrechen.	Tu peux arrêter à tout moment.
+Danach	Ensuite
+Die Zusammenfassung zeigt deine neue FTP. Mit einem Tipp übernimmst du sie, und alle Workouts passen sich an. Wiederhole den Test alle # bis # Wochen.	Le résumé affiche ta nouvelle FTP. Un appui suffit pour l’adopter, et toutes les séances s’adaptent. Refais le test toutes les # à # semaines.
+Rampentest starten	Lancer le test rampe
+#-Minuten-Test starten	Lancer le test de # minutes
+Dein erstes Workout	Ta première séance
+ERG, Trittfrequenz, Intensität	ERG, cadence, intensité
+Der Trainer hält die Watt	Le home trainer tient les watts
+In Workouts läuft der ERG-Modus: Der Trainer stellt den Widerstand so ein, dass deine Watt stimmen. Du musst nicht schalten, nur weitertreten.	Les séances utilisent le mode ERG : le home trainer règle la résistance pour que tes watts soient justes. Pas besoin de changer de vitesse, continue juste à pédaler.
+Immer in Bewegung bleiben	Reste en mouvement
+Trittst du langsamer, macht der Trainer schwerer. Halte deshalb die Trittfrequenz und erhöhe sie kurz vor einem harten Abschnitt ein wenig.	Si tu pédales plus lentement, le home trainer durcit. Garde donc ta cadence et augmente-la un peu juste avant une partie dure.
+Zu schwer? Kein Problem	Trop dur ? Pas de souci
+Du kannst die Intensität während der Fahrt senken oder einen Abschnitt überspringen. Ein leichteres Workout, das du schaffst, bringt mehr als ein abgebrochenes.	Tu peux baisser l’intensité pendant la sortie ou sauter une partie. Une séance plus facile que tu termines vaut mieux qu’une séance abandonnée.
+Lockeres Workout starten	Lancer une séance facile
+Dranbleiben mit Plan	Persévérer avec un plan
+Trainingsplan, Fortschritt, Motivation	Plan, progression, motivation
+Ein Plan denkt für dich	Un plan pense pour toi
+Er sagt dir, was als Nächstes dran ist, und steigert dich Schritt für Schritt. Für den Anfang passt „Erste Schritte“ mit # Fahrten pro Woche.	Il te dit ce qui vient ensuite et te fait progresser pas à pas. Pour débuter, « Premiers pas » avec # sorties par semaine convient bien.
+Fortschritt sehen	Voir tes progrès
+Unter Fahrten siehst du Fitness, Ermüdung und Frische. Die Fitness steigt über Wochen. Fällt die Frische stark, plane einen ruhigen Tag ein.	Sous Sorties, tu vois condition, fatigue et fraîcheur. La condition monte au fil des semaines. Si la fraîcheur chute, prévois une journée calme.
+Bleib dran	Continue
+Missionen, Bestzeiten, Weltreise und gemeinsame Fahrten halten dich bei Laune. Fällt eine Woche aus, steig einfach locker wieder ein.	Missions, meilleurs temps, tour du monde et sorties à plusieurs entretiennent ta motivation. Si tu sautes une semaine, reprends tout en douceur.
+Trainingsplan wählen	Choisir un plan
+Deine Leistung am Pedal, in jedem Moment.	Ta puissance sur les pédales à chaque instant.
+Leistung, die du etwa eine Stunde halten kannst.	Puissance que tu peux tenir environ une heure.
+Watt geteilt durch Körpergewicht.	Watts divisés par le poids du corps.
+Der Trainer hält die Zielwatt von selbst.	Le home trainer tient tout seul les watts cibles.
+Trittfrequenz: Umdrehungen pro Minute.	Rythme de pédalage : tours par minute.
+Sweet Spot	Sweet spot
+Zügig, aber noch gut machbar: knapp unter der FTP.	Soutenu mais faisable : juste sous la FTP.
+Punkte für die Belastung: eine Stunde an der FTP sind #.	Points de charge : une heure à la FTP vaut #.
+Sehr harte Abschnitte von wenigen Minuten.	Parties très dures de quelques minutes.
+Ganz leicht, zum Erholen	Très facile, pour récupérer
+Locker, Reden geht gut	Facile, on parle sans problème
+Zügig, Reden in kurzen Sätzen	Soutenu, phrases courtes
+Hart, nur noch einzelne Wörter	Dur, seulement quelques mots
+Sehr hart, wenige Minuten möglich	Très dur, tenable quelques minutes
+Kaum zwei Minuten möglich	À peine deux minutes tenables
+Voller Sprint, nur Sekunden	Sprint à fond, quelques secondes
+Selten oder nie	Rarement ou jamais
+Ab und zu	De temps en temps
+Jede Woche	Chaque semaine
+Mehrmals pro Woche	Plusieurs fois par semaine
+Nächste Lektion	Leçon suivante
+Grundlagen lernen	Apprendre les bases
+Zwei kurze Lektionen	Deux courtes leçons
+Erste Fahrt	Première sortie
+# Minuten locker reichen	# minutes faciles suffisent
+Regelmäßig fahren	Rouler régulièrement
+Trainingsplan wählen oder # Fahrten machen	Choisis un plan ou fais # sorties
+Nach ein bis zwei Wochen	Après une à deux semaines
+Ich fange gerade an	Je débute
+Kurze Einrichtung und ein kleiner Kurs: App, Training, FTP-Test	Réglage rapide et petit cours : app, entraînement, test FTP
+Ich trainiere schon	Je m’entraîne déjà
+FTP eintragen, Geräte verbinden, Rundgang	Saisir la FTP, connecter les appareils, visite
+Erst mal umsehen	Juste jeter un œil
+Sofort los mit Demo-Geräten, ohne Trainer	Commence tout de suite avec des appareils démo, sans home trainer
+Wähle oben aus, was passt	Choisis ci-dessus ce qui convient
+Vorsichtig geschätzt	Estimation prudente
+Möchtest du einen Trainingsplan?	Veux-tu un plan d’entraînement ?
+Alles bereit!	Tout est prêt !
+Kurs starten	Commencer le cours
+Zwei Minuten: So funktionieren App und Training	Deux minutes : comment marchent l’app et l’entraînement
+Gleich losfahren	Partir tout de suite
+Freie Fahrt, die Anzeigen werden dabei erklärt	Sortie libre, l’affichage est expliqué en route
+Kurs und Rundgang findest du jederzeit unter Hilfe	Tu retrouves le cours et la visite à tout moment sous Aide
+In einer Minute weißt du, wo alles ist.	En une minute, tu sauras où tout se trouve.
+Deine aktuelle Strecke. Freie Fahrt startet sofort, daneben gibt es Rennen gegen Bots und Spielmodi.	Ton parcours actuel. Sortie libre démarre aussitôt, à côté il y a des courses contre des bots et des modes de jeu.
+Kurs und Hilfe	Cours et aide
+Unter Hilfe findest du den Kurs „Radtraining lernen“, diesen Rundgang und die ganze Anleitung.	Sous Aide, tu trouves le cours « Apprendre à s’entraîner », cette visite et le guide complet.
+Loslegen	C’est parti
+Noch einmal ansehen	Revoir
+Weiterlernen	Continuer
+Deine ersten Schritte	Tes premiers pas
+Radtraining zu Hause mit #D-Strecken, Workouts und Mitfahrern. Wie möchtest du anfangen?	Entraînement à vélo chez toi avec parcours #D, séances et compagnons de route. Comment veux-tu commencer ?
+FTP schätzen	Estimer la FTP
+Ich kenne meine FTP	Je connais ma FTP
+Wie oft fährst du Rad?	À quelle fréquence roules-tu ?
+Deine FTP	Ta FTP
+Die FTP ist die Leistung, die du etwa eine Stunde halten kannst. Danach richtet sich, wie schwer Workouts sind. Später misst du sie genau mit einem Test.	La FTP est la puissance que tu peux tenir environ une heure. Elle détermine la difficulté des séances. Plus tard, tu la mesureras avec un test.
+Trainer einschalten und kurz treten, dann auf Verbinden tippen. Das geht auch später. Ohne Geräte schaltest du die Demo-Geräte ein.	Allume le home trainer, pédale un peu, puis touche Connecter. Tu peux aussi le faire plus tard. Sans appareils, active les appareils démo.
+Erst mal frei fahren	D’abord rouler librement
+Einen Plan kannst du jederzeit unter Training wählen	Tu peux choisir un plan à tout moment sous Entraînement
+Empfohlen	Conseillé
+Wie geht es weiter?	Et maintenant ?
+Deine Daten bleiben in diesem Browser. Mit einem Konto oder Cloud-Speicher hast du sie auch auf anderen Geräten.	Tes données restent dans ce navigateur. Avec un compte ou un stockage cloud, tu les as aussi sur d’autres appareils.
+Radtraining lernen	Apprendre à s’entraîner
+Kurze Lektionen für den Einstieg: App, Training und FTP-Test.	Courtes leçons pour débuter : app, entraînement et test FTP.
+Begriffe	Lexique
+Kurs, Rundgang und Anleitung	Cours, visite et guide
+Kurzer Kurs: App, Training und FTP-Test	Petit cours : app, entraînement et test FTP
+Hallo §	Bonjour §
+Z# Erholung	Z# Récupération
+Z# Grundlage	Z# Endurance
+Z# Tempo	Z# Tempo
+Z# Schwelle	Z# Seuil
+Z# Anaerob	Z# Anaérobie

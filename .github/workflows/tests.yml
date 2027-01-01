@@ -42,5 +42,7 @@ jobs:
         run: node tests/level.mjs
       - name: Menüs und Einstellungen
         run: node tests/menu.mjs
+      - name: Erster Start, Kurs und Rundgang
+        run: node tests/intro.mjs
       - name: Online-Seiten (nachgebautes Backend)
         run: node tests/online.mjs

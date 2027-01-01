@@ -102,7 +102,6 @@ Online-Infos werden geladen …	Loading online info …
 Willkommen bei IndooRado	Welcome to IndooRado
 Indoor-Radtraining direkt im Browser: eine #D-Welt mit Mitfahrern, Workouts und Trainingsplänen, Steuerung deines Smart-Trainers, Level und Missionen.	Indoor cycling right in your browser: a #D world with other riders, workouts and training plans, smart trainer control, levels and missions.
 Strecke wählen, treten, die Fahrt startet von selbst. Virtuelle Gänge, Steigung, ERG oder Puls-Ziel.	Pick a route, pedal, the ride starts by itself. Virtual gears, gradient, ERG or heart rate target.
-Trainieren	Train
 Workouts und mehrwöchige Pläne passen sich an deine FTP, Kadenz und deinen Puls an.	Workouts and multi-week plans adapt to your FTP, cadence and heart rate.
 Spielen	Play
 Mitfahrer, Sprints und Gipfel, Zieltore, ein Geist deiner Bestfahrt, XP, Missionen, Abzeichen.	Other riders, sprints and summits, goal gates, a ghost of your best ride, XP, missions, badges.
@@ -126,7 +125,6 @@ FTP (Watt)	FTP (watts)
 Gewicht (kg)	Weight (kg)
 Max. Puls	Max heart rate
 Max. Trainerleistung (W)	Max trainer power (W)
-FTP unbekannt? Schätzung: etwa # W/kg für Einsteiger, # W/kg für regelmäßig Fahrende. Ein FTP-Test liegt unter Workouts bereit.	FTP unknown? Estimate: about # W/kg for beginners, # W/kg for regular riders. An FTP test is ready under Workouts.
 Geräte verbinden	Connect devices
 Trainingspläne	Training plans
 Neues Workout	New workout
@@ -407,7 +405,6 @@ Watt	Watts
 aktuell W	current W
 Schätzung aus # min	Estimate from # min
 Für eine Schätzung braucht es eine Fahrt mit mindestens # Minuten harter Leistung, zum Beispiel den FTP-Test.	An estimate needs a ride with at least # minutes of hard effort, for example the FTP test.
-Erste Fahrt	First ride
 Die erste Fahrt gespeichert	Saved your first ride
 Stammgast	Regular
 Unermüdlich	Tireless
@@ -1141,7 +1138,6 @@ Ride On von	Ride On from
 noch # m	# m to go
 Hole # ein	Catch #
 Anzeige, Ton und Hinweise	Display, sound and hints
-In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	During the ride “Arrange” lets you move, resize, hide or add any display. Templates: #.
 Ziel und Plan	Goal and plan
 Möchtest du gleich mit einem Trainingsplan starten?	Would you like to start with a training plan right away?
 Plan später unter „Pläne“ wählen	Choose a plan later under “Plans”
@@ -2668,7 +2664,6 @@ Automatisch (ultra)	Automatic (ultra)
 Automatisch (mittel)	Automatic (medium)
 Automatisch (niedrig)	Automatic (low)
 Automatisch (Grafik-Test)	Automatic (graphics test)
-Ultra (detailreich)	Ultra (detailed)
 Grafik-Test starten	Start graphics test
 Teste …	Testing …
 Ergebnis	Result
@@ -6573,3 +6568,173 @@ ein Konto anlegen	create an account
 Strava und Cloud-Speicher	Strava and cloud storage
 Steigungsgefühl und Widerstand stellst du unter	Set gradient feel and resistance under
 Einstellungen › Fahrt	Settings › Ride
+So funktioniert IndooRado	How IndooRado works
+Verbinden, losfahren, Anzeige lesen	Connect, set off, read the display
+Radfahren zu Hause	Cycling at home
+Du trittst auf deinem Trainer, in der App fährst du durch eine #D-Welt. Mehr Kraft heißt mehr Tempo, bergauf wird es schwerer.	You pedal on your trainer and ride through a #D world in the app. More power means more speed, and uphill it gets harder.
+Trainer verbinden	Connect your trainer
+Stell den Trainer an und tritt kurz, damit er aufwacht. Dann unter Geräte auf Verbinden tippen und ihn in der Liste auswählen.	Switch on the trainer and pedal briefly to wake it up. Then tap Connect under Devices and choose it from the list.
+Bluetooth geht mit Chrome oder Edge.	Bluetooth works with Chrome or Edge.
+Andere Apps vorher schließen: Die meisten Trainer sprechen nur mit einer App.	Close other apps first: most trainers only talk to one app.
+Kein Trainer da? Die Demo-Geräte zeigen dir alles ohne Hardware.	No trainer? The demo devices show you everything without hardware.
+Die Anzeige lesen	Reading the display
+Groß siehst du deine Watt. Die Farbe zeigt, wie anstrengend es gerade ist: Blau ist locker, Grün zügig, Gelb und Rot sind hart.	The big number is your watts. The colour shows how hard it is right now: blue is easy, green is brisk, yellow and red are hard.
+Schalten und Steigung	Shifting and gradient
+In der freien Fahrt schaltest du wie draußen. Nimm bergauf einen leichteren Gang, damit die Beine weiter rund drehen.	On a free ride you shift just like outdoors. Use an easier gear uphill so your legs keep spinning smoothly.
+Schalten mit ↑ und ↓, am Bildschirm oder mit Lenkertasten.	Shift with ↑ and ↓, on the screen or with handlebar buttons.
+Tippe auf Beenden: Die Fahrt wird gespeichert und ausgewertet. Alle Fahrten findest du im Menü unter Fahrten.	Tap End: the ride is saved and analysed. You find all your rides in the menu under Rides.
+Mit dem Training anfangen	Starting to train
+Wie oft, wie lange, wie hart	How often, how long, how hard
+Lieber oft als lang	Often beats long
+Zwei bis drei Fahrten pro Woche mit je # bis # Minuten reichen am Anfang völlig. Lass dazwischen einen Tag Pause.	Two to three rides a week of # to # minutes each are plenty at the start. Leave a rest day in between.
+Meistens locker	Mostly easy
+Fahr die meiste Zeit so, dass du noch in ganzen Sätzen reden kannst. Das fühlt sich fast zu leicht an, baut aber deine Ausdauer auf.	Most of the time, ride so that you can still talk in full sentences. It feels almost too easy, but it builds your endurance.
+Kannst du nur noch einzelne Wörter sagen, bist du zu schnell.	If you can only get out single words, you are going too fast.
+Hart fahren reicht ein- bis zweimal pro Woche.	Riding hard once or twice a week is enough.
+Rund treten	Pedal smoothly
+Angenehm sind meist # bis # Umdrehungen pro Minute. Das schont die Knie und spart Kraft. Am Anfang dürfen es auch # sein.	Most people feel good at # to # revolutions per minute. It is kind to your knees and saves strength. At the start # is fine too.
+Stärker wirst du in der Pause	You get stronger while resting
+Das Training setzt den Reiz, die Erholung macht dich fitter. Steigere die Zeit langsam, um höchstens etwa # Prozent pro Woche.	Training is the stimulus, recovery makes you fitter. Increase your time slowly, by no more than about # percent a week.
+Schwere Beine oder schlecht geschlafen? Dann locker fahren oder pausieren.	Heavy legs or a bad night? Ride easy or take a break.
+Hör auf deinen Körper	Listen to your body
+Bei Schwindel, Brustschmerzen oder starker Atemnot sofort aufhören und ärztliche Hilfe holen.	If you feel dizzy, have chest pain or severe shortness of breath, stop at once and get medical help.
+Nach langer Pause, bei Vorerkrankungen oder in der Schwangerschaft vorher ärztlich fragen.	After a long break, with a medical condition or during pregnancy, ask a doctor first.
+Sitz und Ausrüstung	Position and gear
+Sattelhöhe, Ventilator, Trinken	Saddle height, fan, drinking
+Sattelhöhe	Saddle height
+Setz die Ferse aufs Pedal: Ganz unten soll das Bein gerade sein. Mit dem Fußballen auf dem Pedal bleibt dann ein leichter Knick im Knie.	Put your heel on the pedal: at the very bottom your leg should be straight. With the ball of your foot on the pedal, the knee then stays slightly bent.
+Wackelt das Becken, ist der Sattel zu hoch.	If your hips rock, the saddle is too high.
+Drückt es vorn am Knie, ist er oft zu tief.	If the front of your knee hurts, it is often too low.
+Kühl bleiben	Stay cool
+Drinnen fehlt der Fahrtwind. Stell einen Ventilator vor dich, leg ein Handtuch über den Lenker und eine Trinkflasche bereit.	There is no wind indoors. Put a fan in front of you, a towel over the handlebar and a bottle within reach.
+Trink regelmäßig kleine Schlucke, etwa eine Flasche pro Stunde.	Take small sips regularly, about one bottle an hour.
+Ein- und Ausrollen	Warm up and cool down
+Beginne jede Fahrt mit # bis # Minuten locker und hör genauso auf. In den Workouts ist das schon eingebaut.	Start every ride with # to # easy minutes and finish the same way. It is already built into the workouts.
+Watt, FTP und Zonen	Watts, FTP and zones
+Die wichtigsten Begriffe einfach erklärt	The key terms made simple
+Was sind Watt?	What are watts?
+Watt zeigen, wie viel Leistung du aufs Pedal bringst. Anders als der Puls reagiert der Wert sofort auf jeden Tritt.	Watts show how much power you put into the pedals. Unlike heart rate, the number reacts to every pedal stroke at once.
+Was ist die FTP?	What is FTP?
+Die FTP ist die Leistung, die du etwa eine Stunde lang durchhalten könntest. Nach ihr richten sich alle Workouts, deshalb passen sie genau zu dir.	FTP is the power you could hold for about an hour. All workouts are based on it, so they fit you exactly.
+W/kg ist die FTP geteilt durch dein Gewicht. Das zählt vor allem am Berg.	W/kg is your FTP divided by your weight. It matters most on climbs.
+Deine Zonen	Your zones
+Schieb den Regler und sieh, wie sich das anfühlt.	Move the slider and see how it feels.
+Berechnet mit deiner FTP von # W	Calculated with your FTP of # W
+Der FTP-Test	The FTP test
+Welcher Test, Vorbereitung, Ablauf	Which test, preparation, what happens
+Warum testen?	Why test?
+Mit der richtigen FTP sind Workouts weder zu leicht noch zu schwer. Für die ersten Fahrten reicht die Schätzung. Mach den Test, wenn du dich nach ein bis zwei Wochen sicher fühlst.	With the right FTP, workouts are neither too easy nor too hard. The estimate is fine for your first rides. Do the test when you feel confident after a week or two.
+Rampentest: gut für den Anfang	Ramp test: good to start with
+Jede Minute wird es etwas schwerer, bis du nicht mehr kannst. Wirklich hart sind nur die letzten Minuten. Meist ist er nach # bis # Minuten vorbei.	It gets a little harder every minute until you can’t go on. Only the last few minutes are really hard. It is usually over after # to # minutes.
+#-Minuten-Test: für Erfahrene	#-minute test: for experienced riders
+Nach dem Aufwärmen fährst du # Minuten so hart, wie du es gleichmäßig schaffst. Das braucht Übung beim Einteilen. Insgesamt dauert er etwa # Minuten.	After warming up, you ride # minutes as hard as you can hold evenly. Pacing takes practice. In total it lasts about # minutes.
+Gut vorbereitet	Well prepared
+So wird dein Ergebnis verlässlich:	This makes your result reliable:
+Am Tag davor nur locker fahren oder ausruhen.	The day before, ride easy or rest.
+Etwa zwei Stunden vorher leicht essen und genug trinken.	Eat something light about two hours before and drink enough.
+Ventilator an und # Minuten einfahren, damit auch der Trainer warm ist.	Fan on and ride # minutes first so the trainer is warm too.
+Immer denselben Test nehmen, dann kannst du vergleichen.	Always use the same test so you can compare.
+Während des Tests	During the test
+Tritt gleichmäßig mit # bis # Umdrehungen. Bekommst du die Beine nicht mehr schnell genug herum, ist der Rampentest geschafft: Tippe auf Beenden.	Pedal evenly at # to # rpm. When you can no longer keep your legs turning fast enough, the ramp test is done: tap End.
+Du darfst jederzeit abbrechen.	You can stop at any time.
+Danach	Afterwards
+Die Zusammenfassung zeigt deine neue FTP. Mit einem Tipp übernimmst du sie, und alle Workouts passen sich an. Wiederhole den Test alle # bis # Wochen.	The summary shows your new FTP. One tap applies it and all workouts adjust. Repeat the test every # to # weeks.
+Rampentest starten	Start ramp test
+#-Minuten-Test starten	Start #-minute test
+Dein erstes Workout	Your first workout
+ERG, Trittfrequenz, Intensität	ERG, cadence, intensity
+Der Trainer hält die Watt	The trainer holds the watts
+In Workouts läuft der ERG-Modus: Der Trainer stellt den Widerstand so ein, dass deine Watt stimmen. Du musst nicht schalten, nur weitertreten.	Workouts use ERG mode: the trainer sets the resistance so your watts are right. No need to shift, just keep pedalling.
+Immer in Bewegung bleiben	Keep moving
+Trittst du langsamer, macht der Trainer schwerer. Halte deshalb die Trittfrequenz und erhöhe sie kurz vor einem harten Abschnitt ein wenig.	If you pedal slower, the trainer gets harder. So hold your cadence and raise it a little just before a hard section.
+Zu schwer? Kein Problem	Too hard? No problem
+Du kannst die Intensität während der Fahrt senken oder einen Abschnitt überspringen. Ein leichteres Workout, das du schaffst, bringt mehr als ein abgebrochenes.	You can lower the intensity during the ride or skip a section. An easier workout you finish does more than one you abandon.
+Lockeres Workout starten	Start easy workout
+Dranbleiben mit Plan	Keep going with a plan
+Trainingsplan, Fortschritt, Motivation	Training plan, progress, motivation
+Ein Plan denkt für dich	A plan thinks for you
+Er sagt dir, was als Nächstes dran ist, und steigert dich Schritt für Schritt. Für den Anfang passt „Erste Schritte“ mit # Fahrten pro Woche.	It tells you what comes next and builds you up step by step. “First Steps” with # rides a week is a good start.
+Fortschritt sehen	See your progress
+Unter Fahrten siehst du Fitness, Ermüdung und Frische. Die Fitness steigt über Wochen. Fällt die Frische stark, plane einen ruhigen Tag ein.	Under Rides you see fitness, fatigue and freshness. Fitness grows over weeks. If freshness drops a lot, plan an easy day.
+Bleib dran	Keep it up
+Missionen, Bestzeiten, Weltreise und gemeinsame Fahrten halten dich bei Laune. Fällt eine Woche aus, steig einfach locker wieder ein.	Missions, best times, the world tour and group rides keep you motivated. If you miss a week, just ease back in.
+Trainingsplan wählen	Choose a training plan
+Deine Leistung am Pedal, in jedem Moment.	Your power at the pedals at any moment.
+Leistung, die du etwa eine Stunde halten kannst.	Power you can hold for about an hour.
+Watt geteilt durch Körpergewicht.	Watts divided by body weight.
+Der Trainer hält die Zielwatt von selbst.	The trainer holds the target watts by itself.
+Trittfrequenz: Umdrehungen pro Minute.	Pedalling rate: revolutions per minute.
+Sweet Spot	Sweet spot
+Zügig, aber noch gut machbar: knapp unter der FTP.	Brisk but manageable: just below FTP.
+Punkte für die Belastung: eine Stunde an der FTP sind #.	Points for training load: one hour at FTP is #.
+Sehr harte Abschnitte von wenigen Minuten.	Very hard sections of a few minutes.
+Ganz leicht, zum Erholen	Very easy, for recovery
+Locker, Reden geht gut	Easy, talking is no problem
+Zügig, Reden in kurzen Sätzen	Brisk, talking in short sentences
+Hart, nur noch einzelne Wörter	Hard, only single words
+Sehr hart, wenige Minuten möglich	Very hard, possible for a few minutes
+Kaum zwei Minuten möglich	Barely two minutes possible
+Voller Sprint, nur Sekunden	All-out sprint, seconds only
+Selten oder nie	Rarely or never
+Ab und zu	Now and then
+Jede Woche	Every week
+Mehrmals pro Woche	Several times a week
+Nächste Lektion	Next lesson
+Grundlagen lernen	Learn the basics
+Zwei kurze Lektionen	Two short lessons
+Erste Fahrt	First ride
+# Minuten locker reichen	# easy minutes are enough
+Regelmäßig fahren	Ride regularly
+Trainingsplan wählen oder # Fahrten machen	Choose a training plan or do # rides
+Nach ein bis zwei Wochen	After one to two weeks
+Ich fange gerade an	I’m just starting
+Kurze Einrichtung und ein kleiner Kurs: App, Training, FTP-Test	Quick setup and a short course: app, training, FTP test
+Ich trainiere schon	I already train
+FTP eintragen, Geräte verbinden, Rundgang	Enter FTP, connect devices, tour
+Erst mal umsehen	Just look around
+Sofort los mit Demo-Geräten, ohne Trainer	Start right away with demo devices, no trainer
+Wähle oben aus, was passt	Choose what fits above
+Vorsichtig geschätzt	Cautious estimate
+Möchtest du einen Trainingsplan?	Would you like a training plan?
+Alles bereit!	All set!
+Kurs starten	Start the course
+Zwei Minuten: So funktionieren App und Training	Two minutes: how the app and training work
+Gleich losfahren	Ride right away
+Freie Fahrt, die Anzeigen werden dabei erklärt	Free ride, with the display explained as you go
+Kurs und Rundgang findest du jederzeit unter Hilfe	You can find the course and tour under Help at any time
+In einer Minute weißt du, wo alles ist.	In one minute you’ll know where everything is.
+Deine aktuelle Strecke. Freie Fahrt startet sofort, daneben gibt es Rennen gegen Bots und Spielmodi.	Your current route. Free ride starts at once, next to it are races against bots and game modes.
+Kurs und Hilfe	Course and help
+Unter Hilfe findest du den Kurs „Radtraining lernen“, diesen Rundgang und die ganze Anleitung.	Under Help you find the “Learn to train” course, this tour and the full guide.
+Loslegen	Get started
+Noch einmal ansehen	Watch again
+Weiterlernen	Continue learning
+Deine ersten Schritte	Your first steps
+Radtraining zu Hause mit #D-Strecken, Workouts und Mitfahrern. Wie möchtest du anfangen?	Cycling training at home with #D routes, workouts and other riders. How would you like to start?
+FTP schätzen	Estimate FTP
+Ich kenne meine FTP	I know my FTP
+Wie oft fährst du Rad?	How often do you ride?
+Deine FTP	Your FTP
+Die FTP ist die Leistung, die du etwa eine Stunde halten kannst. Danach richtet sich, wie schwer Workouts sind. Später misst du sie genau mit einem Test.	FTP is the power you can hold for about an hour. It decides how hard workouts are. Later you measure it exactly with a test.
+Trainer einschalten und kurz treten, dann auf Verbinden tippen. Das geht auch später. Ohne Geräte schaltest du die Demo-Geräte ein.	Switch on the trainer, pedal briefly, then tap Connect. You can also do this later. Without devices, turn on the demo devices.
+Erst mal frei fahren	Ride freely for now
+Einen Plan kannst du jederzeit unter Training wählen	You can choose a plan under Training at any time
+Empfohlen	Recommended
+Wie geht es weiter?	What next?
+Deine Daten bleiben in diesem Browser. Mit einem Konto oder Cloud-Speicher hast du sie auch auf anderen Geräten.	Your data stays in this browser. With an account or cloud storage you also have it on other devices.
+Radtraining lernen	Learn to train
+Kurze Lektionen für den Einstieg: App, Training und FTP-Test.	Short lessons to get started: app, training and FTP test.
+Begriffe	Glossary
+Kurs, Rundgang und Anleitung	Course, tour and guide
+Kurzer Kurs: App, Training und FTP-Test	Short course: app, training and FTP test
+Einzelne Workouts, Trainingspläne und alle Strecken – mit Routenplaner für echte Strecken und Baukasten für eigene.	Single workouts, training plans and all routes – with a planner for real roads and a builder for your own.
+Smart-Trainer, Puls- und Trittfrequenzsensor sowie Lenkertasten verbinden. Ohne Geräte probierst du alles im Demo-Modus.	Connect a smart trainer, heart rate and cadence sensors and handlebar buttons. Without devices, try everything in demo mode.
+Alle Fahrten mit Kalender und Auswertung, dazu Fortschritt, Bestwerte und die Saison.	All rides with calendar and analysis, plus progress, best values and the season.
+Gemeinsam fahren, Freunde, Events und Teams. Dafür brauchst du ein Konto – ohne Konto bleibt alles auf diesem Gerät.	Ride together, friends, events and teams. This needs an account – without one, everything stays on this device.
+Sofort losfahren mit der zuletzt gewählten Strecke. Viel Spaß!	Set off at once on the route you chose last. Have fun!
+Hallo §	Hello §
+Z# Erholung	Z# Recovery
+Z# Grundlage	Z# Endurance
+Z# Tempo	Z# Tempo
+Z# Schwelle	Z# Threshold
+Z# Anaerob	Z# Anaerobic

@@ -58,7 +58,7 @@ Sicherheitslücke gefunden? Bitte vertraulich an info@indoorado.de melden statt 
 Bei jedem Push laufen auf GitHub automatisch zwei Prüfungen (`.github/workflows/tests.yml`):
 
 - **Syntax**: alle JavaScript-Module (`tests/syntax.sh`)
-- **Browser**: alle Seiten auf Desktop- und Handygröße, eine Demo-Fahrt, Baukasten, Saison und Geister (`tests/smoke.mjs`), dazu eigene Tests für Menüs, Online-Seiten, Bluetooth, Level und Gym
+- **Browser**: alle Seiten auf Desktop- und Handygröße, eine Demo-Fahrt, Baukasten, Saison und Geister (`tests/smoke.mjs`), dazu eigene Tests für den ersten Start mit Kurs und Rundgang, Menüs, Online-Seiten, Bluetooth, Level und Gym
 
 Lokal: `python3 -m http.server 8765` im Projektordner, dann `node tests/smoke.mjs` (Playwright nötig).
 

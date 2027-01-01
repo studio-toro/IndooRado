@@ -1,4 +1,5 @@
 // Startseite: Geräte, Fahrt einrichten, Fortschritt
+import { starterHtml, starterClick } from '../learn.js';
 import { $, esc, fmtKm, fmtDur, bus, clamp } from '../util.js';
 import { profile, sel, saveSel, progress, levelOf } from '../state.js';
 import { deviceCards, levelBar, rideRow, statTiles, ICON } from '../components.js';
@@ -101,6 +102,7 @@ export async function render(el) {
     return `<section class="card ftphint ${up ? 'up' : 'down'}" role="status"><div><b>${up ? '📈 Du bist stärker geworden!' : '📉 Deine FTP ist vielleicht zu hoch'}</b><div class="small muted">Geschätzte FTP <b>${e.ftp} W</b> statt ${profile.ftp} W · ${e.from} (${new Date(e.date).toLocaleDateString(document.documentElement.lang)})${e.sure ? '' : ' · ohne 20-min-Wert etwas ungenauer'}. Die FTP bestimmt deine Trainingszonen und Workout-Watt.</div></div>
       <div class="row"><button class="btn sm pri" data-ftpset="${e.ftp}">Auf ${e.ftp} W setzen</button><button class="btn sm" data-ftpno="${e.ftp}">Nein danke</button></div></section>`; })()}
   ${profile.kid ? '' : (h => h ? `<section class="card hints">${h}</section>` : '')(HC.hintsHtml(rides))}
+  ${starterHtml(rides, !!planProgress())}
   <div class="homegrid" id="homeGrid">
   <div class="hblk" data-blk="today">${todayCard(rides)}</div>
   <div class="hblk" data-blk="daily">${(() => { const c = daily(), st = dailyState(), n = dailyStreak(); return `<section class="card dailycard ${st?.ok ? 'done' : ''}"><div class="row between"><div><div class="small muted">🗓️ Tagesherausforderung · für alle gleich, morgen neu${n ? ' · 🔥 ' + n + ' Tage in Folge' : ''}</div><h2 style="margin:2px 0">${esc(c.text)}</h2><p class="small muted" style="margin:0">${st?.ok ? '✅ Geschafft in ' + fmtDur(st.time) + '. Schneller geht immer!' : st ? 'Versucht: ' + fmtDur(st.time) + '. Noch ein Anlauf?' : '+150 XP beim ersten Erfolg des Tages'}</p></div><button class="btn ${st?.ok ? '' : 'pri'}" data-daily>${st?.ok ? 'Nochmal' : 'Annehmen'}</button></div></section>`; })()}
@@ -164,6 +166,7 @@ export async function render(el) {
     el.prepend(c);
   });
   el.onclick = (e => {
+    const stp = e.target.closest('[data-starter]'); if (stp) { starterClick(stp.dataset.starter, () => { const c = el.querySelector('.starter'); if (c) c.outerHTML = starterHtml(rides, !!planProgress()); }); return; }
     if (e.target.closest('[data-quick]')) { sessionStorage.setItem('quickStart', '1'); location.hash = '#/ride'; return; }
     const kd = e.target.closest('[data-kid]'); if (kd) { sel.routeId = kd.dataset.kid; sel.workoutId = null; sel.npcs = true; saveSel(); sessionStorage.setItem('kidRide', '10'); location.hash = '#/ride'; return; }
     const fs = e.target.closest('[data-ftpset]'); if (fs) { profile.ftp = +fs.dataset.ftpset; saveProfile(); bus.emit('toast', 'FTP auf ' + profile.ftp + ' W gesetzt'); render(el); return; }

@@ -86,7 +86,6 @@ Letzte Fahrten	Ultime uscite
 Alle	Tutti
 Online-Infos werden geladen …	Caricamento info online …
 Willkommen bei IndooRado	Benvenuto in IndooRado
-Trainieren	Allenarsi
 Spielen	Giocare
 Deine Daten	I tuoi dati
 Überspringen	Salta
@@ -320,7 +319,6 @@ Bestwerte gesamt	Record assoluti
 Dauer	Durata
 aktuell W	attuale W
 Schätzung aus # min	Stima da # min
-Erste Fahrt	Prima uscita
 Die erste Fahrt gespeichert	Prima uscita salvata
 Stammgast	Habitué
 Unermüdlich	Instancabile
@@ -1536,7 +1534,6 @@ Automatisch (ultra)	Automatico (ultra)
 Automatisch (mittel)	Automatico (media)
 Automatisch (niedrig)	Automatico (bassa)
 Automatisch (Grafik-Test)	Automatico (test grafico)
-Ultra (detailreich)	Ultra (dettagliato)
 Grafik-Test starten	Avvia test grafico
 Teste …	Test in corso …
 Ergebnis	Risultato
@@ -4399,7 +4396,6 @@ MTB A	MTB A
 MTB B	MTB B
 Aero A	Aero A
 Aero B	Aero B
-FTP unbekannt? Schätzung: etwa # W/kg für Einsteiger, # W/kg für regelmäßig Fahrende. Ein FTP-Test liegt unter Workouts bereit.	Non conosci la FTP? Stima: circa # W/kg per chi inizia, # W/kg per chi pedala regolarmente. Trovi un test FTP in Allenamenti.
 Kein Web-Bluetooth in diesem Browser (Chrome oder Edge nötig) · Offline-Betrieb nur über https	Questo browser non ha il Web Bluetooth (serve Chrome o Edge) · Uso offline solo via https
 Starte auf dem Handy oder PC eine Fahrt und tippe dort auf	Inizia un’uscita sul telefono o sul PC e lì tocca
 IndooRado direkt öffnen	Apri IndooRado direttamente
@@ -4601,7 +4597,6 @@ Ride On von	Ride On da
 Hole # ein	Raggiungi #
 Hole § ein	Raggiungi §
 Anzeige, Ton und Hinweise	Schermo, audio e avvisi
-In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	Durante l’uscita, con «Disponi» puoi spostare, ingrandire, nascondere o aggiungere ogni indicatore. Modelli: #.
 Ziel und Plan	Obiettivo e piano
 Möchtest du gleich mit einem Trainingsplan starten?	Vuoi iniziare subito con un piano di allenamento?
 Plan später unter „Pläne“ wählen	Scegli il piano più tardi in «Piani»
@@ -7528,3 +7523,168 @@ Strava und Cloud-Speicher	Strava e archivio cloud
 bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	restano solo su questo dispositivo. Non vengono mai salvate nell’account. Collega un NAS, OneDrive, Google Drive o Dropbox in Impostazioni › Connessioni per vederle sugli altri dispositivi.
 Steigungsgefühl und Widerstand stellst du unter	Regola la sensazione di pendenza e la resistenza in
 Einstellungen › Fahrt	Impostazioni › Uscita
+So funktioniert IndooRado	Come funziona IndooRado
+Verbinden, losfahren, Anzeige lesen	Collegare, partire, leggere i dati
+Radfahren zu Hause	Pedalare a casa
+Du trittst auf deinem Trainer, in der App fährst du durch eine #D-Welt. Mehr Kraft heißt mehr Tempo, bergauf wird es schwerer.	Pedali sul rullo e nell’app attraversi un mondo #D. Più forza significa più velocità, in salita diventa più duro.
+Trainer verbinden	Collegare il rullo
+Stell den Trainer an und tritt kurz, damit er aufwacht. Dann unter Geräte auf Verbinden tippen und ihn in der Liste auswählen.	Accendi il rullo e pedala un attimo per attivarlo. Poi tocca Collega in Dispositivi e sceglilo dall’elenco.
+Bluetooth geht mit Chrome oder Edge.	Il Bluetooth funziona con Chrome o Edge.
+Andere Apps vorher schließen: Die meisten Trainer sprechen nur mit einer App.	Chiudi prima le altre app: la maggior parte dei rulli comunica con una sola.
+Kein Trainer da? Die Demo-Geräte zeigen dir alles ohne Hardware.	Niente rullo? I dispositivi demo ti mostrano tutto senza hardware.
+Die Anzeige lesen	Leggere i dati
+Groß siehst du deine Watt. Die Farbe zeigt, wie anstrengend es gerade ist: Blau ist locker, Grün zügig, Gelb und Rot sind hart.	Il numero grande sono i tuoi watt. Il colore indica lo sforzo: blu è facile, verde sostenuto, giallo e rosso sono duri.
+Schalten und Steigung	Cambio e pendenza
+In der freien Fahrt schaltest du wie draußen. Nimm bergauf einen leichteren Gang, damit die Beine weiter rund drehen.	Nel giro libero cambi come all’aperto. In salita usa un rapporto più leggero, così le gambe continuano a girare.
+Schalten mit ↑ und ↓, am Bildschirm oder mit Lenkertasten.	Cambia con ↑ e ↓, sullo schermo o con i pulsanti al manubrio.
+Tippe auf Beenden: Die Fahrt wird gespeichert und ausgewertet. Alle Fahrten findest du im Menü unter Fahrten.	Tocca Termina: l’uscita viene salvata e analizzata. Le trovi tutte nel menu, in Uscite.
+Mit dem Training anfangen	Iniziare ad allenarsi
+Wie oft, wie lange, wie hart	Quante volte, quanto a lungo, quanto forte
+Lieber oft als lang	Meglio spesso che a lungo
+Zwei bis drei Fahrten pro Woche mit je # bis # Minuten reichen am Anfang völlig. Lass dazwischen einen Tag Pause.	All’inizio bastano due o tre uscite a settimana da # a # minuti. Lascia un giorno di riposo in mezzo.
+Meistens locker	Quasi sempre con calma
+Fahr die meiste Zeit so, dass du noch in ganzen Sätzen reden kannst. Das fühlt sich fast zu leicht an, baut aber deine Ausdauer auf.	Pedala quasi sempre a un ritmo che ti permetta di parlare con frasi intere. Sembra troppo facile, ma costruisce la resistenza.
+Kannst du nur noch einzelne Wörter sagen, bist du zu schnell.	Se riesci a dire solo singole parole, vai troppo forte.
+Hart fahren reicht ein- bis zweimal pro Woche.	Spingere forte una o due volte a settimana basta.
+Rund treten	Pedalare rotondo
+Angenehm sind meist # bis # Umdrehungen pro Minute. Das schont die Knie und spart Kraft. Am Anfang dürfen es auch # sein.	Di solito si sta bene tra # e # pedalate al minuto. Protegge le ginocchia e fa risparmiare forza. All’inizio vanno bene anche #.
+Stärker wirst du in der Pause	Diventi più forte a riposo
+Das Training setzt den Reiz, die Erholung macht dich fitter. Steigere die Zeit langsam, um höchstens etwa # Prozent pro Woche.	L’allenamento dà lo stimolo, il recupero ti rende più in forma. Aumenta il tempo piano, al massimo circa il # per cento a settimana.
+Schwere Beine oder schlecht geschlafen? Dann locker fahren oder pausieren.	Gambe pesanti o hai dormito male? Pedala piano o riposa.
+Hör auf deinen Körper	Ascolta il tuo corpo
+Bei Schwindel, Brustschmerzen oder starker Atemnot sofort aufhören und ärztliche Hilfe holen.	In caso di vertigini, dolore al petto o forte affanno, fermati subito e chiedi aiuto medico.
+Nach langer Pause, bei Vorerkrankungen oder in der Schwangerschaft vorher ärztlich fragen.	Dopo una lunga pausa, con patologie o in gravidanza, chiedi prima a un medico.
+Sitz und Ausrüstung	Posizione e attrezzatura
+Sattelhöhe, Ventilator, Trinken	Altezza sella, ventilatore, bere
+Sattelhöhe	Altezza della sella
+Setz die Ferse aufs Pedal: Ganz unten soll das Bein gerade sein. Mit dem Fußballen auf dem Pedal bleibt dann ein leichter Knick im Knie.	Metti il tallone sul pedale: in basso la gamba deve essere dritta. Con l’avampiede sul pedale il ginocchio resta leggermente piegato.
+Wackelt das Becken, ist der Sattel zu hoch.	Se il bacino oscilla, la sella è troppo alta.
+Drückt es vorn am Knie, ist er oft zu tief.	Se dà fastidio davanti al ginocchio, spesso è troppo bassa.
+Kühl bleiben	Restare freschi
+Drinnen fehlt der Fahrtwind. Stell einen Ventilator vor dich, leg ein Handtuch über den Lenker und eine Trinkflasche bereit.	In casa manca il vento. Metti un ventilatore davanti, un asciugamano sul manubrio e una borraccia a portata di mano.
+Trink regelmäßig kleine Schlucke, etwa eine Flasche pro Stunde.	Bevi spesso a piccoli sorsi, circa una borraccia all’ora.
+Ein- und Ausrollen	Riscaldamento e defaticamento
+Beginne jede Fahrt mit # bis # Minuten locker und hör genauso auf. In den Workouts ist das schon eingebaut.	Inizia ogni uscita con # a # minuti facili e finisci allo stesso modo. Negli allenamenti è già previsto.
+Watt, FTP und Zonen	Watt, FTP e zone
+Die wichtigsten Begriffe einfach erklärt	I termini chiave spiegati in modo semplice
+Was sind Watt?	Cosa sono i watt?
+Watt zeigen, wie viel Leistung du aufs Pedal bringst. Anders als der Puls reagiert der Wert sofort auf jeden Tritt.	I watt indicano quanta potenza metti sui pedali. A differenza del battito, il valore reagisce subito a ogni pedalata.
+Was ist die FTP?	Cos’è la FTP?
+Die FTP ist die Leistung, die du etwa eine Stunde lang durchhalten könntest. Nach ihr richten sich alle Workouts, deshalb passen sie genau zu dir.	La FTP è la potenza che potresti tenere per circa un’ora. Tutti gli allenamenti si basano su di essa, così sono su misura per te.
+W/kg ist die FTP geteilt durch dein Gewicht. Das zählt vor allem am Berg.	W/kg è la FTP divisa per il tuo peso. Conta soprattutto in salita.
+Deine Zonen	Le tue zone
+Schieb den Regler und sieh, wie sich das anfühlt.	Sposta il cursore e scopri che sensazione dà.
+Berechnet mit deiner FTP von # W	Calcolato con la tua FTP di # W
+Der FTP-Test	Il test FTP
+Welcher Test, Vorbereitung, Ablauf	Quale test, preparazione, svolgimento
+Warum testen?	Perché fare il test?
+Mit der richtigen FTP sind Workouts weder zu leicht noch zu schwer. Für die ersten Fahrten reicht die Schätzung. Mach den Test, wenn du dich nach ein bis zwei Wochen sicher fühlst.	Con la FTP giusta gli allenamenti non sono né troppo facili né troppo duri. Per le prime uscite basta la stima. Fai il test quando ti senti a tuo agio, dopo una o due settimane.
+Rampentest: gut für den Anfang	Test a rampa: ideale per iniziare
+Jede Minute wird es etwas schwerer, bis du nicht mehr kannst. Wirklich hart sind nur die letzten Minuten. Meist ist er nach # bis # Minuten vorbei.	Ogni minuto diventa un po’ più duro, finché non ce la fai più. Solo gli ultimi minuti sono davvero duri. Di solito finisce tra # e # minuti.
+#-Minuten-Test: für Erfahrene	Test di # minuti: per esperti
+Nach dem Aufwärmen fährst du # Minuten so hart, wie du es gleichmäßig schaffst. Das braucht Übung beim Einteilen. Insgesamt dauert er etwa # Minuten.	Dopo il riscaldamento pedali # minuti più forte che puoi a ritmo costante. Dosarsi richiede pratica. In totale dura circa # minuti.
+Gut vorbereitet	Ben preparati
+So wird dein Ergebnis verlässlich:	Così il risultato è affidabile:
+Am Tag davor nur locker fahren oder ausruhen.	Il giorno prima pedala piano o riposa.
+Etwa zwei Stunden vorher leicht essen und genug trinken.	Mangia leggero circa due ore prima e bevi a sufficienza.
+Ventilator an und # Minuten einfahren, damit auch der Trainer warm ist.	Ventilatore acceso e # minuti di pedalata, così anche il rullo è caldo.
+Immer denselben Test nehmen, dann kannst du vergleichen.	Usa sempre lo stesso test, così puoi confrontare.
+Während des Tests	Durante il test
+Tritt gleichmäßig mit # bis # Umdrehungen. Bekommst du die Beine nicht mehr schnell genug herum, ist der Rampentest geschafft: Tippe auf Beenden.	Pedala in modo regolare tra # e # rpm. Quando le gambe non girano più abbastanza veloci, il test a rampa è finito: tocca Termina.
+Du darfst jederzeit abbrechen.	Puoi fermarti in ogni momento.
+Danach	Dopo
+Die Zusammenfassung zeigt deine neue FTP. Mit einem Tipp übernimmst du sie, und alle Workouts passen sich an. Wiederhole den Test alle # bis # Wochen.	Il riepilogo mostra la tua nuova FTP. Con un tocco la applichi e tutti gli allenamenti si adattano. Ripeti il test ogni # a # settimane.
+Rampentest starten	Avvia test a rampa
+#-Minuten-Test starten	Avvia test di # minuti
+Dein erstes Workout	Il tuo primo allenamento
+ERG, Trittfrequenz, Intensität	ERG, cadenza, intensità
+Der Trainer hält die Watt	Il rullo tiene i watt
+In Workouts läuft der ERG-Modus: Der Trainer stellt den Widerstand so ein, dass deine Watt stimmen. Du musst nicht schalten, nur weitertreten.	Negli allenamenti è attiva la modalità ERG: il rullo regola la resistenza perché i watt siano giusti. Non devi cambiare, solo continuare a pedalare.
+Immer in Bewegung bleiben	Continua a pedalare
+Trittst du langsamer, macht der Trainer schwerer. Halte deshalb die Trittfrequenz und erhöhe sie kurz vor einem harten Abschnitt ein wenig.	Se pedali più piano, il rullo diventa più duro. Mantieni la cadenza e aumentala un po’ prima di un tratto duro.
+Zu schwer? Kein Problem	Troppo duro? Nessun problema
+Du kannst die Intensität während der Fahrt senken oder einen Abschnitt überspringen. Ein leichteres Workout, das du schaffst, bringt mehr als ein abgebrochenes.	Puoi ridurre l’intensità durante l’uscita o saltare un tratto. Un allenamento più facile portato a termine vale più di uno interrotto.
+Lockeres Workout starten	Avvia allenamento facile
+Dranbleiben mit Plan	Continuare con un piano
+Trainingsplan, Fortschritt, Motivation	Piano, progressi, motivazione
+Ein Plan denkt für dich	Un piano pensa per te
+Er sagt dir, was als Nächstes dran ist, und steigert dich Schritt für Schritt. Für den Anfang passt „Erste Schritte“ mit # Fahrten pro Woche.	Ti dice cosa fare dopo e ti fa crescere passo dopo passo. Per iniziare va bene «Primi passi» con # uscite a settimana.
+Fortschritt sehen	Vedere i progressi
+Unter Fahrten siehst du Fitness, Ermüdung und Frische. Die Fitness steigt über Wochen. Fällt die Frische stark, plane einen ruhigen Tag ein.	In Uscite vedi fitness, fatica e freschezza. La fitness cresce nelle settimane. Se la freschezza cala molto, prevedi un giorno tranquillo.
+Bleib dran	Continua così
+Missionen, Bestzeiten, Weltreise und gemeinsame Fahrten halten dich bei Laune. Fällt eine Woche aus, steig einfach locker wieder ein.	Missioni, tempi migliori, giro del mondo e uscite insieme tengono alta la motivazione. Se salti una settimana, riprendi con calma.
+Trainingsplan wählen	Scegli un piano
+Deine Leistung am Pedal, in jedem Moment.	La tua potenza sui pedali in ogni momento.
+Leistung, die du etwa eine Stunde halten kannst.	Potenza che puoi tenere per circa un’ora.
+Watt geteilt durch Körpergewicht.	Watt divisi per il peso corporeo.
+Der Trainer hält die Zielwatt von selbst.	Il rullo mantiene da solo i watt obiettivo.
+Trittfrequenz: Umdrehungen pro Minute.	Ritmo di pedalata: giri al minuto.
+Sweet Spot	Sweet spot
+Zügig, aber noch gut machbar: knapp unter der FTP.	Sostenuto ma fattibile: appena sotto la FTP.
+Punkte für die Belastung: eine Stunde an der FTP sind #.	Punti di carico: un’ora alla FTP vale #.
+Sehr harte Abschnitte von wenigen Minuten.	Tratti molto duri di pochi minuti.
+Ganz leicht, zum Erholen	Facilissimo, per recuperare
+Locker, Reden geht gut	Facile, si parla bene
+Zügig, Reden in kurzen Sätzen	Sostenuto, frasi brevi
+Hart, nur noch einzelne Wörter	Duro, solo singole parole
+Sehr hart, wenige Minuten möglich	Durissimo, possibile per pochi minuti
+Kaum zwei Minuten möglich	Appena due minuti possibili
+Voller Sprint, nur Sekunden	Sprint massimo, solo secondi
+Selten oder nie	Raramente o mai
+Ab und zu	Ogni tanto
+Jede Woche	Ogni settimana
+Mehrmals pro Woche	Più volte a settimana
+Nächste Lektion	Lezione successiva
+Grundlagen lernen	Impara le basi
+Zwei kurze Lektionen	Due brevi lezioni
+Erste Fahrt	Prima uscita
+# Minuten locker reichen	Bastano # minuti facili
+Regelmäßig fahren	Pedalare con regolarità
+Trainingsplan wählen oder # Fahrten machen	Scegli un piano o fai # uscite
+Nach ein bis zwei Wochen	Dopo una o due settimane
+Ich fange gerade an	Sto iniziando
+Kurze Einrichtung und ein kleiner Kurs: App, Training, FTP-Test	Breve configurazione e un piccolo corso: app, allenamento, test FTP
+Ich trainiere schon	Mi alleno già
+FTP eintragen, Geräte verbinden, Rundgang	Inserisci FTP, collega dispositivi, tour
+Erst mal umsehen	Solo dare un’occhiata
+Sofort los mit Demo-Geräten, ohne Trainer	Subito con dispositivi demo, senza rullo
+Wähle oben aus, was passt	Scegli sopra ciò che va bene
+Vorsichtig geschätzt	Stima prudente
+Möchtest du einen Trainingsplan?	Vuoi un piano di allenamento?
+Alles bereit!	Tutto pronto!
+Kurs starten	Inizia il corso
+Zwei Minuten: So funktionieren App und Training	Due minuti: come funzionano app e allenamento
+Gleich losfahren	Parti subito
+Freie Fahrt, die Anzeigen werden dabei erklärt	Giro libero, con i dati spiegati strada facendo
+Kurs und Rundgang findest du jederzeit unter Hilfe	Trovi corso e tour in ogni momento in Aiuto
+In einer Minute weißt du, wo alles ist.	In un minuto saprai dove si trova tutto.
+Deine aktuelle Strecke. Freie Fahrt startet sofort, daneben gibt es Rennen gegen Bots und Spielmodi.	Il tuo percorso attuale. Giro libero parte subito; accanto trovi gare contro bot e modalità di gioco.
+Kurs und Hilfe	Corso e aiuto
+Unter Hilfe findest du den Kurs „Radtraining lernen“, diesen Rundgang und die ganze Anleitung.	In Aiuto trovi il corso «Imparare ad allenarsi», questo tour e la guida completa.
+Loslegen	Inizia
+Noch einmal ansehen	Rivedi
+Weiterlernen	Continua a imparare
+Deine ersten Schritte	I tuoi primi passi
+Radtraining zu Hause mit #D-Strecken, Workouts und Mitfahrern. Wie möchtest du anfangen?	Allenamento in bici a casa con percorsi #D, allenamenti e compagni. Come vuoi iniziare?
+FTP schätzen	Stima la FTP
+Ich kenne meine FTP	Conosco la mia FTP
+Wie oft fährst du Rad?	Quanto spesso vai in bici?
+Deine FTP	La tua FTP
+Die FTP ist die Leistung, die du etwa eine Stunde halten kannst. Danach richtet sich, wie schwer Workouts sind. Später misst du sie genau mit einem Test.	La FTP è la potenza che puoi tenere per circa un’ora. Da essa dipende la difficoltà degli allenamenti. Più avanti la misurerai con un test.
+Trainer einschalten und kurz treten, dann auf Verbinden tippen. Das geht auch später. Ohne Geräte schaltest du die Demo-Geräte ein.	Accendi il rullo, pedala un attimo e tocca Collega. Puoi farlo anche dopo. Senza dispositivi, attiva quelli demo.
+Erst mal frei fahren	Per ora pedalare liberi
+Einen Plan kannst du jederzeit unter Training wählen	Puoi scegliere un piano in ogni momento in Allenamento
+Empfohlen	Consigliato
+Wie geht es weiter?	Come si continua?
+Deine Daten bleiben in diesem Browser. Mit einem Konto oder Cloud-Speicher hast du sie auch auf anderen Geräten.	I tuoi dati restano in questo browser. Con un account o un archivio cloud li hai anche su altri dispositivi.
+Radtraining lernen	Imparare ad allenarsi
+Kurze Lektionen für den Einstieg: App, Training und FTP-Test.	Brevi lezioni per iniziare: app, allenamento e test FTP.
+Begriffe	Glossario
+Kurs, Rundgang und Anleitung	Corso, tour e guida
+Kurzer Kurs: App, Training und FTP-Test	Breve corso: app, allenamento e test FTP
+Hallo §	Ciao §
+Z# Erholung	Z# Recupero
+Z# Grundlage	Z# Resistenza
+Z# Tempo	Z# Ritmo
+Z# Schwelle	Z# Soglia
+Z# Anaerob	Z# Anaerobico

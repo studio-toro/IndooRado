@@ -134,7 +134,8 @@ async function topics() {
 export async function render(el) {
   const T = await topics();
   el.innerHTML = `
-  <section class="pagehead"><h1>Anleitung</h1><span class="row"><button class="btn sm pri" id="hTour">🧭 Rundgang durch die App</button></span></section>
+  <section class="pagehead"><h1>Anleitung</h1></section>
+  <div class="helptop"><a class="card" id="hLearn" href="#/learn"><span>🎓</span><div><b>Radtraining lernen</b><small class="muted">Kurzer Kurs: App, Training und FTP-Test</small></div></a><button class="card" id="hTour"><span>🧭</span><div><b>Rundgang durch die App</b><small class="muted">Wo finde ich was?</small></div></button></div>
   <p class="small muted">Tippe auf ein Thema oder suche nach einem Stichwort.</p>
   <div class="helpsearch"><input class="inp" id="hQ" type="search" placeholder="🔍 z. B. Geist, Tresor, Schalten, Musik …" aria-label="Anleitung durchsuchen"></div>
   <nav class="helptiles">${T.map(([id, i, t, , x]) => `<a href="#" data-go="${id}"><span>${i}</span><b class="ht"${x ? ' data-noi18n' : ''}>${t}</b></a>`).join('')}</nav>
@@ -142,7 +143,7 @@ export async function render(el) {
   <section class="card"><h2>⚖️ Rechtliches</h2><p class="small"><a href="#/legal/impressum">Impressum</a> · <a href="#/legal/datenschutz">Datenschutzerklärung</a> · <a href="#/legal/nutzung">Nutzungsbedingungen</a> · <a href="#/legal/lizenzen">Lizenzen</a></p></section>
   <p class="small muted" id="hNone" hidden>Nichts gefunden. Probier ein anderes Wort.</p>`;
   el.querySelector('.helptiles').onclick = e => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); const d = el.querySelector('#h-' + a.dataset.go); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  el.querySelector('#hTour').onclick = () => { location.hash = '#/'; setTimeout(() => import('../tour.js').then(T => T.startAppTour()), 700); };
+  el.querySelector('#hTour').onclick = () => import('../tour.js').then(T => T.startAppTour());
   // Suche: passende Abschnitte öffnen, andere ausblenden, Treffer markieren
   const q = el.querySelector('#hQ');
   q.oninput = () => {
