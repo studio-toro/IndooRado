@@ -8,7 +8,7 @@ export default {
     `<b>Online</b>: lobby, vrienden en chat, evenementen &amp; teams (met account).`,
     `<b>Apparaten</b> en <b>Instellingen</b>: op de computer links in het menu, op de telefoon onder <b>⋯ Meer</b>. Instellingen: Profiel · Avatar · Account · Rit · Geluid · App &amp; gegevens · Meldingen &amp; privacy · Verbindingen · <b>Geavanceerde instellingen</b> · Help. Bovenaan elke instellingenpagina staat een <b>zoekveld</b>.`,
     `Rechtsboven: apparaatstatus, berichten, je <b>accountmenu</b> (van account wisselen, afmelden) en <b>⚡ Snelstart</b>. <b>🚴 Vrij fietsen</b> (startpagina en bij elke route) rijdt bewust zonder workout, ook als er nog een gekozen is.`,
-    `Tijdens de rit: onderaan de knoppenbalk, <b>⚙️ Opties</b> opent weergave en geluid zonder de rit te verlaten, <b>⋯</b> toont ‘Vaak’ en uitklapbaar ‘Overige’.`]],
+    `Tijdens de rit: onderaan staat de knoppenbalk. Al het andere zit achter <b>⋯ Meer</b>: weerstand, weer, geluid, foto, chat en <b>⚙️ Instellingen</b>, met meer knoppen om uit te klappen. Tijdens de rit tonen de instellingen alleen wat direct effect heeft.`]],
   start: ['Eerste stappen', [
     `<b>Profiel</b> (Instellingen › Profiel): vul naam, <b>FTP</b> en gewicht in. Alle workoutwatts en zones hangen af van je FTP. FTP onbekend? Fiets een paar keer – de app schat hem en stelt hem voor op de startpagina.`,
     `Verbind je <b>apparaten</b>: smarttrainer, hartslagband, cadanssensor, stuurknoppen. Zonder apparaten probeer je alles uit met de <b>demo-apparaten</b>.`,
@@ -27,7 +27,8 @@ export default {
     `<b>Kaart</b> (toets K of tik op de minikaart): zoomen, verschuiven en naar elke plek <b>beamen</b>. Gebeamde ritten tellen niet als beste tijd van de route.`,
     `<b>Camera</b> (toetsen 1–6, C; 6 = achterom kijken naar het peloton), <b>fotomodus</b> (O), foto’s (P) en automatische foto’s op toppen en bij de finish.`,
     `<b>Weer en tijd van de dag</b> (W): ochtend tot nacht, helder tot regen, of automatisch.`,
-    `<b>Meer</b> (⋯): camera, weer, muziek, trainingsmaatje, demo-apparaten, indelen, introductie, sneltoetsen, volledig scherm.`,
+    `<b>Meer</b> (⋯): weerstand, weer, geluid, foto, chat, instellingen; uitgeklapt ook fotomodus, tempopartners, trainingsmaatje, volledig scherm, toeschouwers en stem. <b>Indelen</b>, introductie en sneltoetsen staan onderaan in de instellingen. Tik op de kleine kaart of druk op <b>K</b> voor de grote kaart.`,
+    `<b>Voortgang van de training</b>: de rand om de trainingskaart vult zich met de klok mee vanaf het midden bovenaan. Is hij helemaal rond, dan is de training klaar.`,
     `<b>Naar het menu</b> zet de rit op pauze; ‘Terug naar de rit’ of trappen hervat hem. Meldingen sluit je met één tik.`]],
   spielen: ['Medefietsers, races en spelmodi', [
     `<b>Medefietsers</b> (toets N) houden je uit de wind (tot 33 % minder luchtweerstand) en tellen als je ze inhaalt. Aantal en sterkte onder Geavanceerde instellingen.`,

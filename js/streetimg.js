@@ -81,7 +81,7 @@ export function mount(box, si) {
   const up = () => { if (!drag) return; const m = drag.moved; drag = null; box.classList.remove('drag'); if (m) keep(); };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
   box.querySelector('.sibig').onclick = () => { box.classList.toggle('big'); requestAnimationFrame(() => { clampPos(); keep(); }); };
-  box.querySelector('.six').onclick = async () => { si.off = true; box.hidden = true; (await import('./util.js')).toast('Straßenbilder für diese Fahrt aus · dauerhaft unter ⚙️ Einstellungen › Fahransicht', 4500); };
+  box.querySelector('.six').onclick = async () => { si.off = true; box.hidden = true; (await import('./util.js')).toast('Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen', 4500); };
   addEventListener('resize', clampPos);
 }
 

@@ -31,10 +31,19 @@ const st = () => p.evaluate(async () => { const s = (await import('/js/state.js'
 check(JSON.stringify(await st()) === '[null,"b-lake"]', '„Freie Fahrt“ startet die Strecke ohne Workout');
 await p.evaluate(() => { document.querySelectorAll('.modal,.tour').forEach(m => m.remove()); window.__w.rider.root.rotation.z = .3; }); await p.waitForTimeout(1500);
 const z = await p.evaluate(() => Math.abs(window.__w.rider.root.rotation.z)); check(z < .05, `Fahrer richtet sich nach einer Schräglage wieder auf (${z.toFixed(3)})`);
-await p.evaluate(() => document.querySelector('#tSet').click()); await p.waitForSelector('.rsbody .advlink', { state: 'attached' }); await p.evaluate(() => document.querySelector('.advlink').click()); await p.waitForTimeout(700);
-check(await p.evaluate(() => /ride/.test(location.hash) && document.querySelectorAll('.rsbody details.fold').length > 9), 'Erweiterte Einstellungen öffnen im Fenster, ohne die Fahrt zu verlassen');
-await p.evaluate(() => { document.querySelector('.rsdlg [data-x]').click(); document.querySelector('#tMore').click(); if (!document.querySelector('.tbpop').classList.contains('xopen')) document.querySelector('.tbexp').click(); }); await p.waitForTimeout(300);
-check(await p.evaluate(() => document.querySelectorAll('.tbpop .tbtn').length >= 20 && [...document.querySelectorAll('.tbpop .tbhd')].map(x => x.textContent).join() === 'Häufig,Ansicht,Mitfahren,Sonstiges'), '„Mehr“ in der Fahrt ist gruppiert');
+const pop = () => p.evaluate(() => { const P = document.querySelector('#tbPop'), v = () => [...P.querySelectorAll('.tbtn')].filter(b => b.getClientRects().length).map(b => b.id); if (P.hidden) document.querySelector('#tMore').click(); P.classList.remove('xopen'); const a = v(); P.classList.add('xopen'); const r = [a, v(), document.querySelectorAll('#toolbar .tbtn, .toolbar .tbtn').length]; P.classList.remove('xopen'); return r; });
+const [front, all] = await pop();
+check(front.join() === 'tMode,tEnv,tSnd,tShot,tChat,tSet', '„Mehr“ zeigt genau sechs häufige Knöpfe (' + front + ')');
+check(!all.includes('tMap') && !all.includes('tLayout') && all.length <= 16, 'Keine Karte, nichts doppelt unter „Weitere“ (' + all.length + ')');
+check(await p.evaluate(() => !document.querySelector('.toolbar #tSet')), 'Nur noch ein Menüknopf in der Leiste');
 if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
+await p.evaluate(() => document.querySelector('#tSet').click()); await p.waitForSelector('.rsbody .rsdo', { state: 'attached' }); await p.waitForTimeout(300);
+check(await p.evaluate(() => /ride/.test(location.hash) && !document.querySelector('.rsbody [data-k="mode"], .rsbody [data-k="time"], .rsbody :disabled') && document.querySelectorAll('.rsdlg [data-sec]').length === 2), 'Einstellungen in der Fahrt zeigen nur, was sofort wirkt');
+if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT.replace('.png', '-set.png') });
+await p.evaluate(() => document.querySelector('.rsdlg [data-do=tKeys]').click()); await p.waitForTimeout(500);
+check(await p.evaluate(() => !!document.querySelector('table.keys') && !document.querySelector('.rsdlg')), 'Tastenkürzel öffnen aus den Einstellungen');
+// Workout-Rahmen: Start oben Mitte, im Uhrzeigersinn, Ende oben Mitte
+const rim = await p.evaluate(async () => { const { makeRim } = await import('/js/worim.js'), d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:300px;height:200px;border-radius:14px'; document.body.append(d); const R = makeRim(d), v = d.querySelector('.val'), L = v.getTotalLength(), q = f => { const a = v.getPointAtLength(L * f); return [Math.round(a.x), Math.round(a.y)]; }; R.set(.25); const r = [q(0), q(.25), q(.5), q(.75), q(1), v.style.strokeDasharray]; d.remove(); return r; });
+check(JSON.stringify(rim) === '[[150,2],[298,100],[150,198],[2,100],[150,2],"0.25, 2"]'.replace('"0.25, 2"', JSON.stringify(rim[5])) && /^0\.25/.test(rim[5]), 'Workout-Rahmen läuft ab oben Mitte einmal herum ' + JSON.stringify(rim));
 check(!errs.length, 'Keine Skriptfehler ' + errs.slice(0, 3)); await b.close();
 console.log(fails.length ? fails.length + ' FEHLER' : 'ALLE MENÜ-TESTS OK'); process.exit(fails.length ? 1 : 0);

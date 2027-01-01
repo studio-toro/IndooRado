@@ -31,6 +31,7 @@ import { loggedIn, online } from '../online/client.js';
 import { mpInit, mpTick, mpOnMsg, mpRideOn, mpHtml, mpEmote, EMOS } from '../multiplayer.js';
 import { makeBuddy, buddyStep, buddyDraft } from '../buddy.js';
 import { sound, music, animal } from '../sound.js';
+import { makeRim } from '../worim.js';
 import { say, hush } from '../voice.js';
 import { ghostsFor, track } from '../ghosts.js';
 import { tipFor, cadRange, cadNote } from '../coach.js';
@@ -123,11 +124,11 @@ export async function render(el) {
       <button class="tbtn" id="tPause" title="Pause (Leertaste)">${ICON.pause}<span>Pause</span></button>
       <button class="tbtn" id="tView" title="Kamera (C)">${ICON.view}<span>Kamera</span></button>
       <button class="tbtn" id="tRideOn" title="Ride On an den nächsten Fahrer (R)"><b class="ro">👍</b><span>Ride On</span></button>
-      <button class="tbtn" id="tSet" title="Fahransicht und Ton einstellen, ohne die Fahrt zu verlassen"><b class="dots gear">⚙️</b><span>Optionen</span></button>
       <button class="tbtn" id="tMore" title="Weitere Funktionen" aria-expanded="false"><b class="dots">⋯</b><span>Mehr</span></button>
       <button class="tbtn stop" id="tEnd" title="Beenden">${ICON.stop}<span>Beenden</span></button>
     </div>
     <div class="tbpop" id="tbPop" hidden>
+      <button class="tbtn" id="tSet" title="Fahrt und Ton einstellen, ohne die Fahrt zu verlassen"><b class="dots">⚙️</b><span>Einstellungen</span></button>
       <button class="tbtn" id="tMenu" title="Pausieren und ins Menü">${ICON.home}<span>Menü</span></button>
       <button class="tbtn" id="tShot" title="Foto (P)">${ICON.camera}<span>Foto</span></button>
       <button class="tbtn" id="tChat" title="Chat mit Freunden – auch während der Fahrt"><b class="dots">💬</b><span>Chat</span></button>
@@ -319,7 +320,7 @@ async function start(el) {
     if (S.group?.isHost) setTimeout(() => S?.live?.sendEnv(S.group.id, S.env), 3000);
   }).catch(e => { if (e) console.warn('Live:', e); });
   reveal(true); // Ladeanzeige bleibt, bis die Strecke wirklich zu sehen ist
-  if (wo) { $('#woBox').hidden = false; $('#woName').textContent = S.planLabel ? S.planLabel + ' · ' + wo.name : wo.name; }
+  if (wo) { $('#woBox').hidden = false; const rim = S.rim = makeRim($('#woBox')); S.offs.push(rim.off, bus.on('rideset', ({ k }) => { if (k === 'hudStyle') setTimeout(rim.fit, 60); })); $('#woName').textContent = S.planLabel ? S.planLabel + ' · ' + wo.name : wo.name; }
   if (S.pacer) { $('#pacerBox').hidden = false; if (S.pacer.buddy) { $('#pacerL').textContent = 'zu ' + S.pacer.name; setTimeout(() => S?.alive && flash(`🤝 ${S.pacer?.name} fährt mit dir: immer ein bisschen stärker als du. Bleib dran oder hau ab!`, 4000), 1500); } }
   updMode(); updGear(); updNpcBtn(); updSnd(); updEnvPanel();
   bindUi();
@@ -519,7 +520,7 @@ function bindUi() {
   $('#tSnd', el).onclick = toggleSound;
   $('#tSet', el).onclick = () => rideSettings();
   $('#tRideOn', el).onclick = giveRideOn;
-  const nextTrack = () => { if (!music.playing) { flash('🎵 Musik ist aus (Fahrt-Einstellungen › Ton)', 2200); return; } music.skip(); setTimeout(() => flash('🎵 ' + (music.trackName || 'Nächstes Stück'), 2000), 60); };
+  const nextTrack = () => { if (!music.playing) { flash('🎵 Musik ist aus (Einstellungen › Ton)', 2200); return; } music.skip(); setTimeout(() => flash('🎵 ' + (music.trackName || 'Nächstes Stück'), 2000), 60); };
   $('#tMusic', el).onclick = nextTrack;
   $('#tTour', el).onclick = () => setTimeout(() => import('../tour.js').then(m => m.startTour(el)), 200);
   if (!profile.tourDone && !profile.tourAuto) { // erst, wenn das Willkommen zu ist (Direktlink zur Fahrt), sonst lägen zwei Einführungen übereinander
@@ -527,21 +528,24 @@ function bindUi() {
   }
   $('#tKeys', el).onclick = () => import('../shortcuts.js').then(m => m.showShortcuts());
   // Mehr-Menü: klappt über der Knopfleiste auf, schließt nach Auswahl oder Tippen daneben
-  // „Mehr“-Menü in zwei Gruppen: oben das Häufige, darunter (aufklappbar) alles Weitere
-  { const P = $('#tbPop', el), lbl = t => { const h = document.createElement('div'); h.className = 'tbhd'; h.textContent = t; return h; };
-    const first = ['tMap', 'tChat', 'tShot', 'tMode', 'tEnv', 'tSnd'];
-    const rest = [['Ansicht', ['tPhoto', 'tLayout', 'tFull', 'tCast', 'tWatch']], ['Mitfahren', ['tNpc', 'tPace', 'tBuddy', 'tEmo']], ['Sonstiges', ['tMusic', 'tVoice', 'tMenu', 'tTour', 'tKeys', 'tDemo']]];
+  // „Mehr“-Menü: oben sechs häufige Knöpfe, darunter aufklappbar der Rest. Seltenes (Anordnen, Einführung, Tastenkürzel) steht
+  // unten im Einstellungsfenster; diese Knöpfe bleiben unsichtbar hier, damit das Fenster und Tastenkürzel sie auslösen können.
+  { const P = $('#tbPop', el);
+    const first = ['tMode', 'tEnv', 'tSnd', 'tShot', 'tChat', 'tSet'], rest = ['tPhoto', 'tPace', 'tBuddy', 'tFull', 'tWatch', 'tVoice', 'tEmo', 'tMusic', 'tMap', 'tCast', 'tDemo', 'tMenu'];
+    for (const id of ['tLayout', 'tTour', 'tKeys', 'tNpc']) $('#' + id, el).hidden = true;
     const tg = document.createElement('button'); tg.className = 'tbexp'; tg.type = 'button'; tg.setAttribute('aria-expanded', 'false'); tg.innerHTML = '<span>Weitere</span> <b>▾</b>';
-    P.prepend(lbl('Häufig')); for (const id of first) { const b = $('#' + id, el); if (b) P.append(b); }
-    P.append(tg); for (const [t, ids] of rest) { const h = lbl(t); h.classList.add('tbext'); P.append(h); for (const id of ids) { const b = $('#' + id, el); if (b) { b.classList.add('tbext'); P.append(b); } } }
-    for (const b of P.querySelectorAll('.tbtn:not(.tbext)')) if (!first.includes(b.id)) { b.classList.add('tbext'); P.append(b); } // neue Knöpfe landen sicher unter „Weitere“
-    let open = false; try { open = localStorage.getItem('vvTbMore') === '1'; } catch (e) { }
+    for (const id of first) { const b = $('#' + id, el); if (b) P.append(b); }
+    P.append(tg); for (const id of rest) { const b = $('#' + id, el); b.classList.add('tbext'); P.append(b); }
+    let open = false; try { open = localStorage.getItem('vvTbMore2') === '1'; } catch (e) { }
     // über das Dokument verdrahtet: die Anzeige wird beim Anordnen umgebaut, direkte Klick-Handler gingen dabei verloren
-    const setOpen = o => { open = o; for (const pp of document.querySelectorAll('.tbpop')) { pp.classList.toggle('xopen', o); const t = pp.querySelector('.tbexp'); if (t) { t.setAttribute('aria-expanded', String(o)); t.querySelector('b').textContent = o ? '▴' : '▾'; } } try { localStorage.setItem('vvTbMore', o ? '1' : '0'); } catch (e) { } };
+    const setOpen = o => { open = o; for (const pp of document.querySelectorAll('.tbpop')) { pp.classList.toggle('xopen', o); const t = pp.querySelector('.tbexp'); if (t) { t.setAttribute('aria-expanded', String(o)); t.querySelector('b').textContent = o ? '▴' : '▾'; } } try { localStorage.setItem('vvTbMore2', o ? '1' : '0'); } catch (e) { } };
     if (!window.__tbMoreWired) { window.__tbMoreWired = true; document.addEventListener('click', e => { if (e.target.closest('.tbexp')) { e.stopPropagation(); window.__tbMoreSet?.(); } }, true); }
     window.__tbMoreSet = () => setOpen(!document.querySelector('.tbpop')?.classList.contains('xopen')); setOpen(open); }
   const pop = $('#tbPop', el), more = $('#tMore', el), popSet = o => { pop.hidden = !o; more.setAttribute('aria-expanded', String(o)); more.classList.toggle('on', o); };
-  more.onclick = e => { e.stopPropagation(); popSet(pop.hidden); };
+  // Nur zeigen, was gerade etwas bringt: Karte und Fernseher haben eigene Knöpfe auf der Anzeige, der Rest hängt von der Fahrt ab
+  const seen = q => { const x = $(q, el); return !!x && x.getClientRects().length > 0 && getComputedStyle(x).visibility !== 'hidden'; };
+  const popCtx = () => { const H = { tMap: seen('#mini'), tCast: seen('#castBtn'), tMusic: !music.playing, tEmo: !S.field.some(n => n.remote), tDemo: !demo.on && trainer.dev }; for (const k in H) $('#' + k, el).hidden = !!H[k]; };
+  more.onclick = e => { e.stopPropagation(); if (pop.hidden) popCtx(); popSet(pop.hidden); };
   pop.addEventListener('click', e => { if (e.target.closest('.tbtn')) setTimeout(() => popSet(false), 120); });
   el.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('#tbPop,#tMore')) popSet(false); const env = $('#envPanel', el); if (env && !env.hidden && !e.target.closest('#envPanel,#tEnv')) env.hidden = true; });
   el.addEventListener('click', e => { if (e.target.closest('#pupBox')) usePup(S, flash); if (e.target.closest('#tPhoto')) photoMode(S, true); });
@@ -778,14 +782,14 @@ function toggleNpcs() {
 async function rideSettings(sec = 'view') {
   document.querySelector('.rsdlgw')?.remove();
   const w = document.createElement('div'); w.className = 'modal on rsdlgw';
-  w.innerHTML = `<div class="card dlg rsdlg" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="row between rshead"><div class="seg sm"><button data-sec="view">🚴 Fahrt</button><button data-sec="sound">🔊 Ton</button><button data-sec="adv">⚙️ Erweitert</button></div><button class="btn sm ghost" data-x aria-label="Schließen">✕</button></div><div class="rsbody"></div></div>`;
+  w.innerHTML = `<div class="card dlg rsdlg" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="row between rshead"><div class="seg sm"><button data-sec="view">🚴 Fahrt</button><button data-sec="sound">🔊 Ton</button></div><button class="btn sm ghost" data-x aria-label="Schließen">✕</button></div><div class="rsbody"></div></div>`;
   document.body.appendChild(w);
   const mod = await import('./ridesettings.js'), body = w.querySelector('.rsbody');
   const show = async k => { w.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === k))); try { mod.leave?.(); } catch (e) { } await mod.render(body, [k, 'live']); if (k === 'adv') (await import('../fold.js')).foldCards(body, 'advanced'); body.scrollTop = 0; };
   const close = () => { try { mod.leave?.(); } catch (e) { } w.remove(); document.removeEventListener('keydown', escK, true); if (S?.el) updSnd(); };
   const escK = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   document.addEventListener('keydown', escK, true);
-  w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-x]')) return close(); const b = e.target.closest('[data-sec]'); if (b) show(b.dataset.sec); if (e.target.closest('.advlink')) { e.preventDefault(); show('adv'); } if (e.target.closest('a[href="#/ride"]')) { e.preventDefault(); close(); } });
+  w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-x]')) return close(); const b = e.target.closest('[data-sec]'); if (b) show(b.dataset.sec); const t = e.target.closest('[data-do]'); if (t) { close(); S?.el.querySelector('#' + t.dataset.do)?.click(); return; } if (e.target.closest('.advlink')) { e.preventDefault(); show('adv'); } if (e.target.closest('a[href="#/ride"]')) { e.preventDefault(); close(); } });
   show(sec);
 }
 // Ride On: Daumen hoch zwischen Fahrern (gibt etwas XP)
@@ -1660,9 +1664,7 @@ function hud() {
   put('#hHr', el, live.heart ?? '--'); put('#hCad', el, live.cadence != null ? Math.round(live.cadence) : '--');
   put('#hSpd', el, f(S.v * 3.6)); put('#hDist', el, f(S.odo / 1000, 1));
   sound.update({ v: S.v, cad: live.cadence, hr: live.heart, power: p3, ftp: profile.ftp, theme: R.themeKey, tunnel: !!R.tunnelAt(S.dist, 15), surface: R.mixed ? R.surfaceAt(S.dist) : R.surface, fauna: S.world.faunaNear?.(S.dist), riding: S.state === 'riding', weather: S.env.weather, night: S.env.time === 'night' });
-  { const ht = $('#hTime', el), ps = S.state === 'paused' || S.state === 'auto'; put('#hTime', el, (ps ? '⏸ ' : '') + fmtT(S.t)); ht.classList.toggle('paused', ps);
-    // Workout-Fortschritt als dezente Leiste in der oberen Kante des Watt-Rings
-    const rg = ht.parentElement, tt = S.wo ? woTotal(S.wo) : 0; rg.classList.toggle('wop', !!tt); if (tt) rg.style.setProperty('--wop', Math.min(1, Math.max(0, S.wT / tt)).toFixed(4)); }
+  { const ht = $('#hTime', el), ps = S.state === 'paused' || S.state === 'auto'; put('#hTime', el, (ps ? '⏸ ' : '') + fmtT(S.t)); ht.classList.toggle('paused', ps); }
   put('#hAsc', el, Math.round(S.asc));
   // Zweite Zeile: Schnitt, NP, Arbeit, Kalorien, XP
   const n = S.samples.length, avg = n ? S.samples.reduce((a, s) => a + s.p, 0) / n : 0, np = S.np.n ? Math.pow(S.np.s4 / S.np.n, .25) : avg;
@@ -1723,7 +1725,7 @@ function woHud(el, f) {
   put('#woOff', el, 100 + S.wOff);
   const A = S.adapt, ad = $('#adapt', el);
   ad.textContent = A.on ? (A.cap || S.ergOff ? '⚠ ERG' : 'auto') : 'fix'; ad.dataset.on = A.on; ad.title = A.note && performance.now() - A.noteT < 15000 ? A.note : 'Ziele passen sich an Kadenz, Puls und Trainer an. Klicken zum Umschalten.';
-  put('#woTot', el, `${fmtT(Math.min(S.wT, tot))} / ${fmtT(tot)}`);
+  put('#woTot', el, `${fmtT(Math.min(S.wT, tot))} / ${fmtT(tot)}`); S.rim?.set(tot ? S.wT / tot : 0);
   woList(el, wo, wi, ftp, k);
   const hard = !!(wi && !wi.done && wi.target != null && wi.target >= 1.05) || (live.heart && live.heart >= profile.hrMax * .9);
   if (S.el.dataset.hard !== String(hard)) S.el.querySelector('.ridewrap')?.toggleAttribute('data-hard', hard), S.el.dataset.hard = String(hard);

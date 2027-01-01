@@ -1594,7 +1594,7 @@ Du fährst jetzt direkt hinter	You're now riding right behind
 direkt bei dir	right next to you
 fährt jetzt mit	is now riding along
 Gesten gehen an echte Mitfahrer – gerade ist niemand online auf dieser Strecke	Gestures go to real riders – nobody is online on this route right now
-Musik ist aus (Fahrt-Einstellungen › Ton)	Music is off (ride settings › Sound)
+Musik ist aus (Einstellungen › Ton)	Music is off (Settings › Sound)
 Demo-Geräte an: diese Fahrt wird nicht gespeichert	Demo devices on: this ride won't be saved
 Demo-Geräte aus	Demo devices off
 Nächstes Intervall	Next interval
@@ -1880,7 +1880,7 @@ Was vor dir liegt: Anstiege, Sprints und dein Standort. Gipfel und Sprints bring
 Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.	The overview. Tapping opens the big map – there you can zoom and beam to any spot.
 Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.	Who's riding around you. Real players are highlighted; toggle bots with N.
 Pausiert die Fahrt (Leertaste). Sobald du wieder trittst, geht es weiter.	Pauses the ride (space bar). As soon as you pedal again, it continues.
-Hier findest du Kamera, Wetter, Musik, Demo-Geräte, Fotos, Trainingsbuddy, Anzeige anordnen und Tastenkürzel.	Here you find camera, weather, music, demo devices, photos, training buddy, arrange display and keyboard shortcuts.
+Das einzige Menü der Fahrt: Widerstand, Wetter, Ton, Foto, Chat und Einstellungen. „Weitere“ zeigt den Rest.	The only menu during the ride: resistance, weather, sound, photo, chat and settings. The expand button shows the rest.
 Speichert die Fahrt mit Auswertung, Fotos und Bestwerten. Viel Spaß – und tritt einfach los!	Saves the ride with summary, photos and bests. Have fun – and just start pedalling!
 Kanal abgelehnt – Datenbankschema aktualisieren (schema.sql erneut ausführen)	Channel rejected – update the database schema (run schema.sql again)
 keine Verbindung zum Server	no connection to the server
@@ -2363,10 +2363,10 @@ Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. 
 Anrufe sind in deinen Einstellungen ausgeschaltet (Einstellungen › Benachrichtigungen)	Calls are turned off in your settings (Settings › Notifications)
 👁 Fahransicht	👁 Ride view
 🔊 Ton	🔊 Sound
-Fahransicht und Ton einstellen, ohne die Fahrt zu verlassen	Adjust ride view and sound without leaving the ride
+Fahrt und Ton einstellen, ohne die Fahrt zu verlassen	Adjust ride and sound without leaving the ride
 Hier gibt es kein Straßenbild	No street image here
 Straßenbilder für diese Fahrt ausblenden	Hide street images for this ride
-Straßenbilder für diese Fahrt aus · dauerhaft unter ⚙️ Einstellungen › Fahransicht	Street images off for this ride · permanently under ⚙️ Settings › Ride view
+Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Street images off for this ride · permanently in Advanced settings
 Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Calls are turned off in your settings – turn them on under Settings › Notifications
 ☀️ Bildschirm an	☀️ Keep screen on
 ⛶ Vollbild	⛶ Full screen

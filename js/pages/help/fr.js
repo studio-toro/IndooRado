@@ -8,7 +8,7 @@ export default {
     `<b>En ligne</b> : salon, amis et chat, événements et équipes (avec un compte).`,
     `<b>Appareils</b> et <b>Réglages</b> : dans le menu à gauche sur ordinateur, sous <b>⋯ Plus</b> sur téléphone. Réglages : Profil · Avatar · Compte · Sortie · Son · App et données · Alertes et confidentialité · Connexions · <b>Réglages avancés</b> · Aide. En haut de chaque page de réglages, il y a une <b>recherche</b>.`,
     `En haut à droite : état des appareils, messages, ton <b>menu du compte</b> (changer de compte, se déconnecter) et <b>⚡ Départ rapide</b>. <b>🚴 Sortie libre</b> (accueil et chaque parcours) roule sans séance, même si une séance est encore sélectionnée.`,
-    `Pendant la sortie : la barre de boutons est en bas, <b>⚙️ Options</b> ouvre la vue et le son sans quitter la sortie, <b>⋯</b> affiche « Fréquent » et, à déplier, « Autres ».`]],
+    `Pendant la sortie : la barre de boutons est en bas. Tout le reste se trouve sous <b>⋯ Plus</b> : résistance, météo, son, photo, chat et <b>⚙️ Réglages</b>, avec d’autres boutons à déplier. Pendant la sortie, les réglages n’affichent que ce qui agit tout de suite.`]],
   start: ['Premiers pas', [
     `<b>Profil</b> (Réglages › Profil) : saisis ton nom, ta <b>FTP</b> et ton poids. Tous les watts des séances et les zones dépendent de la FTP. Tu ne la connais pas ? Roule quelques fois : l’app l’estime et te la propose sur l’accueil.`,
     `Connecte tes <b>appareils</b> : home trainer connecté, ceinture cardio, capteur de cadence, boutons au guidon. Sans appareil, essaie tout avec les <b>appareils démo</b>.`,
@@ -27,7 +27,8 @@ export default {
     `<b>Carte</b> (touche K ou mini-carte) : zoomer, déplacer et se <b>téléporter</b> n’importe où. Les sorties avec téléportation ne comptent pas comme meilleur temps du parcours.`,
     `<b>Caméra</b> (touches 1–6, C ; 6 = regard en arrière vers le peloton), <b>mode photo</b> (O), photos (P) et photos automatiques aux sommets et à l’arrivée.`,
     `<b>Météo et moment de la journée</b> (W) : du matin à la nuit, de clair à pluvieux, ou automatique.`,
-    `<b>Plus</b> (⋯) : caméra, météo, musique, partenaire d’entraînement, appareils démo, disposer, introduction, raccourcis clavier, plein écran.`,
+    `<b>Plus</b> (⋯) : résistance, météo, son, photo, chat, réglages ; à déplier : mode photo, partenaires d’allure, partenaire d’entraînement, plein écran, spectateurs et voix. <b>Disposer</b>, introduction et raccourcis clavier se trouvent en bas des réglages. Touche la petite carte ou appuie sur <b>K</b> pour ouvrir la grande carte.`,
+    `<b>Progression de la séance</b> : le cadre de la carte de séance se remplit dans le sens horaire à partir du milieu en haut. Quand il a fait le tour, la séance est terminée.`,
     `<b>Vers le menu</b> met la sortie en pause ; « Retour à la sortie » ou pédaler la reprend. Un simple appui ferme les messages.`]],
   spielen: ['Cyclistes, courses et modes de jeu', [
     `Les <b>autres cyclistes</b> (touche N) t’abritent (jusqu’à 33 % de résistance de l’air en moins) et comptent quand tu les dépasses. Nombre et niveau sous Réglages avancés.`,

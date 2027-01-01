@@ -8,7 +8,7 @@ export default {
     `<b>Online</b>: lobby, amici e chat, eventi e squadre (con un account).`,
     `<b>Dispositivi</b> e <b>Impostazioni</b>: nel menu a sinistra sul computer, sotto <b>⋯ Altro</b> sul telefono. Impostazioni: Profilo · Avatar · Account · Uscita · Audio · App e dati · Avvisi e privacy · Connessioni · <b>Impostazioni avanzate</b> · Aiuto. In alto in ogni pagina delle impostazioni c’è una <b>ricerca</b>.`,
     `In alto a destra: stato dei dispositivi, messaggi, il tuo <b>menu dell’account</b> (cambia account, esci) e <b>⚡ Avvio rapido</b>. <b>🚴 Uscita libera</b> (home e ogni percorso) parte senza allenamento, anche se ne è ancora selezionato uno.`,
-    `Durante l’uscita: in basso c’è la barra dei pulsanti, <b>⚙️ Opzioni</b> apre vista e audio senza lasciare l’uscita, <b>⋯</b> mostra «Frequenti» e, espandendo, «Altri».`]],
+    `Durante l’uscita: in basso c’è la barra dei pulsanti. Tutto il resto è sotto <b>⋯ Altro</b>: resistenza, meteo, audio, foto, chat e <b>⚙️ Impostazioni</b>, con altri pulsanti da espandere. Durante l’uscita le impostazioni mostrano solo ciò che ha effetto subito.`]],
   start: ['Primi passi', [
     `<b>Profilo</b> (Impostazioni › Profilo): inserisci nome, <b>FTP</b> e peso. Tutti i watt degli allenamenti e le zone dipendono dalla FTP. Non la conosci? Pedala qualche volta: l’app la stima e te la propone nella home.`,
     `Collega i tuoi <b>dispositivi</b>: rullo smart, fascia cardio, sensore di cadenza, pulsanti al manubrio. Senza dispositivi puoi provare tutto con i <b>dispositivi demo</b>.`,
@@ -27,7 +27,8 @@ export default {
     `<b>Mappa</b> (tasto K o tocca la minimappa): zoom, spostamento e <b>teletrasporto</b> in qualsiasi punto. Le uscite con teletrasporto non contano come miglior tempo del percorso.`,
     `<b>Telecamera</b> (tasti 1–6, C; 6 = sguardo indietro sul gruppo), <b>modalità foto</b> (O), foto (P) e foto automatiche sulle cime e all’arrivo.`,
     `<b>Meteo e ora del giorno</b> (W): dal mattino alla notte, dal sereno alla pioggia, o automatico.`,
-    `<b>Altro</b> (⋯): telecamera, meteo, musica, compagno di allenamento, dispositivi demo, disponi, introduzione, scorciatoie da tastiera, schermo intero.`,
+    `<b>Altro</b> (⋯): resistenza, meteo, audio, foto, chat, impostazioni; espandendo, modalità foto, compagni di ritmo, compagno di allenamento, schermo intero, spettatori e voce. <b>Disponi</b>, introduzione e scorciatoie da tastiera sono in fondo alle impostazioni. Tocca la mappa piccola o premi <b>K</b> per aprire la mappa grande.`,
+    `<b>Avanzamento dell’allenamento</b>: la cornice della scheda allenamento si riempie in senso orario dal centro in alto. Quando ha completato il giro, l’allenamento è finito.`,
     `<b>Al menu</b> mette l’uscita in pausa; «Torna all’uscita» o pedalare la riprende. I messaggi si chiudono con un tocco.`]],
   spielen: ['Ciclisti, gare e modalità di gioco', [
     `Gli <b>altri ciclisti</b> (tasto N) offrono la scia (fino al 33 % in meno di resistenza dell’aria) e contano quando li superi. Numero e livello in Impostazioni avanzate.`,

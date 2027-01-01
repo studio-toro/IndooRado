@@ -8,7 +8,7 @@ export default {
     `<b>Online</b>: lobby, friends and chat, events &amp; teams (with an account).`,
     `<b>Devices</b> and <b>Settings</b>: in the left-hand menu on a computer, under <b>⋯ More</b> on a phone. Settings: Profile · Avatar · Account · Ride · Sound · App &amp; data · Alerts &amp; privacy · Connections · <b>Advanced settings</b> · Help. There is a <b>search</b> at the top of every settings page.`,
     `Top right: device status, messages, your <b>account menu</b> (switch accounts, sign out) and <b>⚡ Quick start</b>. <b>🚴 Free ride</b> (home page and on every route) rides without a workout on purpose, even if one is still selected.`,
-    `During the ride: the button bar is at the bottom, <b>⚙️ Options</b> opens ride view and sound without leaving the ride, <b>⋯</b> shows “Frequent” and, when expanded, “More”.`]],
+    `During the ride: the button bar is at the bottom. Everything else is behind <b>⋯ More</b>: resistance, weather, sound, photo, chat and <b>⚙️ Settings</b>, with further buttons to expand. During a ride the settings only show what takes effect immediately.`]],
   start: ['First steps', [
     `<b>Profile</b> (Settings › Profile): enter your name, <b>FTP</b> and weight. All workout watts and zones depend on your FTP. Don’t know your FTP? Ride a few times – the app estimates it and suggests it on the home page.`,
     `Connect your <b>devices</b>: smart trainer, heart rate strap, cadence sensor, handlebar buttons. Without devices you can try everything with the <b>demo devices</b>.`,
@@ -27,7 +27,8 @@ export default {
     `<b>Map</b> (key K or tap the mini map): zoom, pan and <b>beam</b> yourself to any spot. Beamed rides don’t count as a best time for the route.`,
     `<b>Camera</b> (keys 1–6, C; 6 = looking back at the pack), <b>photo mode</b> (O), photos (P) and automatic photos at summits and the finish.`,
     `<b>Weather and time of day</b> (W): morning to night, clear to rain, or automatic.`,
-    `<b>More</b> (⋯): camera, weather, music, training buddy, demo devices, arrange, introduction, keyboard shortcuts, full screen.`,
+    `<b>More</b> (⋯): resistance, weather, sound, photo, chat, settings; expand it for photo mode, pace partners, buddy, full screen, spectators and voice. <b>Arrange</b>, introduction and keyboard shortcuts are at the bottom of the settings. Tap the small map or press <b>K</b> for the large map.`,
+    `<b>Workout progress</b>: the frame around the workout card fills clockwise from the top centre. Once it has gone all the way round, the workout is done.`,
     `<b>To the menu</b> parks the ride on pause; “Back to the ride” or pedalling resumes it. Close messages with a single tap.`]],
   spielen: ['Riders, races and game modes', [
     `<b>Other riders</b> (key N) give you a draft (up to 33 % less air resistance) and count when you overtake them. Set their number and strength under Advanced settings.`,

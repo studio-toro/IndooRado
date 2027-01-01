@@ -11,7 +11,7 @@ const DE = [
     <li><b>Online</b>: Lobby, Freunde und Chat, Events &amp; Teams (mit Konto).</li>
     <li><b>Geräte</b> und <b>Einstellungen</b>: am Computer links im Menü, am Handy unter <b>⋯ Mehr</b>. Einstellungen: Profil · Avatar · Konto · Fahrt · Ton · App &amp; Daten · Mitteilungen &amp; Privatsphäre · Verbindungen · <b>Erweiterte Einstellungen</b> · Hilfe. Oben auf jeder Einstellungsseite gibt es eine <b>Suche</b>.</li>
     <li>Oben rechts: Geräte-Status, Nachrichten, dein <b>Konto-Menü</b> (Konten wechseln, Abmelden) und <b>⚡ Schnellstart</b>. <b>🚴 Freie Fahrt</b> (Startseite und bei jeder Strecke) fährt bewusst ohne Workout, auch wenn noch eines vorgemerkt ist.</li>
-    <li>In der Fahrt: unten die Knopfleiste, <b>⚙️ Optionen</b> öffnet Fahrt, Ton und Erweitert, ohne die Fahrt zu verlassen, <b>⋯</b> zeigt „Häufig“ und aufklappbar „Weitere“.</li></ul>`],
+    <li>In der Fahrt: unten die Knopfleiste. Alles Übrige steckt hinter <b>⋯ Mehr</b>: Widerstand, Wetter, Ton, Foto, Chat und <b>⚙️ Einstellungen</b>, aufklappbar „Weitere“. Die Einstellungen zeigen während der Fahrt nur, was sofort wirkt.</li></ul>`],
   ['start', '🚀', 'Erste Schritte', `<ol class="tips">
     <li><b>Profil</b> (Einstellungen › Profil): Name, <b>FTP</b> und Gewicht eintragen. Alle Workout-Watt und Zonen hängen an der FTP. FTP unbekannt? Fahr ein paar Mal – die App schätzt sie und schlägt sie auf der Startseite vor.</li>
     <li><b>Geräte</b> verbinden: Smart-Trainer, Pulsgurt, Trittfrequenz-Sensor, Lenkertasten. Ohne Geräte probierst du alles mit den <b>Demo-Geräten</b> aus.</li>
@@ -30,7 +30,8 @@ const DE = [
     <li><b>Karte</b> (Taste K oder Minikarte antippen): zoomen, verschieben und an jede Stelle <b>beamen</b>. Gebeamte Fahrten zählen nicht als Streckenbestzeit.</li>
     <li><b>Kamera</b> (Tasten 1–6, C; 6 = Rückblick nach hinten aufs Feld), <b>Fotomodus</b> (O), Fotos (P) und automatische Fotos an Gipfeln und im Ziel.</li>
     <li><b>Wetter und Tageszeit</b> (W): Morgen bis Nacht, klar bis Regen, oder automatisch.</li>
-    <li><b>Mehr</b> (⋯): Kamera, Wetter, Musik, Trainingsbuddy, Demo-Geräte, Anordnen, Einführung, Tastenkürzel, Vollbild.</li>
+    <li><b>Mehr</b> (⋯): Widerstand, Wetter, Ton, Foto, Chat, Einstellungen; unter „Weitere“ Fotomodus, Pace-Partner, Buddy, Vollbild, Zuschauer, Sprache. <b>Anordnen</b>, Einführung und Tastenkürzel stehen unten in den Einstellungen. Die große Karte öffnet sich mit einem Tipp auf die kleine Karte oder mit <b>K</b>.</li>
+    <li><b>Workout-Fortschritt</b>: Der Rahmen um die Workout-Karte füllt sich ab oben Mitte im Uhrzeigersinn. Ist er einmal herum, ist das Workout geschafft.</li>
     <li><b>Zum Menü</b> parkt die Fahrt pausiert, „Zurück zur Fahrt“ oder Treten setzt sie fort. Meldungen schließt du mit einmal Antippen.</li></ul>`],
   ['spielen', '🎮', 'Mitfahrer, Rennen und Spielmodi', `<ul class="tips">
     <li><b>Mitfahrer</b> (Taste N) geben Windschatten (bis 33 % weniger Luftwiderstand) und zählen beim Überholen. Stärke unter Fahrt, Anzahl unter „Erweiterte Einstellungen“.</li>

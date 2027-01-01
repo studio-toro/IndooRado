@@ -1007,7 +1007,7 @@ Erreiche Stufe # für den Saison-Pokal und den Gold-Lack.	Bereik niveau # voor d
 Erstellt mit IndooRado	Gemaakt met IndooRado
 Events und Teams	Evenementen en teams
 FTP-Schätzung	FTP-schatting
-Fahransicht und Ton einstellen, ohne die Fahrt zu verlassen	Ritweergave en geluid aanpassen zonder de rit te verlaten
+Fahrt und Ton einstellen, ohne die Fahrt zu verlassen	Rit en geluid aanpassen zonder de rit te verlaten
 Fahre ein paar Einheiten mit vollen Antritten und längeren harten Abschnitten (oder einen FTP-Test), dann zeigt die App hier deine Stärken und Schwächen.	Rijd een paar keer met volle sprints en langere zware inspanningen (of een FTP-test), dan toont de app hier je sterke en zwakke punten.
 Fahrgefühl, automatische Pause, Fotos und Hinweise stellst du unter	Rijgevoel, automatische pauze, foto's en tips stel je in onder
 Fahrt auf dem Fernseher anzeigen	Rit op de tv tonen
@@ -5081,7 +5081,7 @@ Du fährst jetzt direkt hinter	Je rijdt nu direct achter
 direkt bei dir	direct bij jou
 fährt jetzt mit	rijdt nu mee
 Gesten gehen an echte Mitfahrer – gerade ist niemand online auf dieser Strecke	Gebaren gaan naar echte medefietsers – nu is niemand online op deze route
-Musik ist aus (Fahrt-Einstellungen › Ton)	Muziek staat uit (ritinstellingen › Geluid)
+Musik ist aus (Einstellungen › Ton)	Muziek staat uit (Instellingen › Geluid)
 Demo-Geräte an: diese Fahrt wird nicht gespeichert	Demo-apparaten aan: deze rit wordt niet opgeslagen
 Demo-Geräte aus	Demo-apparaten uit
 Intervall von vorn	Interval opnieuw
@@ -5367,7 +5367,7 @@ Was vor dir liegt: Anstiege, Sprints und dein Standort. Gipfel und Sprints bring
 Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.	Het overzicht. Tik voor de grote kaart – daar kun je zoomen en je naar elke plek beamen.
 Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.	Wie er om je heen rijdt. Echte spelers zijn gemarkeerd, bots kun je met N tonen of verbergen.
 Pausiert die Fahrt (Leertaste). Sobald du wieder trittst, geht es weiter.	Pauzeert de rit (spatiebalk). Zodra je weer trapt, gaat het verder.
-Hier findest du Kamera, Wetter, Musik, Demo-Geräte, Fotos, Trainingsbuddy, Anzeige anordnen und Tastenkürzel.	Hier vind je camera, weer, muziek, demo-apparaten, foto’s, trainingsmaatje, weergave indelen en sneltoetsen.
+Das einzige Menü der Fahrt: Widerstand, Wetter, Ton, Foto, Chat und Einstellungen. „Weitere“ zeigt den Rest.	Het enige menu tijdens de rit: weerstand, weer, geluid, foto, chat en instellingen. De uitklapknop toont de rest.
 Speichert die Fahrt mit Auswertung, Fotos und Bestwerten. Viel Spaß – und tritt einfach los!	Slaat de rit op met analyse, foto’s en records. Veel plezier – en trap gewoon los!
 Kanal abgelehnt – Datenbankschema aktualisieren (schema.sql erneut ausführen)	Kanaal geweigerd – databaseschema bijwerken (schema.sql opnieuw uitvoeren)
 keine Verbindung zum Server	geen verbinding met de server
@@ -5556,7 +5556,7 @@ Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. 
 📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Oproepen staan uit – inschakelen via Instellingen › Meldingen
 Hier gibt es kein Straßenbild	Hier is geen straatfoto
 Straßenbilder für diese Fahrt ausblenden	Straatfoto’s voor deze rit verbergen
-Straßenbilder für diese Fahrt aus · dauerhaft unter ⚙️ Einstellungen › Fahransicht	Straatfoto’s voor deze rit uit · permanent via ⚙️ Instellingen › Ritweergave
+Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Straatfoto’s voor deze rit uit · permanent via Geavanceerde instellingen
 Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Oproepen staan uit in je instellingen – inschakelen via Instellingen › Meldingen
 ⛶ Vollbild	⛶ Volledig scherm
 Fernbedienung bildschirmfüllend	Afstandsbediening op volledig scherm

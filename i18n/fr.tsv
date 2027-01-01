@@ -1030,7 +1030,7 @@ Erreiche Stufe # für den Saison-Pokal und den Gold-Lack.	Atteins le palier # po
 Erstellt mit IndooRado	Créé avec IndooRado
 Events und Teams	Événements et équipes
 FTP-Schätzung	Estimation de la FTP
-Fahransicht und Ton einstellen, ohne die Fahrt zu verlassen	Régler la vue et le son sans quitter la sortie
+Fahrt und Ton einstellen, ohne die Fahrt zu verlassen	Régler la sortie et le son sans la quitter
 Fahre ein paar Einheiten mit vollen Antritten und längeren harten Abschnitten (oder einen FTP-Test), dann zeigt die App hier deine Stärken und Schwächen.	Fais quelques sorties avec des sprints à fond et de longs efforts durs (ou un test FTP) et l'app te montrera ici tes points forts et faibles.
 Fahrgefühl, automatische Pause, Fotos und Hinweise stellst du unter	Ressenti, pause automatique, photos et conseils se règlent sous
 Fahrt auf dem Fernseher anzeigen	Afficher la sortie sur la TV
@@ -4990,7 +4990,7 @@ Du fährst jetzt direkt hinter	Tu roules maintenant juste derrière
 direkt bei dir	juste à côté de toi
 fährt jetzt mit	roule maintenant avec toi
 Gesten gehen an echte Mitfahrer – gerade ist niemand online auf dieser Strecke	Les gestes vont à de vrais cyclistes – personne n’est en ligne sur ce parcours en ce moment
-Musik ist aus (Fahrt-Einstellungen › Ton)	La musique est désactivée (réglages de sortie › Son)
+Musik ist aus (Einstellungen › Ton)	La musique est désactivée (Réglages › Son)
 Demo-Geräte an: diese Fahrt wird nicht gespeichert	Appareils démo activés : cette sortie ne sera pas enregistrée
 Demo-Geräte aus	Appareils démo désactivés
 Intervall von vorn	Intervalle depuis le début
@@ -5251,7 +5251,7 @@ Was vor dir liegt: Anstiege, Sprints und dein Standort. Gipfel und Sprints bring
 Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.	La vue d’ensemble. Un toucher ouvre la grande carte – tu peux y zoomer et te téléporter n’importe où.
 Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.	Qui roule autour de toi. Les vrais joueurs sont mis en évidence, les bots s’affichent ou se masquent avec N.
 Pausiert die Fahrt (Leertaste). Sobald du wieder trittst, geht es weiter.	Met la sortie en pause (barre d’espace). Dès que tu repédales, ça continue.
-Hier findest du Kamera, Wetter, Musik, Demo-Geräte, Fotos, Trainingsbuddy, Anzeige anordnen und Tastenkürzel.	Ici tu trouves la caméra, la météo, la musique, les appareils démo, les photos, le partenaire d’entraînement, la disposition et les raccourcis.
+Das einzige Menü der Fahrt: Widerstand, Wetter, Ton, Foto, Chat und Einstellungen. „Weitere“ zeigt den Rest.	Le seul menu de la sortie : résistance, météo, son, photo, chat et réglages. Le bouton à déplier montre le reste.
 Speichert die Fahrt mit Auswertung, Fotos und Bestwerten. Viel Spaß – und tritt einfach los!	Enregistre la sortie avec analyse, photos et records. Amuse-toi bien – et c’est parti !
 Kanal abgelehnt – Datenbankschema aktualisieren (schema.sql erneut ausführen)	Canal refusé – mettre à jour le schéma de la base (relancer schema.sql)
 keine Verbindung zum Server	pas de connexion au serveur
@@ -5432,7 +5432,7 @@ Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. 
 📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Les appels sont désactivés – à activer sous Réglages › Notifications
 Hier gibt es kein Straßenbild	Pas de photo de rue ici
 Straßenbilder für diese Fahrt ausblenden	Masquer les photos de rue pour cette sortie
-Straßenbilder für diese Fahrt aus · dauerhaft unter ⚙️ Einstellungen › Fahransicht	Photos de rue désactivées pour cette sortie · définitivement sous ⚙️ Réglages › Vue de conduite
+Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Photos de rue désactivées pour cette sortie · définitivement dans Réglages avancés
 Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Les appels sont désactivés dans tes réglages – à activer sous Réglages › Notifications
 ⛶ Vollbild	⛶ Plein écran
 Fernbedienung bildschirmfüllend	Télécommande en plein écran

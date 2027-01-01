@@ -809,7 +809,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 
 /* Knopfleiste: wenige Hauptknöpfe, Rest im Mehr-Menü */
 .tbtn .dots{font-size:24px;line-height:18px}.tbtn.on{outline:2px solid var(--hudacc,var(--acc))}
-.tbpop{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);z-index:8;display:grid;grid-template-columns:repeat(3,62px);gap:6px;padding:8px;border-radius:14px;background:var(--hudbg);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:popup .16s ease-out}
+.tbpop{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px);z-index:8;display:grid;grid-template-columns:repeat(3,78px);gap:6px;padding:8px;border-radius:14px;background:var(--hudbg);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:popup .16s ease-out}
 .tbpop[hidden]{display:none}
 @keyframes popup{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:820px){.tbpop{right:8px;bottom:calc(env(safe-area-inset-bottom) + 70px)}}
@@ -1619,8 +1619,7 @@ html.pwa .fsbtn, html.pwa #tFull { display: none !important; }
 .tbpop .tbhd { grid-column: 1 / -1; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .7; padding: 2px 2px 0; color: var(--hudfg, #e6ebf0); }
 .tbpop .tbexp { grid-column: 1 / -1; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: var(--hudfg, #e6ebf0); font: inherit; font-size: 12px; font-weight: 600; padding: 8px; cursor: pointer; }
 .tbpop .tbexp:hover { background: rgba(255,255,255,.14); }
-.tbpop .tbext { display: none; }
-.tbpop.xopen .tbhd.tbext { display: block; margin-top: 4px; }
+.tbpop .tbtn.tbext, .tbpop .tbtn[hidden], .tbpop.xopen .tbtn.tbext[hidden] { display: none; }
 .tbpop.xopen .tbtn.tbext { display: flex; }
 /* Startseite: anpassbare Felder */
 .homegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 16px; }
@@ -1788,7 +1787,6 @@ html.pwa .fsbtn, html.pwa #tFull { display: none !important; }
 .hud-wo.collapsed { cursor: pointer; }
 .hud-wo.collapsed .bar.thin { height: 8px; }
 /* Fahrt-Einstellungen über der Fahrt: Dinge, die erst ab der nächsten Fahrt gelten */
-.rsnext { opacity: .45; pointer-events: none; filter: grayscale(1); }
 /* Workout-Liste: Fortschritt im aktuellen Eintrag, Trittfrequenz-Vorgabe, Haken für geschaffte Intervalle */
 .hud-wo:not(.collapsed) > .bar.thin { display: none; }
 .wl { position: relative; overflow: hidden; }
@@ -2085,7 +2083,6 @@ body.gaming{overflow:hidden}
   .rdlist{max-height:52dvh;overflow:auto}
 }
 .rmtrim{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0;font-size:13px;color:var(--soft)}.rmtrim .btn{min-width:64px}
-.nolive{opacity:.42;filter:grayscale(.6);pointer-events:none}.nolivenote{margin:0 0 8px}
 /* Lesbarkeit der Anzeige-Stile */
 .ridewrap[data-hudstyle=glass]{--hudbase:#0b1016;--hudop:34%;--hudmuted:#f2f6fa;--hudblur:18px;--hudline:rgba(255,255,255,.4)}
 .ridewrap[data-hudstyle=glass] :is(.hbox b,.hbox span,.gradebox,.gearval,.hud-wo,.riders,.elevtxt){text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 1px rgba(0,0,0,.9)}
@@ -2444,9 +2441,8 @@ body.is-admin[data-abuse]:not([data-abuse=""]) .admintab::after{content:'';posit
 .wo-list .wl.skippable:hover{background:rgba(255,255,255,.06)}
 .wo-list .wl.skipask{background:rgba(239,68,88,.22);outline:1px solid rgba(239,68,88,.6)}
 .wo-list .wlskip{color:#ff8a96;font-size:12px}
-/* Zeit etwas größer; Workout-Fortschritt in der oberen Kante des Watt-Rings */
+/* Zeit etwas größer */
 .hbox.main.ringed .htime{font-size:max(10px,9cqw)}
-.hbox.main.ringed.wop::after{content:'';position:absolute;top:15%;left:14.2%;width:calc(71.6% * var(--wop,0));height:3px;margin-top:-.5px;border-radius:2px;background:rgba(255,255,255,.85);box-shadow:0 0 6px rgba(255,255,255,.45);pointer-events:none;z-index:2;transition:width .9s linear}
 
 /* Verfolgungsjagd im Workout */
 .chasebar{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);width:min(340px,72%);background:var(--hudbg);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 12px;display:flex;align-items:center;gap:10px;font:700 19px "Barlow Condensed",sans-serif;color:#fff;z-index:7;pointer-events:none}
@@ -2880,3 +2876,9 @@ body.rideload .modal.ridechat .frdlg{background:rgba(18,22,28,.97)}
 .subnav.back{border:0;margin-bottom:-4px}.subnav a.setback{padding:8px 10px 8px 0;color:var(--acc)}.setback i{font-style:normal;font-size:20px;line-height:0;vertical-align:-1px}
 .view .advlink{margin-top:4px}.advlink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--ink);font-weight:600}.advlink:hover{border-color:var(--acc)}
 details.accmore>summary{cursor:pointer}details.accmore>.card{margin-top:12px}
+/* Workout-Fortschritt als Rahmen um die Workout-Karte (js/worim.js) */
+.hud-wo{contain:layout}
+.hud-wo>.worim,.hud-wo.collapsed>.worim{display:block!important;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.worim path{fill:none}.worim .trk{stroke:color-mix(in srgb,currentColor 20%,transparent);stroke-width:3}.worim .val{stroke:var(--hudacc,var(--acc));stroke-width:4;stroke-linecap:round}
+.rsdo{margin-top:12px}@media(hover:none){.rskeys{display:none}}
+@media(min-width:821px){.tbpop .tbtn{width:auto}}

@@ -1042,7 +1042,7 @@ Erreiche Stufe # für den Saison-Pokal und den Gold-Lack.	Alcanza el nivel # par
 Erstellt mit IndooRado	Creado con IndooRado
 Events und Teams	Eventos y equipos
 FTP-Schätzung	Estimación de FTP
-Fahransicht und Ton einstellen, ohne die Fahrt zu verlassen	Ajustar vista de la salida y sonido sin salir de la salida
+Fahrt und Ton einstellen, ohne die Fahrt zu verlassen	Ajustar salida y sonido sin dejar la salida
 Fahre ein paar Einheiten mit vollen Antritten und längeren harten Abschnitten (oder einen FTP-Test), dann zeigt die App hier deine Stärken und Schwächen.	Haz algunas salidas con sprints a tope y esfuerzos duros largos (o un test de FTP) y la app te mostrará aquí tus puntos fuertes y débiles.
 Fahrgefühl, automatische Pause, Fotos und Hinweise stellst du unter	Sensación de marcha, pausa automática, fotos y avisos se ajustan en
 Fahrt auf dem Fernseher anzeigen	Mostrar la salida en la TV
@@ -5048,7 +5048,7 @@ Du fährst jetzt direkt hinter	Ahora ruedas justo detrás de
 direkt bei dir	justo a tu lado
 fährt jetzt mit	ahora rueda contigo
 Gesten gehen an echte Mitfahrer – gerade ist niemand online auf dieser Strecke	Los gestos van a compañeros reales; ahora no hay nadie en línea en esta ruta
-Musik ist aus (Fahrt-Einstellungen › Ton)	La música está apagada (ajustes de salida › Sonido)
+Musik ist aus (Einstellungen › Ton)	La música está apagada (Ajustes › Sonido)
 Demo-Geräte an: diese Fahrt wird nicht gespeichert	Dispositivos demo activados: esta salida no se guardará
 Demo-Geräte aus	Dispositivos demo desactivados
 Intervall von vorn	Intervalo desde el principio
@@ -5334,7 +5334,7 @@ Was vor dir liegt: Anstiege, Sprints und dein Standort. Gipfel und Sprints bring
 Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.	La vista general. Al tocarla se abre el mapa grande: ahí puedes hacer zoom y teletransportarte a cualquier punto.
 Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.	Quién rueda a tu alrededor. Los jugadores reales están resaltados; los bots se muestran u ocultan con N.
 Pausiert die Fahrt (Leertaste). Sobald du wieder trittst, geht es weiter.	Pausa la salida (barra espaciadora). En cuanto vuelves a pedalear, sigue.
-Hier findest du Kamera, Wetter, Musik, Demo-Geräte, Fotos, Trainingsbuddy, Anzeige anordnen und Tastenkürzel.	Aquí encuentras cámara, tiempo, música, dispositivos demo, fotos, compañero de entrenamiento, ordenar la pantalla y atajos de teclado.
+Das einzige Menü der Fahrt: Widerstand, Wetter, Ton, Foto, Chat und Einstellungen. „Weitere“ zeigt den Rest.	El único menú de la salida: resistencia, tiempo, sonido, foto, chat y ajustes. El botón desplegable muestra el resto.
 Speichert die Fahrt mit Auswertung, Fotos und Bestwerten. Viel Spaß – und tritt einfach los!	Guarda la salida con análisis, fotos y mejores marcas. ¡Diviértete y a pedalear!
 Kanal abgelehnt – Datenbankschema aktualisieren (schema.sql erneut ausführen)	Canal rechazado: actualiza el esquema de la base de datos (volver a ejecutar schema.sql)
 keine Verbindung zum Server	sin conexión con el servidor
@@ -5523,7 +5523,7 @@ Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. 
 📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Las llamadas están desactivadas: actívalas en Ajustes › Notificaciones
 Hier gibt es kein Straßenbild	Aquí no hay foto de calle
 Straßenbilder für diese Fahrt ausblenden	Ocultar fotos de calle en esta salida
-Straßenbilder für diese Fahrt aus · dauerhaft unter ⚙️ Einstellungen › Fahransicht	Fotos de calle desactivadas en esta salida · de forma permanente en ⚙️ Ajustes › Vista de salida
+Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Fotos de calle desactivadas en esta salida · de forma permanente en Ajustes avanzados
 Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Las llamadas están desactivadas en tus ajustes: actívalas en Ajustes › Notificaciones
 ⛶ Vollbild	⛶ Pantalla completa
 Fernbedienung bildschirmfüllend	Mando a pantalla completa

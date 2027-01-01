@@ -10,8 +10,8 @@ import { autoQuality } from '../world.js';
 import { STYLE_N } from '../worldpost.js';
 
 // Bausteine: Schalter, Auswahl, Schieberegler. o = 'p' (Profil) oder 's' (Fahrt-Auswahl)
-// Wird nur beim Start einer Fahrt gelesen: im Fenster über der Fahrt ausgegraut
-const NEXT_RIDE = ['mode', 'setPieces', 'funMode', 'forks', 'photoSpots', 'pacer', 'ghost', 'adaptive', 'time', 'weather', 'living', 'post', 'traffic', 'windPhys', 'gameInWorkouts', 'askForm', 'fsOnRide', 'streetImgs', 'seasonMode', 'effort', 'tracks', 'motionBlur', 'mirrors', 'fpsCap', 'nearStuff', 'village'];
+// Wird nur beim Start einer Fahrt gelesen: im Fenster über der Fahrt ausgeblendet
+const NEXT_RIDE = ['mode', 'setPieces', 'funMode', 'forks', 'photoSpots', 'pacer', 'ghost', 'adaptive', 'time', 'weather', 'living', 'post', 'traffic', 'windPhys', 'gameInWorkouts', 'askForm', 'fsOnRide', 'streetImgs', 'seasonMode', 'effort', 'tracks', 'motionBlur', 'mirrors', 'fpsCap', 'nearStuff', 'village', 'powerups', 'partyItems', 'steerTilt', 'gearRange'];
 const get = (o, k, d) => (o === 's' ? sel : profile)[k] ?? d;
 const SW = (o, k, label, hint = '', d = true) => `<label class="switch"><input type="checkbox" data-o="${o}" data-k="${k}" ${get(o, k, d) !== false && get(o, k, d) ? 'checked' : ''}><span></span> <div class="swt">${label}${hint ? `<small class="muted">${hint}</small>` : ''}</div></label>`;
 const SEL = (o, k, label, opts, d) => `<label class="f">${label}<select class="inp" data-o="${o}" data-k="${k}">${opts.map(([v, l]) => `<option value="${v}" ${String(get(o, k, d)) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
@@ -219,11 +219,14 @@ export async function render(el, params = []) {
   };
   el.innerHTML = `<section class="pagehead"><h1>${T[sec]}</h1>${sec === 'view' ? '<span class="row"><a class="btn sm pri" href="#/ride">Fahrt starten</a></span>' : ''}</section>${D[sec]}` + html[sec]();
   const Q = id => $(id, el) || {}; // Elemente gibt es nur im jeweiligen Abschnitt
-  // Als Fenster über der laufenden Fahrt: was erst beim nächsten Start gilt, ausgrauen
+  // Als Fenster über der laufenden Fahrt: nur zeigen, was sofort wirkt und gerade passt. Alles andere gilt erst ab der
+  // nächsten Fahrt und steht auf der normalen Einstellungsseite.
   if (params[1] === 'live') {
-    for (const k of NEXT_RIDE) for (const i of el.querySelectorAll(`[data-k="${k}"]`)) { i.disabled = true; const l = i.closest('label'); l?.classList.add('rsnext'); if (l) l.title = 'Gilt ab der nächsten Fahrt – während der Fahrt nicht änderbar'; }
-    for (const q of ['#quality']) { const i = $(q, el); if (i) { i.disabled = true; i.closest('label')?.classList.add('rsnext'); } }
-    if (el.querySelector('.rsnext')) el.insertAdjacentHTML('afterbegin', '<p class="small muted rsnexthint">Ausgegraut = gilt erst ab der nächsten Fahrt.</p>');
+    const wo = !!sel.workoutId, skip = [...NEXT_RIDE, 'camView', ...(wo ? ['gearDiff', 'simDiff'] : ['countdown', 'zoneHints', sel.mode === 'sim' ? 'gearDiff' : 'simDiff', ...(['gear', 'sim'].includes(sel.mode) ? [] : ['gearDiff'])])];
+    for (const i of [...el.querySelectorAll(skip.map(k => `[data-k="${k}"]`).join()), ...el.querySelectorAll('#quality, #rsPreS, #rsPreL')]) { const l = i.closest('label'), n = l?.nextElementSibling; if (n?.matches('p.small.muted')) n.remove(); l?.remove(); }
+    for (const g of el.querySelectorAll('.grid2.tight')) if (!g.children.length) g.remove();
+    for (const c of el.querySelectorAll('.card.form')) if (!c.querySelector('input,select,button')) c.remove();
+    if (sec === 'view') el.insertAdjacentHTML('beforeend', '<div class="row rsdo"><button class="btn sm" data-do="tLayout">Anzeige anordnen</button><button class="btn sm ghost" data-do="tTour">Einführung</button><button class="btn sm ghost rskeys" data-do="tKeys">Tastenkürzel</button></div>');
   }
   const on = (q, ev, fn) => { const x = $(q, el); if (x) x[ev] = fn; };
   on('#quality', 'onchange', e => { profile.quality = e.target.value; saveProfile(); toast('Gilt ab der nächsten Fahrt', 1500); });
@@ -237,13 +240,6 @@ export async function render(el, params = []) {
     // Laufende Musik sofort umstellen (Stil wechseln = neu starten, alles andere liest die Musik laufend)
     if (k === 'music' && music.playing) music.start();
   };
-  // Während einer laufenden Fahrt: Einstellungen, die erst beim nächsten Start greifen, ausgrauen
-  if (params[1] === 'live') {
-    const NOLIVE = ['living', 'post', 'traffic', 'powerups', 'partyItems', 'steerTilt', 'streetImgs', 'gameInWorkouts', 'askForm', 'fsOnRide', 'ghost', 'pacer', 'mode', 'time', 'weather', 'gearRange'];
-    let n = 0;
-    for (const k of NOLIVE) for (const inp of el.querySelectorAll(`[data-k="${k}"]`)) { inp.disabled = true; const w = inp.closest('label,.f,.rng') || inp.parentElement; w.classList.add('nolive'); w.title = 'Gilt ab der nächsten Fahrt'; n++; }
-    if (n) el.insertAdjacentHTML('afterbegin', '<p class="small muted nolivenote">⏸ Ausgegraute Einstellungen gelten erst ab der nächsten Fahrt. Wetter und Tageszeit änderst du während der Fahrt im Wetter-Menü (Taste W), den Widerstand über die Knopfleiste.</p>');
-  }
   const playDraw = () => { const n = playNow(); for (const b of el.querySelectorAll('[data-play]')) b.setAttribute('aria-pressed', String(b.dataset.play === n)); const t = $('#rsPlayT', el); if (t) t.textContent = PLAY_TXT[n] || 'Eigene Mischung, einzeln einstellbar unter Erweitert'; };
   Q('#rsPlay').onclick = e => { const b = e.target.closest('[data-play]'); if (!b) return; const [, onK, rate] = PLAY[b.dataset.play]; for (const k of PLAY_KEYS) { store('p', k, onK.includes(k)); const i = el.querySelector(`[data-o="p"][data-k="${k}"]`); if (i) i.checked = onK.includes(k); } store('p', 'playRate', rate); playDraw(); toast('Gespeichert', 900); };
   el.onchange = e => {

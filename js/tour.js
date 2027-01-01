@@ -1,5 +1,5 @@
 // Interaktive Einführung in der ersten Fahrt: hebt nacheinander die wichtigsten Anzeigen hervor und erklärt sie.
-// Weiter mit Tippen/Enter, Überspringen mit Esc. Später erneut über „Mehr › Einführung“.
+// Weiter mit Tippen/Enter, Überspringen mit Esc. Später erneut über „Mehr › Einstellungen › Einführung“.
 import { profile, saveProfile } from './state.js';
 const STEPS = [
   { s: '#hPw', t: 'Deine Leistung', x: 'Hier siehst du deine Watt. Die Farbe zeigt die Trainingszone, der Ring füllt sich bis zu deiner FTP.' },
@@ -9,7 +9,7 @@ const STEPS = [
   { s: '#mini', t: 'Karte', x: 'Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.' },
   { s: '#riders', t: 'Mitfahrer', x: 'Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.' },
   { s: '#tPause', t: 'Pause', x: 'Pausiert die Fahrt (Leertaste). Sobald du wieder trittst, geht es weiter.' },
-  { s: '#tMore', t: 'Mehr', x: 'Hier findest du Kamera, Wetter, Musik, Demo-Geräte, Fotos, Trainingsbuddy, Anzeige anordnen und Tastenkürzel.' },
+  { s: '#tMore', t: 'Mehr', x: 'Das einzige Menü der Fahrt: Widerstand, Wetter, Ton, Foto, Chat und Einstellungen. „Weitere“ zeigt den Rest.' },
   { s: '#tEnd', t: 'Beenden', x: 'Speichert die Fahrt mit Auswertung, Fotos und Bestwerten. Viel Spaß – und tritt einfach los!' },
 ];
 let active = null;

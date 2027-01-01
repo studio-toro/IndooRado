@@ -8,7 +8,7 @@ export default {
     `<b>Online</b>: sala, amigos y chat, eventos y equipos (con cuenta).`,
     `<b>Dispositivos</b> y <b>Ajustes</b>: en el menú de la izquierda en el ordenador, en <b>⋯ Más</b> en el móvil. Ajustes: Perfil · Avatar · Cuenta · Salida · Sonido · App y datos · Avisos y privacidad · Conexiones · <b>Ajustes avanzados</b> · Ayuda. Arriba en cada página de ajustes hay una <b>búsqueda</b>.`,
     `Arriba a la derecha: estado de los dispositivos, mensajes, tu <b>menú de la cuenta</b> (cambiar de cuenta, cerrar sesión) e <b>⚡ Inicio rápido</b>. <b>🚴 Salida libre</b> (inicio y en cada ruta) va sin entrenamiento, aunque haya uno seleccionado.`,
-    `Durante la salida: abajo está la barra de botones, <b>⚙️ Opciones</b> abre la vista y el sonido sin dejar la salida, <b>⋯</b> muestra «Frecuentes» y, al desplegar, «Otros».`]],
+    `Durante la salida: abajo está la barra de botones. Todo lo demás está en <b>⋯ Más</b>: resistencia, tiempo, sonido, foto, chat y <b>⚙️ Ajustes</b>, con más botones al desplegar. Durante la salida, los ajustes solo muestran lo que tiene efecto inmediato.`]],
   start: ['Primeros pasos', [
     `<b>Perfil</b> (Ajustes › Perfil): introduce nombre, <b>FTP</b> y peso. Todos los vatios de los entrenamientos y las zonas dependen de la FTP. ¿No la conoces? Rueda unas cuantas veces: la app la estima y te la propone en el inicio.`,
     `Conecta tus <b>dispositivos</b>: rodillo inteligente, banda de pulso, sensor de cadencia, botones del manillar. Sin dispositivos puedes probarlo todo con los <b>dispositivos demo</b>.`,
@@ -27,7 +27,8 @@ export default {
     `<b>Mapa</b> (tecla K o toca el minimapa): ampliar, mover y <b>teletransportarte</b> a cualquier punto. Las salidas con teletransporte no cuentan como mejor tiempo de la ruta.`,
     `<b>Cámara</b> (teclas 1–6, C; 6 = vista atrás hacia el pelotón), <b>modo foto</b> (O), fotos (P) y fotos automáticas en las cimas y en la meta.`,
     `<b>Tiempo y hora del día</b> (W): de la mañana a la noche, de despejado a lluvia, o automático.`,
-    `<b>Más</b> (⋯): cámara, tiempo, música, compañero de entrenamiento, dispositivos demo, organizar, introducción, atajos de teclado, pantalla completa.`,
+    `<b>Más</b> (⋯): resistencia, tiempo, sonido, foto, chat, ajustes; al desplegar, modo foto, compañeros de ritmo, compañero de entrenamiento, pantalla completa, espectadores y voz. <b>Organizar</b>, introducción y atajos de teclado están al final de los ajustes. Toca el mapa pequeño o pulsa <b>K</b> para abrir el mapa grande.`,
+    `<b>Progreso del entrenamiento</b>: el marco de la tarjeta del entrenamiento se llena en el sentido de las agujas del reloj desde el centro superior. Cuando completa la vuelta, el entrenamiento ha terminado.`,
     `<b>Al menú</b> deja la salida en pausa; «Volver a la salida» o pedalear la reanuda. Los avisos se cierran con un solo toque.`]],
   spielen: ['Ciclistas, carreras y modos de juego', [
     `Los <b>otros ciclistas</b> (tecla N) dan rebufo (hasta un 33 % menos de resistencia del aire) y cuentan al adelantarlos. Cantidad y nivel en Ajustes avanzados.`,

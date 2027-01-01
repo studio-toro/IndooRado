@@ -1042,7 +1042,7 @@ Erreiche Stufe # für den Saison-Pokal und den Gold-Lack.	Raggiungi il livello #
 Erstellt mit IndooRado	Creato con IndooRado
 Events und Teams	Eventi e squadre
 FTP-Schätzung	Stima FTP
-Fahransicht und Ton einstellen, ohne die Fahrt zu verlassen	Regola vista e audio senza lasciare l'uscita
+Fahrt und Ton einstellen, ohne die Fahrt zu verlassen	Regola uscita e audio senza lasciare l’uscita
 Fahre ein paar Einheiten mit vollen Antritten und längeren harten Abschnitten (oder einen FTP-Test), dann zeigt die App hier deine Stärken und Schwächen.	Fai alcune uscite con sprint a tutta e lunghi sforzi intensi (o un test FTP) e l'app ti mostrerà qui i tuoi punti forti e deboli.
 Fahrgefühl, automatische Pause, Fotos und Hinweise stellst du unter	Sensazione di guida, pausa automatica, foto e suggerimenti si impostano in
 Fahrt auf dem Fernseher anzeigen	Mostra l'uscita sulla TV
@@ -5084,7 +5084,7 @@ Du fährst jetzt direkt hinter	Ora pedali subito dietro a
 direkt bei dir	proprio accanto a te
 fährt jetzt mit	ora pedala con te
 Gesten gehen an echte Mitfahrer – gerade ist niemand online auf dieser Strecke	I gesti vanno ai ciclisti reali – al momento nessuno è online su questo percorso
-Musik ist aus (Fahrt-Einstellungen › Ton)	La musica è spenta (impostazioni uscita › Audio)
+Musik ist aus (Einstellungen › Ton)	La musica è spenta (Impostazioni › Audio)
 Demo-Geräte an: diese Fahrt wird nicht gespeichert	Dispositivi demo attivi: questa uscita non viene salvata
 Demo-Geräte aus	Dispositivi demo disattivati
 Intervall von vorn	Intervallo da capo
@@ -5370,7 +5370,7 @@ Was vor dir liegt: Anstiege, Sprints und dein Standort. Gipfel und Sprints bring
 Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.	La panoramica. Toccala per aprire la mappa grande – lì puoi zoomare e teletrasportarti ovunque.
 Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.	Chi pedala intorno a te. I giocatori reali sono evidenziati, i bot si mostrano o nascondono con N.
 Pausiert die Fahrt (Leertaste). Sobald du wieder trittst, geht es weiter.	Mette in pausa l’uscita (barra spaziatrice). Appena riprendi a pedalare, continua.
-Hier findest du Kamera, Wetter, Musik, Demo-Geräte, Fotos, Trainingsbuddy, Anzeige anordnen und Tastenkürzel.	Qui trovi camera, meteo, musica, dispositivi demo, foto, compagno di allenamento, disposizione dello schermo e scorciatoie.
+Das einzige Menü der Fahrt: Widerstand, Wetter, Ton, Foto, Chat und Einstellungen. „Weitere“ zeigt den Rest.	L’unico menu dell’uscita: resistenza, meteo, audio, foto, chat e impostazioni. Il pulsante da espandere mostra il resto.
 Speichert die Fahrt mit Auswertung, Fotos und Bestwerten. Viel Spaß – und tritt einfach los!	Salva l’uscita con analisi, foto e record. Buon divertimento – e ora pedala!
 Kanal abgelehnt – Datenbankschema aktualisieren (schema.sql erneut ausführen)	Canale rifiutato – aggiorna lo schema del database (rieseguire schema.sql)
 keine Verbindung zum Server	nessuna connessione al server
@@ -5559,7 +5559,7 @@ Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. 
 📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Le chiamate sono disattivate – attivale in Impostazioni › Notifiche
 Hier gibt es kein Straßenbild	Qui non c’è una foto stradale
 Straßenbilder für diese Fahrt ausblenden	Nascondi le foto stradali per questa uscita
-Straßenbilder für diese Fahrt aus · dauerhaft unter ⚙️ Einstellungen › Fahransicht	Foto stradali disattivate per questa uscita · in modo permanente in ⚙️ Impostazioni › Vista in uscita
+Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Foto stradali disattivate per questa uscita · in modo permanente in Impostazioni avanzate
 Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Le chiamate sono disattivate nelle tue impostazioni – attivale in Impostazioni › Notifiche
 ⛶ Vollbild	⛶ Schermo intero
 Fernbedienung bildschirmfüllend	Telecomando a schermo intero
