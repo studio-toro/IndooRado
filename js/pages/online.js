@@ -1,4 +1,4 @@
-// Online: Lobby für Gruppenfahrten und "Wer ist online" mit Live-Zahlen
+// Online › Mitfahren: Gruppenfahrten, geplante Events und wer gerade online ist, alles auf einer Seite
 import { $, esc, toast, bus } from '../util.js';
 import { sel, saveSel } from '../state.js';
 import { avatarSvg } from '../components.js';
@@ -41,13 +41,12 @@ const cd = ms => ms <= 0 ? 'startet jetzt' : ms < 60e3 ? `in ${Math.ceil(ms / 10
 
 export async function render(el, params = []) {
   leave();
-  const sec = params[0] === 'players' ? 'players' : 'lobby';
   if (!(await gate(el))) return;
-  if (sec === 'players') return players(el);
-  // Lobby und „Wer ist online“ auf einer Seite
-  // links offene Gruppenfahrten und darunter „anlegen“, rechts in einer schmalen Spalte „Wer ist online“
-  el.innerHTML = '<div class="lbgrid"><div class="lbleft"></div><div class="lbright"></div></div>'; const [a, b] = el.firstElementChild.children;
-  await lobby(a); return players(b);
+  // links Gruppenfahrten und darunter geplante Events, rechts in einer schmalen Spalte „Wer ist online“ (am Handy untereinander)
+  el.innerHTML = '<section class="pagehead"><h1>Mitfahren</h1><span class="small muted" id="lbOnline"></span></section><div class="lbgrid"><div class="lbleft"><div></div><div id="secEvents"></div></div><div class="lbright" id="secPlayers"></div></div>';
+  const [a, ev] = el.querySelector('.lbleft').children, b = el.querySelector('.lbright'), tok = window.__routeTok;
+  await lobby(a); if (tok !== window.__routeTok) return; players(b);
+  const C = await import('./community.js'); if (tok !== window.__routeTok) return; off.push(() => C.leave()); return C.render(ev, ['events']);
 }
 
 async function lobby(el) {
@@ -56,34 +55,38 @@ async function lobby(el) {
   const cats = [...new Set(wos.filter(w => w.builtin).map(w => w.cat))], own = wos.filter(w => !w.builtin);
   const woOpt = w => `<option value="${esc(w.id)}">${esc(w.name)} · ${Math.round(woTotal(w) / 60)} min</option>`;
   el.innerHTML = `
-  <section class="pagehead"><h1>Lobby</h1><span class="small muted" id="lbOnline"></span></section>
   <section class="lbstack">
-    <div class="card"><h2>Offene Gruppenfahrten</h2><div id="lbList" class="lblist"></div></div>
-    <div class="card form"><h2>Gruppenfahrt anlegen</h2>
+    <div class="card"><div class="row between"><h2>Gruppenfahrten</h2><button class="btn sm pri" id="lbNew" aria-expanded="false" aria-controls="lbForm">+ Neue Gruppenfahrt</button></div>
+    <div class="form lbform" id="lbForm" hidden>
       <label class="f">Name<input class="inp" id="gTitle" maxlength="40" placeholder="z. B. Feierabendrunde"></label>
       <label class="f">Strecke<select class="inp" id="gRoute">${routes.map(r => `<option value="${esc(r.id)}" ${r.id === sel.routeId ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>
       <div class="grid2 tight"><label class="f">Start in<select class="inp" id="gMin">${[[1, '1 Minute'], [3, '3 Minuten'], [5, '5 Minuten'], [10, '10 Minuten'], [15, '15 Minuten'], [30, '30 Minuten']].map(([v, l]) => `<option value="${v}" ${v === 5 ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="f">Art<select class="inp" id="gRace"><option value="0">Gemeinsam fahren</option><option value="1">Rennen (Start an der Linie, Ergebnisliste)</option><option value="elim">Ausscheidungsrennen (alle zwei Minuten fliegt der Letzte raus)</option><option value="ttt">Teamzeitfahren (abwechseln, die Teamzeit zählt)</option></select></label></div>
+      <details class="lbmore"><summary>Training, Wetter und Extras</summary>
       <label class="f">Training<select class="inp" id="gWo"><option value="">Freie Fahrt (ohne Workout)</option><option value="plan">📅 Jeder fährt seine nächste Plan-Einheit${nx ? ' (bei dir: ' + esc(nx.name) + ')' : pl ? '' : ' (du hast keinen aktiven Plan)'}</option>${cats.map(c => `<optgroup label="${esc(c)}">${wos.filter(w => w.builtin && w.cat === c).map(woOpt).join('')}</optgroup>`).join('')}${own.length ? `<optgroup label="Eigene Workouts">${own.map(woOpt).join('')}</optgroup>` : ''}</select></label>
       <div class="grid2 tight"><label class="f">Tageszeit<select class="inp" id="gTime">${[['auto', 'Auto (wechselt)'], ['morning', 'Morgen'], ['day', 'Tag'], ['evening', 'Abend'], ['night', 'Nacht']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
       <label class="f">Wetter<select class="inp" id="gWeather">${[['auto', 'Auto (wechselt)'], ['clear', 'Klar'], ['cloudy', 'Wolken'], ['rain', 'Regen'], ['storm', 'Gewitter'], ['snow', 'Schnee'], ['fog', 'Nebel']].map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label></div>
       <div class="row"><label class="switch sm"><input type="checkbox" id="gNpcs" checked><span></span> Computer-Mitfahrer</label><label class="switch sm"><input type="checkbox" id="gPups" checked><span></span> Power-ups</label><label class="switch sm" title="Spaß-Items gegen Mitspieler: Bananenschale, Gewitterwolke, Zielreifen …"><input type="checkbox" id="gParty"><span></span> 🎁 Party-Items</label><label class="switch sm"><input type="checkbox" id="gTraffic"><span></span> Autos und Lkw</label></div>
-      <div class="row"><button class="btn pri" id="gGo">Anlegen</button></div>
-      <p class="small muted">Alle, die beitreten, starten zur gleichen Zeit auf derselben Strecke mit denselben Einstellungen und sehen sich live. Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle. Die Lobby lebt nur, solange du online bist.</p>
+      <p class="small muted">Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle. </p></details>
+      <p class="small muted">Alle starten zur gleichen Zeit auf derselben Strecke. Die Gruppenfahrt bleibt offen, solange du online bist.</p>
+      <div class="row end"><button class="btn ghost" id="gNo">Abbrechen</button><button class="btn pri" id="gGo">Anlegen</button></div>
     </div>
+    <div id="lbList" class="lblist"></div></div>
   </section>`;
+  const form = o => { $('#lbForm', el).hidden = !o; $('#lbNew', el).hidden = o; $('#lbNew', el).setAttribute('aria-expanded', String(o)); if (o) $('#gTitle', el).focus({ preventScroll: true }); };
+  $('#lbNew', el).onclick = () => form(true); $('#gNo', el).onclick = () => form(false);
   // Workout für die Lobby: eingebaute per ID, eigene mit ihren Abschnitten (die anderen haben sie nicht)
   const woSet = v => { if (!v) return { workout: '' }; if (v === 'plan') return { workout: 'plan' }; const w = wos.find(x => x.id === v); return w ? { workout: w.id, woName: w.name, ...(w.builtin ? {} : { woSegs: w.segs.slice(0, 120) }) } : { workout: '' }; };
   const draw = () => {
     const L = PR.lobbies(), mine = PR.P.me.joined;
-    $('#lbOnline', el).textContent = `🟢 ${PR.uniquePeers().size + 1} online`;
+    { const o = document.querySelector('#lbOnline'), ps = [...PR.uniquePeers().values()], n = ps.filter(p => p.where === 'ride').length; if (o) o.textContent = `🟢 ${ps.length + 1} online` + (n ? ` · ${n} auf der Strecke` : ''); }
     $('#lbList', el).innerHTML = L.length ? L.map(l => { const ms = l.startAt - Date.now(), inIt = mine === l.id; return `<div class="lobby ${inIt ? 'in' : ''}" data-id="${esc(l.id)}">
-      <div class="row between"><div><b>${esc(l.title)}</b> <span class="prtag">${l.settings?.mode === 'elim' ? '⏳ Ausscheidungsrennen' : l.settings?.mode === 'ttt' ? '🚴‍♂️ Teamzeitfahren' : l.race ? '🏁 Rennen' : '🚴 Gruppenfahrt'}</span><div class="small muted">${esc(l.routeName)} · Start <b class="num">${cd(ms)}</b></div><div class="small muted">${setTxt(l.settings)}</div></div>
+      <div class="row between"><div><b>${esc(l.title)}</b> <span class="prtag">${l.settings?.mode === 'elim' ? '⏳ Ausscheidungsrennen' : l.settings?.mode === 'ttt' ? '🚴‍♂️ Teamzeitfahren' : l.race ? '🏁 Rennen' : '🚴 Gruppenfahrt'}</span><div class="small muted">${esc(l.routeName)} · Startet <b class="num">${cd(ms)}</b></div><div class="small muted">${setTxt(l.settings)}</div></div>
       <span class="row">${l.mine || inIt ? `<button class="btn sm ghost" data-invpick>📨 Einladen</button>` : ''}${l.mine ? `<button class="btn sm" data-now>Jetzt starten</button><button class="btn sm ghost danger" data-cancel>Absagen</button>` : inIt ? `<button class="btn sm ghost" data-leave>Verlassen</button>` : `<button class="btn sm pri" data-join>Beitreten</button>`}</span></div>
       <div class="members">${l.members.map(m => who(m, m.me ? ' <span class="muted small">(du)</span>' : '')).join('')}</div></div>`; }).join('') : '<p class="muted small">Gerade keine. Leg eine an, andere sehen sie sofort.</p>';
   };
   draw(); off.push(bus.on('presence', draw)); tick = setInterval(draw, 1000);
-  $('#gGo', el).onclick = async () => { const r = routes.find(x => x.id === $('#gRoute', el).value), kit = await (await import('../online/sharedroute.js')).kitOf(r.id); PR.createLobby({ kit, title: $('#gTitle', el).value.trim() || 'Gruppenfahrt', route: r.id, routeName: r.name, minutes: +$('#gMin', el).value, race: $('#gRace', el).value === '1', settings: { mode: /elim|ttt/.test($('#gRace', el).value) ? $('#gRace', el).value : '', ...woSet($('#gWo', el).value), time: $('#gTime', el).value, weather: $('#gWeather', el).value, npcs: $('#gNpcs', el).checked, powerups: $('#gPups', el).checked, party: $('#gParty', el).checked, traffic: $('#gTraffic', el).checked } }); toast('Gruppenfahrt angelegt'); draw(); };
+  $('#gGo', el).onclick = async () => { const r = routes.find(x => x.id === $('#gRoute', el).value), kit = await (await import('../online/sharedroute.js')).kitOf(r.id); PR.createLobby({ kit, title: $('#gTitle', el).value.trim() || 'Gruppenfahrt', route: r.id, routeName: r.name, minutes: +$('#gMin', el).value, race: $('#gRace', el).value === '1', settings: { mode: /elim|ttt/.test($('#gRace', el).value) ? $('#gRace', el).value : '', ...woSet($('#gWo', el).value), time: $('#gTime', el).value, weather: $('#gWeather', el).value, npcs: $('#gNpcs', el).checked, powerups: $('#gPups', el).checked, party: $('#gParty', el).checked, traffic: $('#gTraffic', el).checked } }); toast('Gruppenfahrt angelegt'); form(false); draw(); };
   $('#lbList', el).onclick = e => {
     const c = e.target.closest('[data-id]'); if (!c) return; const id = c.dataset.id;
     if (e.target.closest('[data-join]')) { PR.joinLobby(id); toast('Beigetreten, die Fahrt startet automatisch'); }
@@ -117,19 +120,13 @@ async function pickInvite(lobbyId) {
 }
 
 async function players(el) {
-  el.innerHTML = `<section class="pagehead"><h1>Wer ist online</h1></section>
-  <section class="kpis" id="plKpi"></section>
-  <section class="plstack"><div class="card plcard"><h2>Spieler</h2><div id="plList" class="pllist"></div></div><div class="card"><h2>Auf den Strecken</h2><div id="plRoutes" class="small"></div></div></section>`;
+  el.innerHTML = '<section class="card plcard"><h2>Wer ist online</h2><div id="plList" class="pllist"></div></section>';
   const draw = () => {
-    const ps = [...PR.uniquePeers().values()], riding = ps.filter(p => p.where === 'ride'), byRoute = {};
-    for (const p of riding) (byRoute[p.route] ||= { name: p.routeName, list: [] }).list.push(p);
-    $('#plKpi', el).innerHTML = [['online (mit dir)', ps.length + 1], ['fahren gerade', riding.length + (PR.P.me.where === 'ride' ? 1 : 0)], ['in der Lobby', PR.lobbies().length + ' Fahrten']].map(([l, v]) => `<div class="card kpi"><b class="num">${v}</b><span class="small muted">${l}</span></div>`).join('');
     // Freunde zuerst und hervorgehoben; für Freunde kein „➕ Freund“, bei offenen Anfragen der Stand
     const rel = uid => uid ? REL.get(uid) : null;
     const peers = [...PR.uniquePeers().entries()].sort(([, a], [, b]) => (rel(b.uid) === 'friend') - (rel(a.uid) === 'friend') || (a.name || '').localeCompare(b.name || ''));
     const frBtn = p => { const r = rel(p.uid); if (!p.uid) return ''; if (r === 'friend') return ''; if (r === 'sent') return '<span class="small muted">angefragt</span>'; if (r === 'received') return `<button class="btn xs pri" data-facc="${esc(p.uid)}">Annehmen</button>`; if (r === 'blocked') return ''; return `<button class="btn xs ghost" data-fr="${esc(p.uid)}" title="Freundschaftsanfrage senden">➕ Freund</button>`; };
     $('#plList', el).innerHTML = [who({ name: O.online.profile?.display_name || 'Du', look: PR.onlineLook() }, ' <span class="muted small">(du)</span>'), ...peers.map(([k, p]) => `<div class="row between plrow ${rel(p.uid) === 'friend' ? 'isfriend' : ''}"${rel(p.uid) === 'friend' ? ` data-fgo="${esc(p.uid)}" role="link" tabindex="0" title="Zu ${esc(p.name || 'Freund')} unter Freunde"` : ''}>${who(p, `${rel(p.uid) === 'friend' ? ' <span class="frtag">👥 Freund</span>' : ''}<small class="muted">${p.where === 'ride' ? '🚴 fährt ' + esc(p.routeName || '') : '☕ im Menü'}</small>`)}<span class="row">${p.where === 'ride' && p.route ? `<button class="btn xs" data-ride="${esc(p.route)}" data-sid="${esc(k)}" data-name="${esc(p.name)}">Mitfahren</button>` : ''}<button class="btn xs ghost" data-inv="${esc(k)}" data-name="${esc(p.name)}" title="${PR.inviteOffer() ? 'Zu deiner Gruppenfahrt bzw. Fahrt einladen' : 'Leg zuerst eine Gruppenfahrt an'}">📨 Einladen</button>${frBtn(p)}${p.uid && p.verified ? `<button class="btn xs ghost" data-rep="${esc(p.uid)}" data-name="${esc(p.name)}" title="${esc(p.name)} melden" aria-label="${esc(p.name)} melden">⚑</button>` : ''}</span></div>`)].join('') || '<p class="muted small">Gerade niemand außer dir.</p>';
-    $('#plRoutes', el).innerHTML = Object.entries(byRoute).map(([id, r]) => `<div class="row between"><span>${esc(r.name || id)}</span><span class="row"><b class="num">${r.list.length}</b><button class="btn xs" data-ride="${esc(id)}">Mitfahren</button></span></div>`).join('') || '<p class="muted">Gerade fährt niemand. Starte doch eine Gruppenfahrt in der Lobby.</p>';
   };
   const loadRel = async () => { try { const { data } = await (await O.client()).rpc('friend_list'); REL.clear(); for (const f of data || []) REL.set(f.id, f.status === 'accepted' ? 'friend' : f.status === 'blocked' ? 'blocked' : f.incoming ? 'received' : 'sent'); } catch (e) { } if (el.isConnected) draw(); };
   draw(); loadRel(); off.push(bus.on('presence', draw)); const relT = setInterval(() => el.isConnected ? loadRel() : clearInterval(relT), 30e3); off.push(() => clearInterval(relT));

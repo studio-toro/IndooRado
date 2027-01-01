@@ -245,25 +245,25 @@ export async function render(el, params = []) {
   </section>
   <a class="advlink" href="#/advanced"><span>⚙️ Mehr Optionen in den erweiterten Einstellungen</span><i>›</i></a>`,
   adv: `
-  <section class="grid2">
-    <div class="card form"><h2>Fahrer und Trainer genau</h2>
+  <section class="advgrp"><h2 class="grph">Fahrer und App</h2><div class="advlist">
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🚴</span><h2>Fahrer und Trainer genau</h2><small class="muted">Ruhepuls, Rad, Sitzposition</small></div>
       <div class="grid2 tight">${F('hrRest', 'Ruhepuls', 'number', 'min="30" max="100" inputmode="numeric"')}${F('bike', 'Radgewicht (kg)', 'number', 'min="5" max="25" step="0.5" inputmode="decimal"')}</div>
       <label class="f">Sitzposition<select class="inp" id="cda">${[['0.40', 'Aufrecht (CdA 0,40)'], ['0.32', 'Oberlenker (CdA 0,32)'], ['0.28', 'Unterlenker (CdA 0,28)'], ['0.24', 'Zeitfahren (CdA 0,24)']].map(([v, l]) => `<option value="${v}" ${+v === +profile.cda ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="grid2 tight">${F('circ', 'Radumfang (mm)', 'number', 'min="1800" max="2400" inputmode="numeric"', '700×25c: 2105, 700×28c: 2136')}${F('maxW', 'Max. Trainerleistung (W)', 'number', 'min="200" max="2500" inputmode="numeric"', 'Wird beim Verbinden erkannt (z. B. Van Rysel D100: 600 W), mehr unter Geräte')}</div>
     </div>
-    <div class="card form"><h2>App und Bedienung</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">📱</span><h2>App und Bedienung</h2><small class="muted">Startseite, Fernseher, Straßenbilder</small></div>
       <label class="f">Ansicht der Startseite<select class="inp" id="phoneView">${[['auto', 'Automatisch: auf Handys kompakt'], ['always', 'Immer kompakte Handy-Ansicht'], ['never', 'Immer volle Ansicht']].map(([v, l]) => `<option value="${v}" ${(profile.phoneView || 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="small muted">Die kompakte Ansicht zeigt nächste Fahrt, Woche, Missionen und eine laufende Fahrt, gut lesbar auf dem Handy. Dieses Gerät wird gerade als ${(await import('../app.js')).isPhone() ? '<b>Handy</b>' : '<b>Tablet oder Computer</b>'} erkannt.</p>
       <label class="switch"><input type="checkbox" id="tvMode" ${localStorage.getItem('vvTv') === '1' ? 'checked' : ''}><span></span> <div class="swt"><i style="font-style:normal">📺 Fernseher-Modus <b class="muted small" style="font-weight:400">(nur dieses Gerät)</b></i><small class="muted">Große Schrift, Bedienung mit den Pfeiltasten der Fernbedienung (Enter = auswählen, Zurück = zurück). Gamepads gehen immer: Steuerkreuz, A, B, Start = Pause, LB/RB = Gang, X = Kamera, Y = Ride On. Handy als Fernbedienung: in der Handy-Ansicht mit demselben Konto.</small></div></label>
       <label class="f">Mapillary-Schlüssel für Straßenbilder <span class="muted small">(optional)</span><input class="inp" id="mlyTok" autocomplete="off" spellcheck="false" placeholder="MLY|…" value="${esc(profile.mlyToken || '')}"><small class="muted">Öffentlicher Client-Schlüssel von mapillary.com › Developers (kostenlos). Ohne Eintrag gilt der Schlüssel des Betreibers, falls vorhanden.</small></label>
     </div>
-    <div class="card form"><h2>Technik</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🛠️</span><h2>Technik</h2><small class="muted">Demo-Fahrten, Version, Zurücksetzen</small></div>
     <label class="switch"><input type="checkbox" id="saveDemo" ${profile.saveDemo ? 'checked' : ''}><span></span> <div class="swt">Fahrten mit Demo-Geräten speichern<small class="muted">Zum Testen, z. B. des Strava-Uploads. Solche Fahrten zählen dann wie echte Fahrten (XP, Rekorde, Trainingsplan) und sind in der Zusammenfassung als Demo markiert. Danach am besten wieder ausschalten.</small></div></label>
     <p class="small muted"><span id="buildInfo">Version ${esc(APP_VERSION)}</span> · ${navigator.bluetooth ? 'Bluetooth verfügbar' : 'Kein Web-Bluetooth in diesem Browser (Chrome oder Edge nötig)'} · ${location.protocol === 'https:' ? 'Offline-Betrieb aktiv' : 'Offline-Betrieb nur über https'}</p>
     <div class="row"><button class="btn sm" id="onbAgain">Einrichtung erneut starten</button><button class="btn sm" id="appReload" title="Zwischengespeicherte App-Dateien verwerfen und neu laden, Daten bleiben erhalten">App aktualisieren</button></div>
       <div class="row"><button class="btn ghost danger" id="wp">🗑 App zurücksetzen</button></div><p class="small muted">Löscht alle Daten der App auf diesem Gerät (Werkseinstellungen). Was in deinem Konto online gespeichert ist, bleibt erhalten.</p>
     </div>
-  </section>`,
+  </div></section>`,
   connect: `
   <section class="pagehead"><h1>Verbindungen</h1></section>
   ${sync.online ? `<section class="card pausebox"><b>☁ Abgleich läuft über IndooRado Online.</b> <span class="small muted">Solange du angemeldet bist, pausiert ${sync.cfg && (sync.cfg.host || sync.cfg.url || sync.cfg.clientId) ? 'der Abgleich mit ' + esc(providerName(sync.cfg.mode)) : 'jeder andere Cloud-Speicher'}. Nach dem Abmelden geht es dort automatisch weiter. Strava ist davon unabhängig.</span> <a href="#/account" class="small">Zum Konto</a></section>` : ''}

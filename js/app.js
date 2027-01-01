@@ -48,19 +48,19 @@ Object.assign(PAGES, {
   ridesettings: combo([P_RS, ['view']]), sound: combo([P_RS, ['sound']]),
   appsettings: combo([P_PR, ['app']]), connect: combo([P_PR, ['connect']]),
   advanced: combo([P_RS, ['adv']], [P_PR, ['adv']]), // alles Seltene an einem Ort
-  friends: () => import('./pages/friends.js'),
-  community: combo([P_CO, ['events']], [P_CO, ['clubs']], [() => import('./pages/turf.js'), []]),
+  friends: combo([() => import('./pages/friends.js')], [() => import('./pages/feed.js'), []]),
+  community: combo([P_CO, ['clubs']], [() => import('./pages/turf.js'), []], [() => import('./pages/quests.js'), []], [P_CO, ['tour']]),
   progress: combo([() => import('./pages/progress.js'), []], [() => import('./pages/season.js'), []]),
 });
 // Alte Adressen führen zum passenden Abschnitt der zusammengelegten Seite
-const ALIAS = { players: ['lobby', 1], events: ['community', 0], clubs: ['community', 1], turf: ['community', 2], season: ['progress', 1] };
+const ALIAS = { players: ['lobby', '#secPlayers'], events: ['lobby', '#secEvents'], feed: ['friends', '.combo:nth-child(2) > *'], clubs: ['community', 0], turf: ['community', '.turf'], quests: ['community', '.combo:nth-child(3) > *'], season: ['progress', '.combo:nth-child(2) > *'] };
 // Hauptmenü: am Computer links, am Handy unten (Geräte, Spiele und Einstellungen stecken dort unter „Mehr“)
 const NAV = [
   { k: '', l: 'Start', i: 'home', also: ['companion', 'live'] },
   { k: 'workouts', l: 'Training', i: 'workout', tabs: [['workouts', 'Workouts'], ['plans', 'Trainingspläne'], ['routes', 'Strecken']], also: ['editor', 'planner', 'builder', 'osmplan'] },
   { k: 'history', l: 'Fahrten', i: 'history', tabs: [['history', 'Verlauf'], ['progress', 'Fortschritt & Saison'], ['trip', 'Weltreise']], also: ['summary', 'season', 'report', 'yearreview'] },
   { k: 'devices', l: 'Geräte', i: 'devices', desk: true, also: ['duo'] },
-  { k: 'lobby', l: 'Online', i: 'online', tabs: [['lobby', 'Lobby'], ['friends', 'Freunde'], ['feed', 'Neuigkeiten'], ['quests', 'Zusammen'], ['community', 'Events & Teams'], ['admin', 'Admin']], also: ['players', 'events', 'clubs', 'turf'] },
+  { k: 'lobby', l: 'Online', i: 'online', tabs: [['lobby', 'Mitfahren'], ['friends', 'Freunde'], ['community', 'Teams & Ziele']], also: ['players', 'events', 'clubs', 'turf', 'feed', 'quests', 'admin'] }, // Admin steckt im Menü hinter dem Avatar,
   { k: 'gym', l: 'Gym', i: 'gym', tabs: [['gym', 'Heute'], ['gymex', 'Übungen'], ['gymplans', 'Pläne'], ['gymlog', 'Verlauf'], ['gymtools', 'Werkzeuge']] }, // Gym-Begleiter (Handy, Tablet und PC)
   { k: 'games', l: 'Spiele', i: 'game', sheet: true }, // nur am Handy, unter „Mehr“
   // Einstellungen: Übersicht mit Zeilen statt Reitern, jede Unterseite hat oben „‹ Einstellungen“
@@ -203,7 +203,7 @@ async function route() {
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, query] = raw.split('?');
   const [key, ...params] = path.split('/');
-  let k = key in PAGES ? key : '', jump = 0;
+  let k = key in PAGES || key in ALIAS ? key : '', jump = 0;
   // Kinderprofil: kein Online-Bereich (siehe unten, nach den Aliasen)
   if (ALIAS[k]) { [k, jump] = ALIAS[k]; history.replaceState(null, '', '#/' + k); }
   if (profile.kid && (groupOf(k)?.k === 'lobby' || ['admin', 'account', 'watch', 'tv'].includes(k))) { history.replaceState(null, '', '#/'); k = ''; }
@@ -232,7 +232,7 @@ async function route() {
   const sub = $('#subnav');
   const back = grp?.k === 'settings' && k !== 'settings'; // Unterseite der Einstellungen: zurück zur Übersicht
   sub.hidden = !(grp?.tabs || back) || k === 'ride'; sub.classList.toggle('back', back);
-  sub.innerHTML = back ? '<a href="#/settings" class="setback"><i aria-hidden="true">‹</i> <span>Einstellungen</span></a>' : grp?.tabs ? grp.tabs.map(([t, l]) => `<a href="#/${t}" class="${t === k ? 'on' : ''}${t === 'admin' ? ' admintab' : ''}">${l}</a>`).join('') : '';
+  sub.innerHTML = back ? '<a href="#/settings" class="setback"><i aria-hidden="true">‹</i> <span>Einstellungen</span></a>' : grp?.tabs ? grp.tabs.map(([t, l]) => `<a href="#/${t}" class="${t === k ? 'on' : ''}">${l}</a>`).join('') : '';
   const el = $('#view'); el.innerHTML = '<div class="pageload"><div class="spinner"></div></div>';
   el.onclick = el.onchange = el.oninput = el.ondragover = el.ondrop = null;
   window.scrollTo(0, 0);
@@ -246,7 +246,10 @@ async function route() {
       const run = () => { if (currentKey === k) F.foldCards(el, k); };
       run(); setTimeout(run, 700); setTimeout(run, 2000); // später nachgeladene Karten auch
     }).catch(() => { });
-    if (jump) requestAnimationFrame(() => (el.querySelector('.lbright') || el.children[jump])?.scrollIntoView({ block: 'start' }));
+    if (jump) { // Listen darüber laden nach: noch einmal nachrücken, solange niemand selbst gescrollt hat
+      const go = () => { if (stale()) return 0; el.querySelector(jump)?.scrollIntoView({ block: 'start' }); return window.scrollY; };
+      requestAnimationFrame(() => { let y = go(); for (const t of [500, 1500]) setTimeout(() => { if (!stale() && Math.abs(window.scrollY - y) < 4) y = go(); }, t); });
+    }
     if (grp?.k === 'settings' && !['help', 'legal', 'avatar', 'account'].includes(k)) import('./setsearch.js').then(m => m.attach(el, k, PAGES, mod)).catch(e => console.warn(e)); // Suche in den Einstellungen (nicht unter Geräte; Treffer dort findet sie trotzdem)
     else if (k === 'devices' && sessionStorage.getItem('setFind')) import('./setsearch.js').then(m => { let f = null; try { f = JSON.parse(sessionStorage.getItem('setFind')); sessionStorage.removeItem('setFind'); } catch (e) { } if (f) setTimeout(() => m.highlight(el, f.t, f.nth), 250); }); // Suchtreffer auf der Geräteseite hervorheben
     msgUpd();
@@ -314,10 +317,10 @@ async function newsBar(el) {
     for (const e of evs) { const ms = new Date(e.starts_at) - Date.now(); if (ms > 864e5 || ms < -e.duration_min * 60e3) continue; const now = ms < 10 * 60e3;
       out.push({ key: 'e' + e.id, ...slide('nb-event', '📅', `Event${e.me ? ' · du bist angemeldet' : ''} · ${now ? 'läuft jetzt' : min(ms).replace('startet ', '')}`, esc(e.title), `👥 ${e.riders} angemeldet`, `<a class="btn sm ${now ? 'pri' : ''}" href="#/events">${now ? 'Beitreten' : 'Ansehen'}</a>`) }); }
     if (PR && live) {
-      for (const l of PR.lobbies()) out.push({ key: 'l' + l.id, ...slide('nb-lobby', '👥', `${l.race ? 'Rennen' : 'Gruppenfahrt'} · ${min(l.startAt - Date.now())}`, esc(l.title) + (l.mine ? ' <em>(deine)</em>' : ''), `${esc(l.routeName)} · von ${esc(l.hostName)} · ${l.members.length} dabei`, '<a class="btn sm pri" href="#/lobby">Zur Lobby</a>') });
+      for (const l of PR.lobbies()) out.push({ key: 'l' + l.id, ...slide('nb-lobby', '👥', `${l.race ? 'Rennen' : 'Gruppenfahrt'} · ${min(l.startAt - Date.now())}`, esc(l.title) + (l.mine ? ' <em>(deine)</em>' : ''), `${esc(l.routeName)} · von ${esc(l.hostName)} · ${l.members.length} dabei`, '<a class="btn sm pri" href="#/lobby">Ansehen</a>') });
       for (const [k, p] of PR.uniquePeers()) if (p.where === 'ride' && p.route) out.push({ key: 'r' + k, ...slide('nb-ride', avatarSvg(p.look || {}, 40), 'Fährt gerade', esc(p.name), esc(p.routeName || ''), `<button class="btn sm" data-sid="${esc(k)}" data-route="${esc(p.route)}" data-name="${esc(p.name)}">Mitfahren</button>`) });
       const ps = [...PR.uniquePeers().values()];
-      if (ps.length && !out.some(x => x.kind === 'nb-ride')) out.push({ key: 'online', ...slide('nb-online', '🟢', 'Gerade online', ps.slice(0, 3).map(p => esc(p.name)).join(', ') + (ps.length > 3 ? ` und ${ps.length - 3} weitere` : ''), 'Leg eine Gruppenfahrt an, alle sehen sie sofort.', '<a class="btn sm" href="#/lobby">Lobby</a>') });
+      if (ps.length && !out.some(x => x.kind === 'nb-ride')) out.push({ key: 'online', ...slide('nb-online', '🟢', 'Gerade online', ps.slice(0, 3).map(p => esc(p.name)).join(', ') + (ps.length > 3 ? ` und ${ps.length - 3} weitere` : ''), 'Leg eine Gruppenfahrt an, alle sehen sie sofort.', '<a class="btn sm" href="#/lobby">Mitfahren</a>') });
     }
     return out;
   };

@@ -1,6 +1,6 @@
 import { say } from './voice.js';
 // Fahrt-Extras: Watt-Ring, Zonen-Leuchtrand, Bestwert-Einblendungen, Anstiegsprofil, Power-ups, Bot-Rennen, Lenken
-import { $, clamp, zoneColor, fmtT, esc, dialog } from './util.js';
+import { $, clamp, zoneColor, ZONES, fmtT, esc, dialog } from './util.js';
 import { profile, progress } from './state.js';
 import { db } from './db.js';
 import { bestCurve } from './analysis.js';
@@ -66,7 +66,11 @@ export async function plusInit(S) {
   const arc = (f1, f2) => { const [x1, y1] = P(f1), [x2, y2] = P(f2), big = (f2 - f1) / maxF * ARC > 180 ? 1 : 0; return `M${x1.toFixed(1)},${y1.toFixed(1)} A48,48 0 ${big} 0 ${x2.toFixed(1)},${y2.toFixed(1)}`; };
   const Z = [0, .55, .75, .9, 1.05, 1.2, maxF];
   $('#prZones', ring).innerHTML = Z.slice(0, -1).map((z, i) => `<path d="${arc(z + .005, Z[i + 1] - .005)}" stroke="${zoneColor((z + Z[i + 1]) / 2)}" stroke-width="10" fill="none" opacity=".28"/>`).join('');
-  S.ringArc = arc; S.ringPt = P;
+  // Der Wert ist ein fester Bogen, von dem nur die Länge sichtbar wird. Früher wurde er bei jeder Änderung aus gerundeten Endpunkten
+  // neu berechnet: dabei wanderte der Kreismittelpunkt, und der Ring sprang im Radius.
+  const A = P(0), M = P(maxF / 2), B = P(maxF), v = $('#prVal', ring);
+  v.setAttribute('d', `M${A} A48,48 0 0 0 ${M} A48,48 0 0 0 ${B}`); v.setAttribute('pathLength', '1'); v.style.visibility = 'hidden';
+  S.ringMax = maxF; S.ringPt = P;
   // Zonen-Leuchtrand
   const edge = document.createElement('div'); edge.className = 'zoneedge'; edge.hidden = profile.zoneEdge === false; rw.appendChild(edge);
   // Power-up-Anzeige
@@ -151,12 +155,19 @@ function popBest(S, title, val) {
 export function lapReset(S) { if (S.pups) { S.pups.forEach(p => p.got = false); S.world.resetPickups?.(); } }
 
 /* ---------- Anzeige (alle 200 ms) ---------- */
+// Zone für die Anzeige: deutlich drüber oder drunter wechselt sofort, knapp an der Grenze erst nach 2,5 s. So flackern die Farben nicht.
+export function calmZone(H, f, now) {
+  const z = ZONES.findIndex(x => f < x.max); if (H.z == null || z === H.z) { H.z = z; H.t = null; return z; }
+  const edge = z > H.z ? ZONES[z - 1].max : ZONES[z].max;
+  if (Math.abs(z - H.z) > 1 || Math.abs(f - edge) > .04) { H.z = z; H.t = null; } else { H.t ??= now; if (now - H.t >= 2500) { H.z = z; H.t = null; } }
+  return H.z;
+}
 export function plusHud(S, p3, c) {
-  const el = S.el, ftp = profile.ftp, f = p3 / ftp, col = zoneColor(f);
+  const el = S.el, ftp = profile.ftp, f = p3 / ftp, zi = calmZone(S.zoneH ||= {}, f, performance.now()), col = ZONES[zi].c;
   // Ring
-  if (S.ringArc) {
-    $('#prVal', el).setAttribute('d', f > .01 ? S.ringArc(0, Math.min(f, 1.6)) : 'M0,0'); $('#prVal', el).setAttribute('stroke', col);
-    $('#hPw', el).style.color = col; { const z = $('#prZ', el), v = 'Z' + ([.55, .75, .9, 1.05, 1.2, 1.5].filter(z => f >= z).length + 1) + ' · ' + Math.round(f * 100) + ' % FTP'; if (z._t !== v) z.textContent = z._t = v; }
+  if (S.ringMax) {
+    const r = $('#prVal', el); r.style.visibility = f > .01 ? '' : 'hidden'; r.style.strokeDasharray = `${Math.min(1, f / S.ringMax).toFixed(4)} 2`; r.style.stroke = col;
+    $('#hPw', el).style.color = col; { const z = $('#prZ', el), v = 'Z' + (zi + 1) + ' · ' + Math.round(f * 100) + ' % FTP'; if (z._t !== v) z.textContent = z._t = v; }
     const t = $('#prTgt', el);
     if (S.target != null) { const [x1, y1] = S.ringPt(S.target / ftp), [cx, cy] = [60, 60], k = 1.22; t.setAttribute('x1', x1); t.setAttribute('y1', y1); t.setAttribute('x2', cx + (x1 - cx) * k); t.setAttribute('y2', cy + (y1 - cy) * k); t.style.display = ''; } else t.style.display = 'none';
   }

@@ -1,4 +1,4 @@
-// Online › Zusammen: gemeinsame Weltreise und Staffel über mehrere Tage
+// Online › Teams & Ziele: gemeinsame Weltreise und Staffel über mehrere Tage
 import { $, esc, toast, dialog, fmtNum, fmtT, bus } from '../util.js';
 import { avatarSvg } from '../components.js';
 import * as O from '../online/client.js';
@@ -13,7 +13,7 @@ const push = (to, k, title) => import('../push.js').then(P => P.pushTo(to, 'rela
 
 export async function render(el) {
   leave(); if (!(await gate(el))) return; const sb = await O.client();
-  el.innerHTML = `<section class="pagehead"><h1>🤝 Zusammen unterwegs</h1><span class="small muted">Jeder fährt, wann er Zeit hat. Gespeicherte Fahrten zählen automatisch.</span></section>
+  el.innerHTML = `<section class="pagehead"><h1>Zusammen unterwegs</h1><span class="small muted">Jeder fährt, wann er Zeit hat. Gespeicherte Fahrten zählen automatisch.</span></section>
     <section class="grid2 questnewrow"><button class="card questkind" data-new="trip"><b>🌍 Gemeinsame Weltreise</b><span class="small muted">Alle Kilometer der Gruppe zählen zusammen, bis ihr am Ziel seid.</span></button><button class="card questkind" data-new="relay"><b>🏃 Staffel über Tage</b><span class="small muted">Einer fährt seine Etappe und übergibt den Stab an den Nächsten. Der bekommt eine Meldung.</span></button></section>
     <div id="qList"><div class="pageload"><div class="spinner"></div></div></div>`;
   let data = [];

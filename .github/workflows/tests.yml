@@ -42,3 +42,5 @@ jobs:
         run: node tests/level.mjs
       - name: Menüs und Einstellungen
         run: node tests/menu.mjs
+      - name: Online-Seiten (nachgebautes Backend)
+        run: node tests/online.mjs

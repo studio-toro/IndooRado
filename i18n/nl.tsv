@@ -4116,7 +4116,7 @@ unter Fortschritt, als Bilder zum Teilen.	onder Voortgang, als afbeeldingen om t
 (Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Instellingen › Avatar) groeit met jullie kilometers. Seizoenen, inspanning, bandensporen en slow motion stel je in onder Rit & geluid.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	Bij aanmelding voor een event wordt opgeslagen dat je bent aangemeld (anderen zien alleen het aantal aanmeldingen). Bij de gebiedenstrijd worden per week de kilometers van je team per route opgeslagen (alleen het teamtotaal is openbaar); losse gegevens worden na # dagen verwijderd, teamtotalen na # weken. In een team zien de andere leden je weergavenaam (‘Privélid’ bij een privéprofiel), je level en je kilometers van de laatste # dagen.
 Neuigkeiten (freiwillig)	Nieuws (vrijwillig)
-Nur wenn du es unter Online › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Alleen als je het onder Online › Nieuws inschakelt, zien je bevestigde vrienden berichten over je ritten (route, workout, afstand, duur, hoogtemeters), records, badges of plaatsen van de wereldreis, plus applaus en reacties. Hartslag en vermogen staan er nooit in. Zet je een soort uit, dan worden die berichten verwijderd, anders na # dagen.
+Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Alleen als je het onder Online › Vrienden › Nieuws inschakelt, zien je bevestigde vrienden berichten over je ritten (route, workout, afstand, duur, hoogtemeters), records, badges of plaatsen van de wereldreis, plus applaus en reacties. Hartslag en vermogen staan er nooit in. Zet je een soort uit, dan worden die berichten verwijderd, anders na # dagen.
 Wer mitmacht, sieht von den anderen Beteiligten Anzeigenamen, Avatar, die Kilometer für dieses Vorhaben und bei Staffeln die Etappenzeit. Du kannst jederzeit aussteigen, dann werden deine Angaben dort gelöscht. Rechtsgrundlage: Art. # Abs. # lit. b DSGVO.	Wie meedoet, ziet van de andere deelnemers de weergavenaam, avatar, de kilometers voor dit plan en bij estafettes de etappetijd. Je kunt altijd stoppen, dan worden je gegevens daar verwijderd. Rechtsgrond: art. # lid # onder b AVG.
 Kilometer	Kilometers
 Zielwert	Streefwaarde
@@ -4697,7 +4697,7 @@ im Hintergrund	op de achtergrond
 Abmelden aus der Ferne fehlt in der Datenbank (schema.sql neu ausführen) – das Gerät wurde nur aus der Liste entfernt.	Op afstand uitloggen ontbreekt in de database (schema.sql opnieuw uitvoeren) – het apparaat is alleen uit de lijst verwijderd.
 Fahrt-Kanal verbunden	Ritkanaal verbonden
 Fahrt-Kanal	Ritkanaal
-Leg zuerst eine Gruppenfahrt in der Lobby an oder starte eine Fahrt, dann kannst du einladen.	Maak eerst een groepsrit aan in de lobby of start een rit, daarna kun je uitnodigen.
+Leg zuerst eine Gruppenfahrt unter Online › Mitfahren an oder starte eine Fahrt, dann kannst du einladen.	Maak eerst een groepsrit aan onder Online › Meerijden of start een rit, daarna kun je uitnodigen.
 Einladung konnte nicht gesendet werden	Uitnodiging kon niet worden verzonden
 Workout der Gruppenfahrt	Workout van de groepsrit
 (von #)	(van #)
@@ -4890,7 +4890,6 @@ Angemeldet – du bekommst auf der Startseite einen Hinweis	Aangemeld – je kri
 Diese Strecke gibt es in deiner App nicht (eigene, importierte Strecke des Erstellers)	Deze route bestaat niet in jouw app (eigen, geïmporteerde route van de maker)
 Noch keine Teams. Gründe das erste!	Nog geen teams. Richt het eerste op!
 Gründer	Oprichter
-Lade Freunde ein: Sie finden dein Team unter Online › Teams. Ein Team hat bis zu # Mitglieder.	Nodig vrienden uit: ze vinden je team onder Online › Teams. Een team heeft tot # leden.
 Team gründen	Team oprichten
 Kürzel (#–# Zeichen)	Afkorting (#–# tekens)
 Gründen	Oprichten
@@ -4918,13 +4917,11 @@ Name (bei eigenem Wert)	Naam (bij eigen waarde)
 Noch keine Abschnitte	Nog geen segmenten
 Freunde und Chat fehlen in der Datenbank: Datenbankschema im SQL-Editor erneut ausführen.	Vrienden en chat ontbreken in de database: voer het schema opnieuw uit in de SQL-editor.
 Gegenseitig bestätigt · Profil und Chat nur unter Freunden	Wederzijds bevestigd · profiel en chat alleen onder vrienden
-Am einfachsten: Code weitergeben (Messenger, persönlich). Oder in der Lobby bei „Wer ist online“ auf „➕ Freund“ tippen.	Het makkelijkst: geef de code door (messenger, persoonlijk). Of tik in de lobby bij „Wie is online” op „➕ Vriend”.
 Die Suche findet nur Spieler, die „In der Suche auffindbar“ eingeschaltet haben.	Zoeken vindt alleen spelers die „Vindbaar in zoeken” hebben ingeschakeld.
 Freunde dürfen meine einzelnen Fahrten sehen	Vrienden mogen mijn afzonderlijke ritten zien
 Datum, Strecke, Distanz, Dauer, Höhenmeter, Ø Watt. Ohne diese Erlaubnis sehen Freunde nur Level und Summen. Puls, Gewicht und Alter sieht nie jemand.	Datum, route, afstand, duur, hoogtemeters, Ø watt. Zonder deze toestemming zien vrienden alleen level en totalen. Hartslag, gewicht en leeftijd ziet nooit iemand.
 In der Suche auffindbar	Vindbaar in zoeken
 Andere angemeldete Spieler finden dich über deinen Namen und sehen dabei Name, Avatar und Level. Standardmäßig an. Ausgeschaltet können dich Freunde trotzdem per Freundescode oder über die Online-Liste anfragen.	Andere ingelogde spelers vinden je via je naam en zien naam, avatar en level. Standaard aan. Uitgeschakeld kunnen vrienden je nog steeds via vriendencode of de onlinelijst een verzoek sturen.
-Noch keine Freunde. Suche rechts nach Namen und schicke eine Anfrage – sobald sie angenommen ist, seht ihr eure Profile und könnt chatten.	Nog geen vrienden. Zoek rechts op naam en stuur een verzoek – zodra het is geaccepteerd, zien jullie elkaars profiel en kunnen jullie chatten.
 Niemand gefunden. Manche Spieler sind nicht auffindbar.	Niemand gevonden. Sommige spelers zijn niet vindbaar.
 Der alte Code funktioniert dann nicht mehr. Bestehende Freundschaften bleiben.	De oude code werkt dan niet meer. Bestaande vriendschappen blijven.
 Schreib # die erste Nachricht – oder ruf mit 📹 an.	Stuur # het eerste bericht – of bel met 📹.
@@ -4968,7 +4965,7 @@ Freie Fahrt (ohne Workout)	Vrije rit (zonder workout)
 Jeder fährt seine nächste Plan-Einheit#	Iedereen rijdt zijn volgende schemasessie#
 Jeder fährt seine nächste Plan-Einheit§	Iedereen rijdt zijn volgende schemasessie§
 Jeder fährt seine nächste Plan-Einheit	Iedereen rijdt zijn volgende schemasessie
-Alle, die beitreten, starten zur gleichen Zeit auf derselben Strecke mit denselben Einstellungen und sehen sich live. Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle. Die Lobby lebt nur, solange du online bist.	Iedereen die meedoet start tegelijk op dezelfde route met dezelfde instellingen en ziet elkaar live. Met een workout rijdt iedereen dezelfde training, elk naar eigen FTP; met „Schemasessie” rijdt ieder zijn eigen volgende sessie, maar samen. De gastheer bepaalt tijdstip en weer voor iedereen. De lobby bestaat alleen zolang jij online bent.
+Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle.	Met een workout rijdt iedereen dezelfde training, elk naar eigen FTP; met „Schemasessie” rijdt ieder zijn eigen volgende sessie, maar samen. De gastheer bepaalt tijdstip en weer voor iedereen.
 Gerade keine. Leg eine an, andere sehen sie sofort.	Nu geen. Maak er een aan, anderen zien hem meteen.
 Wer ist online	Wie is online
 online (mit dir)	online (met jou)
@@ -7532,3 +7529,64 @@ Sonstiges	Overig
 Übersicht mit Profil, Fahrt, Ton und App. Seltenes steht unter „Erweiterte Einstellungen“, oben kannst du alles durchsuchen.	Overzicht met profiel, rit, geluid en app. Zeldzame opties staan onder ‘Geavanceerde instellingen’; bovenaan kun je alles doorzoeken.
 Hier findest du Geräte, Einstellungen, Konto, Spiele und Hilfe.	Hier vind je apparaten, instellingen, account, spellen en hulp.
 Den Jahresrückblick gibt es jedes Jahr vom #. Dezember bis #. Januar.	Het jaaroverzicht is er elk jaar van # december tot # januari.
+Bild	Beeld
+Fahrer und App	Fietser en app
+Anordnung	Indeling
+Zusätzliche Anzeigen	Extra weergaven
+Leuchtrand	Lichtrand
+Stil und Leistung	Stijl en prestaties
+Licht und Schärfe	Licht en scherpte
+Tempo und Fahrer	Snelheid en fietser
+Kamerafahrten	Camerabewegingen
+Vollbild und Steuerung	Volledig scherm en besturing
+An der Strecke	Langs de route
+Nur in freien Fahrten	Alleen in vrije ritten
+Antrieb und Extras	Aandrijving en extra’s
+Im Workout	Tijdens de workout
+Klang	Klank
+Essen und Trinken	Eten en drinken
+Anordnung, Leuchtrand, Karte	Indeling, lichtrand, kaart
+Grafikstil, Licht, Landschaft	Grafische stijl, licht, landschap
+Kamerafahrten, Zeitlupe, Vollbild	Camerabewegingen, slow motion, volledig scherm
+Automatische Fotos und Straßenbilder	Automatische foto’s en straatfoto’s
+Jedes Extra einzeln an oder aus	Elk extraatje apart aan of uit
+Anzahl, Namen, Autos, Wind	Aantal, namen, auto’s, wind
+ERG, Zieltore, Tipps, Erinnerungen	ERG, finishpoorten, tips, herinneringen
+Schaltbereich, bergab, Mehrfachklicks	Schakelbereik, bergaf, meervoudige klikken
+Stück, Tempo, Instrumente	Nummer, tempo, instrumenten
+Welche Stimme und was sie ansagt	Welke stem en wat die zegt
+Regler für jedes Geräusch	Een schuif voor elk geluid
+Ruhepuls, Rad, Sitzposition	Rusthartslag, fiets, zithouding
+Startseite, Fernseher, Straßenbilder	Startpagina, tv, straatfoto’s
+Demo-Fahrten, Version, Zurücksetzen	Demoritten, versie, resetten
+Teams & Ziele	Teams & doelen
+Gruppenfahrten	Groepsritten
++ Neue Gruppenfahrt	+ Nieuwe groepsrit
+Training, Wetter und Extras	Training, weer en extra’s
+Geplante Events	Geplande evenementen
++ Freunde hinzufügen	+ Vrienden toevoegen
++ Team gründen	+ Team oprichten
+Teams	Teams
+Ansehen	Bekijken
+# online · # auf der Strecke	# online · # op de weg
+Alle starten zur gleichen Zeit auf derselben Strecke. Die Gruppenfahrt bleibt offen, solange du online bist.	Iedereen start tegelijk op dezelfde route. De groepsrit blijft open zolang jij online bent.
+Noch keine Freunde. Füge unten jemanden hinzu. Sobald die Anfrage angenommen ist, seht ihr eure Profile und könnt chatten.	Nog geen vrienden. Voeg hieronder iemand toe. Zodra het verzoek is geaccepteerd, zien jullie elkaars profiel en kunnen jullie chatten.
+Am einfachsten: Code weitergeben (Messenger, persönlich). Oder unter „Mitfahren“ bei „Wer ist online“ auf „➕ Freund“ tippen.	Het makkelijkst: deel je code (messenger, persoonlijk). Of tik op ‘➕ Vriend’ in de lijst met wie er online is.
+Lade Freunde ein: Sie finden dein Team unter Online › Teams & Ziele. Ein Team hat bis zu # Mitglieder.	Nodig vrienden uit: ze vinden je team onder Online › Teams & doelen. Een team heeft maximaal # leden.
+Alle Teams	Alle teams
+Gruppenfahrt angelegt	Groepsrit aangemaakt
+Gruppenfahrt	Groepsrit
+Freund	Vriend
+fährt §	fietst §
+# angemeldet	# aangemeld
+Startet	Start
+Gemeinsam fahren	Samen fietsen
+Etappe #	Etappe #
+Gesamt	Algemeen
+Berg	Berg
+Sprint	Sprint
+Farbe	Kleur
+Wer seid ihr?	Wie zijn jullie?
+z. B. Kurbelkumpels	bijv. Trapmaatjes
+# Runde	# ronde
+Teilnehmen	Meedoen

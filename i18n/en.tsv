@@ -1208,7 +1208,7 @@ Abmelden aus der Ferne fehlt in der Datenbank (schema.sql neu ausführen) – da
 Dieses Gerät wurde von einem anderen Gerät abgemeldet.	This device was signed out from another device.
 Fahrt-Kanal verbunden	Ride channel connected
 Fahrt-Kanal	Ride channel
-Leg zuerst eine Gruppenfahrt in der Lobby an oder starte eine Fahrt, dann kannst du einladen.	First create a group ride in the lobby or start a ride, then you can invite.
+Leg zuerst eine Gruppenfahrt unter Online › Mitfahren an oder starte eine Fahrt, dann kannst du einladen.	First create a group ride under Online › Ride along or start a ride, then you can invite.
 Einladung konnte nicht gesendet werden	Invitation could not be sent
 Workout der Gruppenfahrt	Group ride workout
 (von #)	(by #)
@@ -1403,7 +1403,6 @@ Angemeldet – du bekommst auf der Startseite einen Hinweis	Signed up – you'll
 Diese Strecke gibt es in deiner App nicht (eigene, importierte Strecke des Erstellers)	This route doesn't exist in your app (the creator's own imported route)
 Noch keine Teams. Gründe das erste!	No teams yet. Found the first one!
 Gründer	Founder
-Lade Freunde ein: Sie finden dein Team unter Online › Teams. Ein Team hat bis zu # Mitglieder.	Invite friends: they find your team under Online › Teams. A team has up to # members.
 Team gründen	Found team
 Kürzel (#–# Zeichen)	Tag (#–# characters)
 Gründen	Found
@@ -1430,14 +1429,12 @@ Name (bei eigenem Wert)	Name (for a custom value)
 Noch keine Abschnitte	No sections yet
 Freunde und Chat fehlen in der Datenbank: Datenbankschema im SQL-Editor erneut ausführen.	Friends and chat are missing in the database: run the database schema again in the SQL editor.
 Gegenseitig bestätigt · Profil und Chat nur unter Freunden	Mutually confirmed · profile and chat only between friends
-Am einfachsten: Code weitergeben (Messenger, persönlich). Oder in der Lobby bei „Wer ist online“ auf „➕ Freund“ tippen.	Easiest: share your code (messenger, in person). Or tap “➕ Friend” in the lobby under “Who's online”.
 Die Suche findet nur Spieler, die „In der Suche auffindbar“ eingeschaltet haben.	The search only finds players who have switched on “Findable in search”.
 Privatsphäre	Privacy
 Freunde dürfen meine einzelnen Fahrten sehen	Friends may see my individual rides
 Datum, Strecke, Distanz, Dauer, Höhenmeter, Ø Watt. Ohne diese Erlaubnis sehen Freunde nur Level und Summen. Puls, Gewicht und Alter sieht nie jemand.	Date, route, distance, duration, elevation, avg watts. Without this permission friends only see level and totals. Nobody ever sees heart rate, weight and age.
 In der Suche auffindbar	Findable in search
 Andere angemeldete Spieler finden dich über deinen Namen und sehen dabei Name, Avatar und Level. Standardmäßig an. Ausgeschaltet können dich Freunde trotzdem per Freundescode oder über die Online-Liste anfragen.	Other signed-in players find you by your name and see name, avatar and level. On by default. When switched off, friends can still send you a request via friend code or the online list.
-Noch keine Freunde. Suche rechts nach Namen und schicke eine Anfrage – sobald sie angenommen ist, seht ihr eure Profile und könnt chatten.	No friends yet. Search for names on the right and send a request – once it's accepted you see each other's profiles and can chat.
 Niemand gefunden. Manche Spieler sind nicht auffindbar.	Nobody found. Some players are not findable.
 Der alte Code funktioniert dann nicht mehr. Bestehende Freundschaften bleiben.	The old code then stops working. Existing friendships stay.
 Noch keine Nachrichten	No messages yet
@@ -1475,7 +1472,7 @@ Erneut prüfen	Check again
 Rennen (Start an der Linie, Ergebnisliste)	Race (start at the line, results list)
 Freie Fahrt (ohne Workout)	Free ride (no workout)
 Jeder fährt seine nächste Plan-Einheit#	Everyone rides their next plan session#
-Alle, die beitreten, starten zur gleichen Zeit auf derselben Strecke mit denselben Einstellungen und sehen sich live. Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle. Die Lobby lebt nur, solange du online bist.	Everyone who joins starts at the same time on the same route with the same settings and sees each other live. With a workout everyone rides the same session, each based on their own FTP; with “plan session” everyone rides their own next session, but together. The host decides time of day and weather changes for everyone. The lobby only lives as long as you're online.
+Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle.	With a workout everyone rides the same session, each based on their own FTP; with “plan session” everyone rides their own next session, but together. The host decides time of day and weather changes for everyone.
 Gerade keine. Leg eine an, andere sehen sie sofort.	None right now. Create one and others see it right away.
 Gerade ist niemand anderes online, den du einladen könntest	Nobody else is online right now whom you could invite
 Wer ist online	Who's online
@@ -6258,7 +6255,7 @@ unter Fortschritt, als Bilder zum Teilen.	under Progress, as pictures to share.
 (Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Settings › Avatar) grows with your kilometres. Seasons, effort, tyre tracks and slow motion are set under Ride & sound.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	When you sign up for an event, we store that you are registered (others only see the number of sign-ups). For the territory battle, your team's kilometres per route are stored each week (only the team total is public); individual entries are deleted after # days, team totals after # weeks. In a team, the other members see your display name (“Private member” if your profile is private), your level and your kilometres of the last # days.
 Neuigkeiten (freiwillig)	News (optional)
-Nur wenn du es unter Online › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Only if you switch it on under Online › News do your confirmed friends see posts about your rides (route, workout, distance, duration, elevation gain), records, badges or places on the world tour, plus applause and comments. Heart rate and power are never included. If you switch a type off, its posts are deleted; otherwise after # days.
+Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Only if you switch it on under Online › Friends › News do your confirmed friends see posts about your rides (route, workout, distance, duration, elevation gain), records, badges or places on the world tour, plus applause and comments. Heart rate and power are never included. If you switch a type off, its posts are deleted; otherwise after # days.
 Wer mitmacht, sieht von den anderen Beteiligten Anzeigenamen, Avatar, die Kilometer für dieses Vorhaben und bei Staffeln die Etappenzeit. Du kannst jederzeit aussteigen, dann werden deine Angaben dort gelöscht. Rechtsgrundlage: Art. # Abs. # lit. b DSGVO.	Everyone taking part sees the other participants' display name, avatar, kilometres for this project and, for relays, the stage time. You can leave at any time; your data there is then deleted. Legal basis: Art. #(#)(b) GDPR.
 Kilometer	Kilometres
 Zielwert	Target
@@ -6605,3 +6602,69 @@ Sonstiges	Other
 Übersicht mit Profil, Fahrt, Ton und App. Seltenes steht unter „Erweiterte Einstellungen“, oben kannst du alles durchsuchen.	Overview with profile, ride, sound and app. Less common options are under “Advanced settings”; you can search everything at the top.
 Hier findest du Geräte, Einstellungen, Konto, Spiele und Hilfe.	Here you’ll find devices, settings, account, games and help.
 Den Jahresrückblick gibt es jedes Jahr vom #. Dezember bis #. Januar.	The year in review is available every year from # December to # January.
+Bild	Picture
+Training	Training
+Fahrer und App	Rider and app
+Anordnung	Layout
+Zusätzliche Anzeigen	Additional displays
+Leuchtrand	Glowing edge
+Stil und Leistung	Style and performance
+Licht und Schärfe	Light and focus
+Tempo und Fahrer	Speed and rider
+Kamerafahrten	Camera moves
+Vollbild und Steuerung	Full screen and controls
+An der Strecke	Along the route
+Nur in freien Fahrten	Free rides only
+Antrieb und Extras	Boosts and extras
+Im Workout	During workouts
+Klang	Sound quality
+Essen und Trinken	Food and drink
+Anordnung, Leuchtrand, Karte	Layout, glowing edge, map
+Grafikstil, Licht, Landschaft	Graphics style, light, landscape
+Kamerafahrten, Zeitlupe, Vollbild	Camera moves, slow motion, full screen
+Automatische Fotos und Straßenbilder	Automatic photos and street images
+Jedes Extra einzeln an oder aus	Each extra on or off individually
+Anzahl, Namen, Autos, Wind	Number, names, cars, wind
+ERG, Zieltore, Tipps, Erinnerungen	ERG, finish gates, tips, reminders
+Schaltbereich, bergab, Mehrfachklicks	Gear range, downhill, multi-clicks
+Stück, Tempo, Instrumente	Track, tempo, instruments
+Welche Stimme und was sie ansagt	Which voice and what it announces
+Regler für jedes Geräusch	A slider for every sound
+Ruhepuls, Rad, Sitzposition	Resting heart rate, bike, riding position
+Startseite, Fernseher, Straßenbilder	Home page, TV, street images
+Demo-Fahrten, Version, Zurücksetzen	Demo rides, version, reset
+Teams & Ziele	Teams & goals
+Gruppenfahrten	Group rides
++ Neue Gruppenfahrt	+ New group ride
+Training, Wetter und Extras	Workout, weather and extras
+Geplante Events	Scheduled events
++ Freunde hinzufügen	+ Add friends
++ Team gründen	+ Found a team
+Teams	Teams
+Ansehen	View
+# online · # auf der Strecke	# online · # on the road
+Alle starten zur gleichen Zeit auf derselben Strecke. Die Gruppenfahrt bleibt offen, solange du online bist.	Everyone starts at the same time on the same route. The group ride stays open as long as you are online.
+Noch keine Freunde. Füge unten jemanden hinzu. Sobald die Anfrage angenommen ist, seht ihr eure Profile und könnt chatten.	No friends yet. Add someone below. Once the request is accepted, you can see each other’s profiles and chat.
+Am einfachsten: Code weitergeben (Messenger, persönlich). Oder unter „Mitfahren“ bei „Wer ist online“ auf „➕ Freund“ tippen.	Easiest: share your code (messenger, in person). Or tap “➕ Friend” under “Who’s online” on the ride-along page.
+Lade Freunde ein: Sie finden dein Team unter Online › Teams & Ziele. Ein Team hat bis zu # Mitglieder.	Invite friends: they find your team under Online › Teams & goals. A team has up to # members.
+Zusammen Kilometer sammeln – Wertung nach den letzten # Tagen	Collect kilometres together – ranked by the last # days
+Alle Teams	All teams
+Gruppenfahrt angelegt	Group ride created
+Gruppenfahrt	Group ride
+Freund	Friend
+(du)	(you)
+fährt §	riding §
+# angemeldet	# signed up
+Startet	Starts
+# Minuten	# minutes
+# Minute	# minute
+Gemeinsam fahren	Ride together
+Etappe #	Stage #
+Gesamt	Overall
+Berg	Climb
+Sprint	Sprint
+Farbe	Colour
+Wer seid ihr?	Who are you?
+z. B. Kurbelkumpels	e.g. Crank Crew
+# Runde	# lap
+Teilnehmen	Take part

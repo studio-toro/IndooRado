@@ -10,7 +10,7 @@ let IDX = null, building = null;
 // Einträge einer gerenderten Seite: [Element, Titel, Beschreibung]
 function items(root) {
   const out = [];
-  for (const e of root.querySelectorAll('label.switch, label.f, label.chk, h2, h3.sub, .snpre')) {
+  for (const e of root.querySelectorAll('label.switch, label.f, label.chk, h2:not(.grph), h3.sub, .snpre')) {
     let t = '', d = '';
     if (e.matches('label.switch')) { t = e.querySelector('.swt i')?.textContent || [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' '); d = e.querySelector('small')?.textContent || ''; }
     else if (e.matches('label.f')) { t = [...e.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.matches('input,select,textarea,button,small'))).map(n => n.textContent).join(' '); d = e.querySelector('small')?.textContent || ''; }

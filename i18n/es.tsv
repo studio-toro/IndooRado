@@ -4062,7 +4062,7 @@ unter Fortschritt, als Bilder zum Teilen.	en Progreso, como imágenes para compa
 (Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Ajustes › Avatar) crece con vuestros kilómetros. Estaciones, esfuerzo, huellas y cámara lenta se ajustan en Salida y sonido.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	Al inscribirte en un evento se guarda que estás inscrito (los demás solo ven el número de inscripciones). En la batalla por los territorios se guardan cada semana los kilómetros de tu equipo por ruta (solo es público el total del equipo); las entradas individuales se borran a los # días y los totales de equipo a las # semanas. En un equipo, los demás miembros ven tu nombre visible («Miembro privado» si tu perfil es privado), tu nivel y tus kilómetros de los últimos # días.
 Neuigkeiten (freiwillig)	Novedades (voluntario)
-Nur wenn du es unter Online › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Solo si lo activas en Online › Novedades, tus amigos confirmados ven entradas sobre tus salidas (ruta, entrenamiento, distancia, duración, desnivel), récords, insignias o lugares de la vuelta al mundo, además de aplausos y comentarios. Nunca se incluyen pulso ni potencia. Si desactivas un tipo, sus entradas se borran; si no, a los # días.
+Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Solo si lo activas en Online › Amigos › Novedades, tus amigos confirmados ven entradas sobre tus salidas (ruta, entrenamiento, distancia, duración, desnivel), récords, insignias o lugares de la vuelta al mundo, además de aplausos y comentarios. Nunca se incluyen pulso ni potencia. Si desactivas un tipo, sus entradas se borran; si no, a los # días.
 Wer mitmacht, sieht von den anderen Beteiligten Anzeigenamen, Avatar, die Kilometer für dieses Vorhaben und bei Staffeln die Etappenzeit. Du kannst jederzeit aussteigen, dann werden deine Angaben dort gelöscht. Rechtsgrundlage: Art. # Abs. # lit. b DSGVO.	Quienes participan ven de los demás el nombre visible, el avatar, los kilómetros de este proyecto y, en los relevos, el tiempo de etapa. Puedes salir cuando quieras; entonces se borran tus datos de ahí. Base jurídica: art. #.#.b RGPD.
 Kilometer	Kilómetros
 Zielwert	Valor objetivo
@@ -4664,7 +4664,7 @@ im Hintergrund	en segundo plano
 Abmelden aus der Ferne fehlt in der Datenbank (schema.sql neu ausführen) – das Gerät wurde nur aus der Liste entfernt.	Falta el cierre de sesión remoto en la base de datos (volver a ejecutar schema.sql): el dispositivo solo se quitó de la lista.
 Fahrt-Kanal verbunden	Canal de salida conectado
 Fahrt-Kanal	Canal de salida
-Leg zuerst eine Gruppenfahrt in der Lobby an oder starte eine Fahrt, dann kannst du einladen.	Crea primero una salida en grupo en la sala o empieza una salida; luego puedes invitar.
+Leg zuerst eine Gruppenfahrt unter Online › Mitfahren an oder starte eine Fahrt, dann kannst du einladen.	Crea primero una salida en grupo en Online › Rodar juntos o empieza una salida; luego puedes invitar.
 Einladung konnte nicht gesendet werden	No se pudo enviar la invitación
 Workout der Gruppenfahrt	Entrenamiento de la salida en grupo
 (von #)	(de #)
@@ -4857,7 +4857,6 @@ Angemeldet – du bekommst auf der Startseite einen Hinweis	Apuntado: recibirás
 Diese Strecke gibt es in deiner App nicht (eigene, importierte Strecke des Erstellers)	Esta ruta no existe en tu app (ruta propia e importada del creador)
 Noch keine Teams. Gründe das erste!	Aún no hay equipos. ¡Funda el primero!
 Gründer	Fundador
-Lade Freunde ein: Sie finden dein Team unter Online › Teams. Ein Team hat bis zu # Mitglieder.	Invita a amigos: encontrarán tu equipo en En línea › Equipos. Un equipo tiene hasta # miembros.
 Team gründen	Fundar equipo
 Kürzel (#–# Zeichen)	Sigla (#–# caracteres)
 Gründen	Fundar
@@ -4885,13 +4884,11 @@ Name (bei eigenem Wert)	Nombre (si es un valor propio)
 Noch keine Abschnitte	Aún no hay tramos
 Freunde und Chat fehlen in der Datenbank: Datenbankschema im SQL-Editor erneut ausführen.	Faltan amigos y chat en la base de datos: vuelve a ejecutar el esquema en el editor SQL.
 Gegenseitig bestätigt · Profil und Chat nur unter Freunden	Confirmado por ambos · perfil y chat solo entre amigos
-Am einfachsten: Code weitergeben (Messenger, persönlich). Oder in der Lobby bei „Wer ist online“ auf „➕ Freund“ tippen.	Lo más fácil: pasa el código (mensajería, en persona). O toca «➕ Amigo» en la sala, en «Quién está en línea».
 Die Suche findet nur Spieler, die „In der Suche auffindbar“ eingeschaltet haben.	La búsqueda solo encuentra a jugadores que activaron «Visible en la búsqueda».
 Freunde dürfen meine einzelnen Fahrten sehen	Los amigos pueden ver mis salidas una a una
 Datum, Strecke, Distanz, Dauer, Höhenmeter, Ø Watt. Ohne diese Erlaubnis sehen Freunde nur Level und Summen. Puls, Gewicht und Alter sieht nie jemand.	Fecha, ruta, distancia, duración, desnivel, Ø vatios. Sin este permiso, tus amigos solo ven nivel y totales. Nadie ve nunca pulso, peso ni edad.
 In der Suche auffindbar	Visible en la búsqueda
 Andere angemeldete Spieler finden dich über deinen Namen und sehen dabei Name, Avatar und Level. Standardmäßig an. Ausgeschaltet können dich Freunde trotzdem per Freundescode oder über die Online-Liste anfragen.	Otros jugadores con sesión iniciada te encuentran por tu nombre y ven nombre, avatar y nivel. Activado por defecto. Desactivado, tus amigos pueden seguir solicitándote con el código de amigo o la lista en línea.
-Noch keine Freunde. Suche rechts nach Namen und schicke eine Anfrage – sobald sie angenommen ist, seht ihr eure Profile und könnt chatten.	Aún no tienes amigos. Busca nombres a la derecha y envía una solicitud; en cuanto la acepten, veréis vuestros perfiles y podréis chatear.
 Niemand gefunden. Manche Spieler sind nicht auffindbar.	No se ha encontrado a nadie. Algunos jugadores no son visibles.
 Der alte Code funktioniert dann nicht mehr. Bestehende Freundschaften bleiben.	El código antiguo dejará de funcionar. Las amistades existentes se conservan.
 Schreib # die erste Nachricht – oder ruf mit 📹 an.	Escribe a # el primer mensaje, o llama con 📹.
@@ -4935,7 +4932,7 @@ Freie Fahrt (ohne Workout)	Salida libre (sin entrenamiento)
 Jeder fährt seine nächste Plan-Einheit#	Cada uno hace su próxima sesión del plan#
 Jeder fährt seine nächste Plan-Einheit§	Cada uno hace su próxima sesión del plan§
 Jeder fährt seine nächste Plan-Einheit	Cada uno hace su próxima sesión del plan
-Alle, die beitreten, starten zur gleichen Zeit auf derselben Strecke mit denselben Einstellungen und sehen sich live. Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle. Die Lobby lebt nur, solange du online bist.	Todos los que se unen salen a la vez en la misma ruta con los mismos ajustes y se ven en vivo. Con entrenamiento, todos hacen el mismo, cada uno según su FTP; con «Sesión del plan», cada uno hace su próxima sesión, pero juntos. El anfitrión decide los cambios de hora y tiempo para todos. La sala solo existe mientras estés en línea.
+Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle.	Con entrenamiento, todos hacen el mismo, cada uno según su FTP; con «Sesión del plan», cada uno hace su próxima sesión, pero juntos. El anfitrión decide los cambios de hora y tiempo para todos.
 Gerade keine. Leg eine an, andere sehen sie sofort.	Ninguna por ahora. Crea una, los demás la verán al instante.
 Wer ist online	Quién está en línea
 online (mit dir)	en línea (contigo)
@@ -7538,3 +7535,64 @@ Sonstiges	Otros
 Übersicht mit Profil, Fahrt, Ton und App. Seltenes steht unter „Erweiterte Einstellungen“, oben kannst du alles durchsuchen.	Resumen con perfil, salida, sonido y app. Lo menos usado está en «Ajustes avanzados»; arriba puedes buscar en todo.
 Hier findest du Geräte, Einstellungen, Konto, Spiele und Hilfe.	Aquí encuentras dispositivos, ajustes, cuenta, juegos y ayuda.
 Den Jahresrückblick gibt es jedes Jahr vom #. Dezember bis #. Januar.	El resumen del año está disponible cada año del # de diciembre al # de enero.
+Bild	Imagen
+Fahrer und App	Ciclista y app
+Anordnung	Disposición
+Zusätzliche Anzeigen	Indicadores adicionales
+Leuchtrand	Borde luminoso
+Stil und Leistung	Estilo y rendimiento
+Licht und Schärfe	Luz y nitidez
+Tempo und Fahrer	Velocidad y ciclista
+Kamerafahrten	Movimientos de cámara
+Vollbild und Steuerung	Pantalla completa y control
+An der Strecke	Junto a la ruta
+Nur in freien Fahrten	Solo en salidas libres
+Antrieb und Extras	Impulso y extras
+Im Workout	En el entrenamiento
+Klang	Sonido espacial
+Essen und Trinken	Comida y bebida
+Anordnung, Leuchtrand, Karte	Disposición, borde luminoso, mapa
+Grafikstil, Licht, Landschaft	Estilo gráfico, luz, paisaje
+Kamerafahrten, Zeitlupe, Vollbild	Movimientos de cámara, cámara lenta, pantalla completa
+Automatische Fotos und Straßenbilder	Fotos automáticas y fotos de calle
+Jedes Extra einzeln an oder aus	Cada extra por separado
+Anzahl, Namen, Autos, Wind	Número, nombres, coches, viento
+ERG, Zieltore, Tipps, Erinnerungen	ERG, arcos de meta, consejos, recordatorios
+Schaltbereich, bergab, Mehrfachklicks	Rango de marchas, bajadas, clics múltiples
+Stück, Tempo, Instrumente	Pieza, tempo, instrumentos
+Welche Stimme und was sie ansagt	Qué voz y qué anuncia
+Regler für jedes Geräusch	Un control para cada sonido
+Ruhepuls, Rad, Sitzposition	Pulso en reposo, bici, postura
+Startseite, Fernseher, Straßenbilder	Inicio, TV, fotos de calle
+Demo-Fahrten, Version, Zurücksetzen	Salidas demo, versión, restablecer
+Teams & Ziele	Equipos y metas
+Gruppenfahrten	Salidas en grupo
++ Neue Gruppenfahrt	+ Nueva salida en grupo
+Training, Wetter und Extras	Entrenamiento, tiempo y extras
+Geplante Events	Eventos programados
++ Freunde hinzufügen	+ Añadir amigos
++ Team gründen	+ Fundar un equipo
+Teams	Equipos
+Ansehen	Ver
+# online · # auf der Strecke	# en línea · # en ruta
+Alle starten zur gleichen Zeit auf derselben Strecke. Die Gruppenfahrt bleibt offen, solange du online bist.	Todos salen a la vez en la misma ruta. La salida en grupo sigue abierta mientras estés en línea.
+Noch keine Freunde. Füge unten jemanden hinzu. Sobald die Anfrage angenommen ist, seht ihr eure Profile und könnt chatten.	Aún no tienes amigos. Añade a alguien abajo. Cuando acepte la solicitud, veréis vuestros perfiles y podréis chatear.
+Am einfachsten: Code weitergeben (Messenger, persönlich). Oder unter „Mitfahren“ bei „Wer ist online“ auf „➕ Freund“ tippen.	Lo más fácil: comparte tu código (mensajería, en persona). O pulsa «➕ Amigo» en la lista de quién está en línea.
+Lade Freunde ein: Sie finden dein Team unter Online › Teams & Ziele. Ein Team hat bis zu # Mitglieder.	Invita a amigos: encontrarán tu equipo en Online › Equipos y metas. Un equipo tiene hasta # miembros.
+Alle Teams	Todos los equipos
+Gruppenfahrt angelegt	Salida en grupo creada
+Gruppenfahrt	Salida en grupo
+Freund	Amigo
+fährt §	rueda en §
+# angemeldet	# apuntados
+Startet	Empieza
+Gemeinsam fahren	Rodar juntos
+Etappe #	Etapa #
+Gesamt	General
+Berg	Montaña
+Sprint	Esprint
+Farbe	Color
+Wer seid ihr?	¿Quiénes sois?
+z. B. Kurbelkumpels	p. ej. Los Pedales
+# Runde	# vuelta
+Teilnehmen	Participar

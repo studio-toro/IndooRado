@@ -1659,7 +1659,7 @@ function hud() {
   const el = S.el, R = S.route, f = (v, d = 1) => v.toFixed(d).replace('.', ',');
   const p3 = S.p3.length ? S.p3.slice(-30).reduce((a, b) => a + b, 0) / S.p3.slice(-30).length : 0;
   put('#hPw', el, Math.round(p3)); put('#hWkg', el, f(p3 / profile.kg));
-  const zc = zoneColor(p3 / profile.ftp); $('#hPw', el).style.color = zc; { const es = live.est === 'hr' || live.est === 'cad'; $('#hPw', el).classList.toggle('est', es); if (es && !S.estUsed) { S.estUsed = live.est; flash(live.est === 'hr' ? '≈ Watt werden aus dem Puls geschätzt' : '≈ Watt werden aus der Trittfrequenz geschätzt', 2600); } }
+  const zc = ZONES[S.zoneH?.z ?? 0].c; { const es = live.est === 'hr' || live.est === 'cad'; $('#hPw', el).classList.toggle('est', es); if (es && !S.estUsed) { S.estUsed = live.est; flash(live.est === 'hr' ? '≈ Watt werden aus dem Puls geschätzt' : '≈ Watt werden aus der Trittfrequenz geschätzt', 2600); } }
   const zi = $('#hZone', el); zi.style.width = clamp(p3 / profile.ftp / 1.5 * 100, 0, 100) + '%'; zi.style.background = zc;
   put('#hHr', el, live.heart ?? '--'); put('#hCad', el, live.cadence != null ? Math.round(live.cadence) : '--');
   put('#hSpd', el, f(S.v * 3.6)); put('#hDist', el, f(S.odo / 1000, 1));

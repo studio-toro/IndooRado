@@ -1,4 +1,4 @@
-// Online › Neuigkeiten: Fahrten, Rekorde und Abzeichen von Freunden, mit Applaus und kurzem Kommentar. Geteilt wird nur, was man einschaltet.
+// Online › Freunde, Abschnitt Neuigkeiten: Fahrten, Rekorde und Abzeichen von Freunden, mit Applaus und kurzem Kommentar. Geteilt wird nur, was man einschaltet.
 import { $, esc, toast, fmtDur, fmtNum, fmtDate, dialog } from '../util.js';
 import { avatarSvg } from '../components.js';
 import { profile, saveProfile } from '../state.js';
@@ -12,8 +12,8 @@ let timer = null; export function leave() { clearInterval(timer); }
 const ago = d => { const m = (Date.now() - new Date(d)) / 6e4; return m < 2 ? 'gerade eben' : m < 60 ? `vor ${Math.round(m)} min` : m < 1440 ? `vor ${Math.round(m / 60)} Std.` : m < 10080 ? `vor ${Math.round(m / 1440)} Tg.` : fmtDate(d, { dateStyle: 'medium' }); };
 export async function render(el) {
   leave(); if (!(await gate(el))) return; const sb = await O.client(), F = profile.feedShare || {}, any = SHARE.some(([k]) => F[k]);
-  el.innerHTML = `<section class="pagehead"><h1>📰 Neuigkeiten</h1><span class="small muted">Was deine Freunde fahren</span></section>
-  <details class="card feedset" ${any ? '' : 'open'}><summary><b>Was sollen Freunde von dir sehen?</b> <span class="small muted" id="fsSum"></span></summary><p class="small muted">Standardmäßig teilst du nichts. Nur bestätigte Freunde sehen deine Einträge. Schaltest du etwas aus, werden die Einträge dazu gelöscht.</p>${SHARE.map(([k, l, h]) => `<label class="switch"><input type="checkbox" data-fs="${k}" ${F[k] ? 'checked' : ''}><span></span> <div class="swt">${l}<small class="muted">${h}</small></div></label>`).join('')}</details>
+  el.innerHTML = `<section class="pagehead"><h1>Neuigkeiten</h1><span class="small muted">Was deine Freunde fahren</span></section>
+  <details class="card feedset"><summary><b>Was sollen Freunde von dir sehen?</b> <span class="small muted" id="fsSum"></span></summary><p class="small muted">Standardmäßig teilst du nichts. Nur bestätigte Freunde sehen deine Einträge. Schaltest du etwas aus, werden die Einträge dazu gelöscht.</p>${SHARE.map(([k, l, h]) => `<label class="switch"><input type="checkbox" data-fs="${k}" ${F[k] ? 'checked' : ''}><span></span> <div class="swt">${l}<small class="muted">${h}</small></div></label>`).join('')}</details>
   <div id="fdList" class="feed"><div class="pageload"><div class="spinner"></div></div></div><div class="row center"><button class="btn" id="fdMore" hidden>Ältere anzeigen</button></div>`;
   const summ = () => { $('#fsSum', el).textContent = SHARE.filter(([k]) => profile.feedShare?.[k]).length ? 'Einige Einträge sind geteilt' : 'Du teilst gerade nichts'; }; summ();
   let items = [];

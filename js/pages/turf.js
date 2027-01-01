@@ -1,4 +1,4 @@
-// Online › Gebiete: Team gegen Team. 19 Felder, jede Woche neu, jedes Feld gehört zu einer Strecke.
+// Online › Teams & Ziele, Abschnitt Gebiete: Team gegen Team. 19 Felder, jede Woche neu, jedes Feld gehört zu einer Strecke.
 import { $, esc, fmtNum } from '../util.js';
 import { sel, saveSel } from '../state.js';
 import * as O from '../online/client.js';

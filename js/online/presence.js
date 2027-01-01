@@ -226,7 +226,7 @@ export function uniquePeers() {
 }
 export const sidsOf = uid => [...P.peers.entries()].filter(([, p]) => p.uid === uid && p.verified).map(([k]) => k);
 export async function invite(toSid) {
-  const o = inviteOffer(); if (!o) throw new Error('Leg zuerst eine Gruppenfahrt in der Lobby an oder starte eine Fahrt, dann kannst du einladen.');
+  const o = inviteOffer(); if (!o) throw new Error('Leg zuerst eine Gruppenfahrt unter Online › Mitfahren an oder starte eine Fahrt, dann kannst du einladen.');
   if (!P.ch || P.ch === 'pending' || !P.ready) throw new Error('Keine Verbindung zur Lobby');
   if (Date.now() - (lastInv.get(toSid) || 0) < 20e3) throw new Error('Gerade erst eingeladen, bitte kurz warten');
   lastInv.set(toSid, Date.now());
@@ -273,7 +273,7 @@ setInterval(checkStart, 1000);
 
 // Freund einladen, der gerade nicht online ist (nur per Push)
 export async function invitePush(uid) {
-  const o = inviteOffer(); if (!o) throw new Error('Leg zuerst eine Gruppenfahrt in der Lobby an oder starte eine Fahrt, dann kannst du einladen.');
+  const o = inviteOffer(); if (!o) throw new Error('Leg zuerst eine Gruppenfahrt unter Online › Mitfahren an oder starte eine Fahrt, dann kannst du einladen.');
   if (Date.now() - (lastInv.get('u:' + uid) || 0) < 20e3) throw new Error('Gerade erst eingeladen, bitte kurz warten'); lastInv.set('u:' + uid, Date.now());
   await (await import('../push.js')).pushTo(uid, 'invite', null, { k: o.kind, lobby: o.lobby, title: o.title, route: o.route, routeName: o.routeName });
   return o;

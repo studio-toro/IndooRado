@@ -13,17 +13,17 @@ export async function render(el, params = [], query = '') {
   leave();
   if (!(await gate(el))) return;
   const sb = await O.client(), me = O.online.user.id;
-  el.innerHTML = `<section class="pagehead"><h1>👥 Freunde</h1><span class="small muted">Gegenseitig bestätigt · Profil und Chat nur unter Freunden</span></section>
-  <section class="grid2 frgrid">
-    <div class="card frcard"><h2>Freunde</h2><div id="frList"><div class="pageload"><div class="spinner"></div></div></div></div>
-    <div class="card form"><h2>Freunde finden</h2>
+  el.innerHTML = `<section class="pagehead"><h1>Freunde</h1><span class="small muted">Gegenseitig bestätigt · Profil und Chat nur unter Freunden</span></section>
+  <section class="frgrid">
+    <div class="card frcard"><div id="frList"><div class="pageload"><div class="spinner"></div></div></div></div>
+    <details class="card form frfind"><summary>+ Freunde hinzufügen</summary>
       <div class="frcode"><div><div class="small muted">Dein Freundescode</div><b class="num" id="frMy">…</b></div><span class="row"><button class="btn sm" id="frCopy">📋 Kopieren</button><button class="btn sm ghost" id="frNew" title="Neuen Code erzeugen, der alte wird ungültig">↻</button></span></div>
       <div class="row frcodein"><input class="inp" id="frCode" placeholder="Code eines Freundes, z. B. K7QM-2XPA" maxlength="12" autocomplete="off"><button class="btn pri" id="frCodeGo">Anfragen</button></div>
-      <p class="small muted">Am einfachsten: Code weitergeben (Messenger, persönlich). Oder in der Lobby bei „Wer ist online“ auf „➕ Freund“ tippen.</p>
+      <p class="small muted">Am einfachsten: Code weitergeben (Messenger, persönlich). Oder unter „Mitfahren“ bei „Wer ist online“ auf „➕ Freund“ tippen.</p>
       <h3 class="sub">Nach Namen suchen</h3><input class="inp" id="frQ" type="search" placeholder="Name (mind. 3 Buchstaben)" maxlength="40" autocomplete="off"><div id="frRes" class="frlist"></div>
       <p class="small muted">Die Suche findet nur Spieler, die „In der Suche auffindbar“ eingeschaltet haben.</p>
       <h3 class="sub">Privatsphäre</h3><p class="small muted">Wer dich finden, anrufen und anschreiben darf und ob Freunde deine Fahrten sehen: <a href="#/notify">Einstellungen › Mitteilungen & Privatsphäre</a>.</p>
-    </div>
+    </details>
   </section>`;
   let list = [];
   const row = (f, extra = '') => `<div class="frrow" data-id="${esc(f.id)}">${avatarSvg(f.avatar || {}, 38)}<div class="frn"><b>${esc(f.display_name)}</b>${f.club_tag ? ` <span class="cltag sm">${esc(f.club_tag)}</span>` : ''}<div class="small muted">Level ${f.level}${f.last_seen ? ' · zuletzt ' + fmtDate(f.last_seen) : ''}</div></div>${extra}</div>`;
@@ -32,7 +32,7 @@ export async function render(el, params = [], query = '') {
     if (error) { $('#frList', el).innerHTML = `<p class="muted">${esc(miss(error))}</p>`; return; }
     list = data; const inc = data.filter(f => f.status === 'pending' && f.incoming), out = data.filter(f => f.status === 'pending' && !f.incoming), fr = data.filter(f => f.status === 'accepted'), bl = data.filter(f => f.status === 'blocked');
     $('#frList', el).innerHTML = (inc.length ? `<h3 class="sub">📨 Anfragen an dich</h3><div class="frlist">${inc.map(f => row(f, `<span class="row"><button class="btn sm pri" data-acc="${f.id}">Annehmen</button><button class="btn sm ghost" data-dec="${f.id}">Ablehnen</button></span>`)).join('')}</div>` : '')
-      + (fr.length ? `<div class="frlist">${fr.map(f => row(f, `${f.unread ? `<span class="badge">${f.unread}</span>` : ''}<button class="btn sm" data-open="${f.id}">${f.unread ? '💬 Lesen' : 'Profil & Chat'}</button>`)).join('')}</div>` : '<p class="muted small">Noch keine Freunde. Suche rechts nach Namen und schicke eine Anfrage – sobald sie angenommen ist, seht ihr eure Profile und könnt chatten.</p>')
+      + (fr.length ? `<div class="frlist">${fr.map(f => row(f, `${f.unread ? `<span class="badge">${f.unread}</span>` : ''}<button class="btn sm" data-open="${f.id}">${f.unread ? '💬 Lesen' : 'Profil & Chat'}</button>`)).join('')}</div>` : '<p class="muted small">Noch keine Freunde. Füge unten jemanden hinzu. Sobald die Anfrage angenommen ist, seht ihr eure Profile und könnt chatten.</p>')
       + (out.length ? `<h3 class="sub">⏳ Gesendete Anfragen</h3><div class="frlist">${out.map(f => row(f, `<button class="btn sm ghost" data-del="${f.id}">Zurückziehen</button>`)).join('')}</div>` : '')
       + (bl.length ? `<details class="small"><summary>🚫 Blockiert (${bl.length})</summary><div class="frlist">${bl.map(f => row(f, `<button class="btn sm ghost" data-del="${f.id}">Freigeben</button>`)).join('')}</div></details>` : '');
   };
@@ -59,8 +59,9 @@ export async function render(el, params = [], query = '') {
   const loadCode = async (fresh = false) => { const { data, error } = await sb.rpc('my_friend_code', { p_new: fresh }); $('#frMy', el).textContent = error ? '–' : String(data).replace(/^(.{4})/, '$1-'); if (error) toast(miss(error)); };
   $('#frCode', el).onkeydown = e => { if (e.key === 'Enter') $('#frCodeGo', el).click(); };
   const openId = new URLSearchParams(query || '').get('open');
-  { const I = await import('../invite.js'), box = document.createElement('div'); box.innerHTML = I.inviteCardHtml(); const card = box.firstElementChild; el.querySelector('section.grid2')?.after(card); I.wireInviteCard(card).catch(() => { }); }
-  loadCode(); draw().then(() => { const f = openId && list.find(x => x.id === openId && x.status === 'accepted'); if (f) openFriend(sb, me, f, draw); }); timers.push(setInterval(() => el.isConnected ? draw() : leave(), 30e3));
+  { const I = await import('../invite.js'), box = document.createElement('div'); box.innerHTML = I.inviteCardHtml(); const card = box.firstElementChild; el.querySelector('.frfind')?.append(card); I.wireInviteCard(card).catch(() => { }); }
+  loadCode(); draw().then(() => { const D = el.querySelector('.frfind'); if (D && !list.some(x => x.status === 'accepted')) D.open = true; // ohne Freunde gleich offen
+    const f = openId && list.find(x => x.id === openId && x.status === 'accepted'); if (f) openFriend(sb, me, f, draw); }); timers.push(setInterval(() => el.isConnected ? draw() : leave(), 30e3));
 }
 
 // Profil eines Freundes mit Chat

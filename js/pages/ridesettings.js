@@ -98,85 +98,110 @@ export async function render(el, params = []) {
   </section>
   <a class="advlink" href="#/advanced"><span>⚙️ Mehr Optionen in den erweiterten Einstellungen</span><i>›</i></a>`,
   adv: () => `
-  <section class="grid2">
-    <div class="card form"><h2>Anzeige in der Fahrt</h2>
-      ${RNG('p', 'hudOpacity', 'Deckkraft der Flächen', 0, 1, .05, hudOp, FMT.hudOpacity)}
-      ${SW('p', 'hudSub', 'Zweite Datenzeile', 'Ø Leistung, NP, kJ, kcal und XP unter den Hauptwerten (sonst nur in der Auswertung)', false)}
-      ${SW('p', 'hudClock', 'Uhrzeit anzeigen', 'Kleines Uhr-Widget über Steigung und Höhenmetern')}
-      ${SW('p', 'xpPops', 'XP-Einblendungen', 'Kurze „+XP“-Hinweise, z. B. beim Überholen')}
-      ${SW('p', 'zoneEdge', 'Leuchtrand in Zonenfarbe', 'Bildschirmrand leuchtet in der Farbe deiner Leistungszone')}
-      ${SEL('p', 'zoneEdgeStr', 'Leuchtrand: Stärke', [['soft', 'Dezent'], ['normal', 'Normal'], ['strong', 'Kräftig']], 'normal')}
-      ${SEL('p', 'zoneEdgeFrom', 'Leuchtrand: ab', [['0', 'immer'], ['0.9', 'Zone 4 (Schwelle)'], ['1.05', 'Zone 5 (VO2max)'], ['1.2', 'Zone 6 (anaerob)']], '0')}
-      ${SEL('p', 'mapStyle', 'Karte (Minikarte und große Karte) bei echten Strecken', [['terrain', 'Gelände (gezeichnet, offline)'], ['osm', 'OpenStreetMap'], ['cyclosm', 'Radkarte (CyclOSM)'], ['topo', 'Topografisch (OpenTopoMap)']], 'terrain')}
-      <p class="small muted">Echte Karten gibt es für importierte und geplante Strecken mit echtem Ort (GPX, Strava, Routenplaner). Strecken aus dem Routenplaner können eine eigene Einstellung haben (bei der Strecke änderbar). Nur mit Anmeldung und Einwilligung; die Kacheln kommen von OpenStreetMap-Servern.</p>
+  <section class="advgrp"><h2 class="grph">Bild</h2><div class="advlist">
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">📊</span><h2>Anzeige in der Fahrt</h2><small class="muted">Anordnung, Leuchtrand, Karte</small></div>
+      <h3 class="sub">Anordnung</h3>
       <div class="grid2 tight">
       <label class="f">Vorlage kleine Bildschirme<select class="inp" id="rsPreS"><option value="">– unverändert –</option>${Object.entries(PRESET_NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
       <label class="f">Vorlage große Bildschirme<select class="inp" id="rsPreL"><option value="">– unverändert –</option>${Object.entries(PRESET_NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
       </div>
       <label class="switch"><input type="checkbox" id="rsFit" ${profile.hudLayout?.large?.fit || profile.hudLayout?.small?.fit ? 'checked' : ''}><span></span> <div class="swt">Anzeigen an Fenstergröße anpassen<small class="muted">Werte, Workout und Fahrerliste wachsen und schrumpfen mit dem Fenster, z. B. am großen Fernseher</small></div></label>
       <div class="row"><button class="btn sm ghost danger" id="rsReset">Anordnung zurücksetzen</button></div>
+      ${RNG('p', 'hudOpacity', 'Deckkraft der Flächen', 0, 1, .05, hudOp, FMT.hudOpacity)}
+      <h3 class="sub">Zusätzliche Anzeigen</h3>
+      ${SW('p', 'hudSub', 'Zweite Datenzeile', 'Ø Leistung, NP, kJ, kcal und XP unter den Hauptwerten (sonst nur in der Auswertung)', false)}
+      ${SW('p', 'hudClock', 'Uhrzeit anzeigen', 'Kleines Uhr-Widget über Steigung und Höhenmetern')}
+      ${SW('p', 'xpPops', 'XP-Einblendungen', 'Kurze „+XP“-Hinweise, z. B. beim Überholen')}
+      <h3 class="sub">Leuchtrand</h3>
+      ${SW('p', 'zoneEdge', 'Leuchtrand in Zonenfarbe', 'Bildschirmrand leuchtet in der Farbe deiner Leistungszone')}
+      ${SEL('p', 'zoneEdgeStr', 'Leuchtrand: Stärke', [['soft', 'Dezent'], ['normal', 'Normal'], ['strong', 'Kräftig']], 'normal')}
+      ${SEL('p', 'zoneEdgeFrom', 'Leuchtrand: ab', [['0', 'immer'], ['0.9', 'Zone 4 (Schwelle)'], ['1.05', 'Zone 5 (VO2max)'], ['1.2', 'Zone 6 (anaerob)']], '0')}
+      <h3 class="sub">Karte</h3>
+      ${SEL('p', 'mapStyle', 'Karte (Minikarte und große Karte) bei echten Strecken', [['terrain', 'Gelände (gezeichnet, offline)'], ['osm', 'OpenStreetMap'], ['cyclosm', 'Radkarte (CyclOSM)'], ['topo', 'Topografisch (OpenTopoMap)']], 'terrain')}
+      <p class="small muted">Echte Karten gibt es für importierte und geplante Strecken mit echtem Ort (GPX, Strava, Routenplaner). Strecken aus dem Routenplaner können eine eigene Einstellung haben (bei der Strecke änderbar). Nur mit Anmeldung und Einwilligung; die Kacheln kommen von OpenStreetMap-Servern.</p>
     </div>
-    <div class="card form"><h2>Grafik und Effekte</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🎨</span><h2>Grafik und Effekte</h2><small class="muted">Grafikstil, Licht, Landschaft</small></div>
+      <h3 class="sub">Stil und Leistung</h3>
       ${SEL('p', 'artStyle', 'Grafikstil', Object.entries(STYLE_N), 'none')}
       <p class="small muted" style="margin:-4px 0 10px">Umschalten geht auch mitten in der Fahrt über „Wetter“. Läuft ab Grafik „Niedrig“, kostet dort aber etwas Leistung.</p>
       ${SEL('p', 'fpsCap', 'Bilder pro Sekunde', [['auto', 'Automatisch (etwa 60, im Stand weniger)'], ['30', '30: spart Strom, Gerät bleibt kühler'], ['max', 'So viele wie der Bildschirm zeigt (90/120 Hz)']], 'auto')}
       <p class="small muted">Ruckelt die Fahrt, senkt die App die Auflösung automatisch. Auf schwachen Geräten hilft zusätzlich „Mittel“ oder „Niedrig“.</p>
+      <h3 class="sub">Licht und Schärfe</h3>
       ${SW('p', 'post', 'Kino-Look', 'Leuchtende Lichter (Bloom), weiche Schatten in Ecken und unter Bäumen, eigene Farbstimmung je Strecke, dunklere Bildränder und Tempolinien im Sprint. Nur auf Grafik „Hoch“ und „Ultra“; wirkt ab der nächsten Fahrt.')}
-      ${SW('p', 'living', 'Lebendige Welt', 'Echte Grashalme am Wegrand (ab Grafik „Hoch“), Wolkenschatten, Wind in Bäumen und Gras, Gegenlicht, Laub, Pollen und Staub, jubelnde Zuschauer am Gipfel, glänzende nasse Straße. Auf Grafik „Niedrig“ immer aus.')}
       ${SW('p', 'mirrors', 'Spiegelungen', 'Himmel, Häuser und Bäume spiegeln sich in Seen, Pfützen und nasser Straße. Nur Grafik „Hoch“ und „Ultra“ mit Kino-Look')}
       ${SW('p', 'motionBlur', 'Bewegungsunschärfe', 'Was nah vorbeirauscht, verwischt wie im Film, dein Fahrer bleibt scharf. Nur „Hoch“ und „Ultra“; schaltet sich bei zu wenig Leistung selbst ab')}
       ${SW('p', 'dof', 'Tiefenunschärfe', 'Weicher Hintergrund in Zeitlupe, Wiederholung und Fotomodus. Nur „Hoch“ und „Ultra“')}
+      <h3 class="sub">Landschaft</h3>
+      ${SEL('p', 'seasonMode', 'Jahreszeit der Landschaft', [['auto', 'Automatisch nach dem Datum'], ['spring', 'Frühling mit Blüten'], ['summer', 'Sommer'], ['autumn', 'Herbst mit buntem Laub'], ['winter', 'Winter mit Schnee'], ['off', 'Aus (Strecke wie gebaut)']], 'auto')}
+      ${SW('p', 'living', 'Lebendige Welt', 'Echte Grashalme am Wegrand (ab Grafik „Hoch“), Wolkenschatten, Wind in Bäumen und Gras, Gegenlicht, Laub, Pollen und Staub, jubelnde Zuschauer am Gipfel, glänzende nasse Straße. Auf Grafik „Niedrig“ immer aus.')}
+      ${SW('p', 'nearStuff', 'Belebter Straßenrand', 'Gräser, Blumen, Steine, Zäune oder Schneestangen direkt neben dir machen Tempo sichtbar')}
+      ${SW('p', 'tracks', 'Reifenspuren', 'In Schnee, Sand und Matsch hinterlassen du und deine Mitfahrer Spuren')}
+      <h3 class="sub">Tempo und Fahrer</h3>
       ${SW('p', 'fx', 'Tempo-Effekte', 'Sichtfeld weitet sich bei hohem Tempo, Tempolinien bei schnellen Abfahrten')}
       ${SW('p', 'roughShake', 'Ruckeln auf Kopfsteinpflaster und Schotter', 'Die Kamera rüttelt auf rauem Belag mit, je schneller, desto mehr')}
-      ${SW('p', 'nearStuff', 'Belebter Straßenrand', 'Gräser, Blumen, Steine, Zäune oder Schneestangen direkt neben dir machen Tempo sichtbar')}
-      ${SEL('p', 'seasonMode', 'Jahreszeit der Landschaft', [['auto', 'Automatisch nach dem Datum'], ['spring', 'Frühling mit Blüten'], ['summer', 'Sommer'], ['autumn', 'Herbst mit buntem Laub'], ['winter', 'Winter mit Schnee'], ['off', 'Aus (Strecke wie gebaut)']], 'auto')}
       ${SW('p', 'effort', 'Sichtbare Anstrengung', 'Dein Fahrer schwitzt und atmet schwerer, wird bei Regen und Schotter schmutzig, und bei Kälte siehst du den Atem')}
-      ${SW('p', 'tracks', 'Reifenspuren', 'In Schnee, Sand und Matsch hinterlassen du und deine Mitfahrer Spuren')}
     </div>
-    <div class="card form"><h2>Kamera und Vollbild</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🎥</span><h2>Kamera und Vollbild</h2><small class="muted">Kamerafahrten, Zeitlupe, Vollbild</small></div>
+      <h3 class="sub">Kamerafahrten</h3>
       ${SW('p', 'tvCam', 'TV-Regie-Kamera', 'Die Kamera wechselt ab und zu selbst die Einstellung wie bei einer Übertragung: Hubschrauber, Straßenrand, Kurve, tiefe Abfahrtskamera, Motorrad von vorn. In Workouts seltener und ruhiger')}
       ${SW('p', 'gateCam', 'Kameraschwenk am Zieltor', 'Kurz von vorn auf dich, wenn ein Intervall endet')}
       ${SW('p', 'sprintCam', 'Kameraschwenk beim Sprint', 'Zu Beginn einer Sprintwertung kurz von vorn')}
       ${SEL('p', 'replay', 'Zeitlupen-Wiederholung mit Zielfoto', [['all', 'Nach Sprint und Zieleinlauf'], ['finish', 'Nur im Ziel'], ['off', 'Aus']], 'all')}
       ${SW('p', 'droneCam', 'Drohnenflug im Stand und am Ziel', 'Stehst du länger als ein paar Sekunden, kreist die Kamera langsam um dich und zeigt die Landschaft; beim Losfahren gleitet sie zurück. Auf der 3D-Ansicht kannst du die Kamera außerdem jederzeit mit Finger oder Maus drehen und zoomen')}
-      ${SW('p', 'steerTilt', 'Lenken durch Neigen (Tablet)', 'Gerät nach links oder rechts kippen wechselt die Spur, z. B. in den Windschatten. Am Computer: Pfeiltasten ← →', false)}
+      <h3 class="sub">Vollbild und Steuerung</h3>
       ${SW('p', 'fsOnRide', 'Beim Fahrtstart ins Vollbild', 'Im Browser. Die installierte App bleibt mit der Einstellung darunter ohnehin im Vollbild', false)}
       ${SW('p', 'fsAlways', 'Installierte App immer im Vollbild', 'Handy und Tablet: Vollbild beim ersten Antippen nach dem Öffnen. Der Browser zeigt dabei jedes Mal seinen Hinweis zum Beenden', false)}
       ${isPWA() && !appFullscreen() && matchMedia('(pointer: coarse)').matches ? `<p class="small muted" style="margin:-4px 0 10px">Deine installierte App läuft im Fenstermodus. Für Vollbild ohne Browser-Hinweis: App vom Startbildschirm entfernen und über den Browser neu installieren – dann öffnet sie das System direkt im Vollbild.</p>` : ''}
+      ${SW('p', 'steerTilt', 'Lenken durch Neigen (Tablet)', 'Gerät nach links oder rechts kippen wechselt die Spur, z. B. in den Windschatten. Am Computer: Pfeiltasten ← →', false)}
     </div>
-    <div class="card form"><h2>Spielwelt im Einzelnen</h2>
-      ${SW('p', 'flow', 'Flow-Leiste', 'Gleichmäßiges Treten lädt sie in etwa anderthalb Minuten auf. Ist sie voll, leuchten Welt und Musik auf und es gibt Bonus-XP')}
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">📷</span><h2>Fotos</h2><small class="muted">Automatische Fotos und Straßenbilder</small></div>
+      ${RNG('p', 'shotEvery', 'Foto alle', 3, 60, 1, profile.shotEvery, FMT.shotEvery)}
+      ${SW('p', 'streetImgs', 'Echte Straßenbilder bei echten Strecken', 'Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel in den erweiterten Einstellungen')}
+    </div>
+  </div></section>
+  <section class="advgrp"><h2 class="grph">Spielwelt</h2><div class="advlist">
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🎮</span><h2>Spielwelt im Einzelnen</h2><small class="muted">Jedes Extra einzeln an oder aus</small></div>
+      <h3 class="sub">An der Strecke</h3>
+      ${SW('p', 'setPieces', 'Strecken-Höhepunkte', 'An festen Stellen jeder Strecke passiert etwas: Zug, Herde, Lawine, Vulkan, Schiff, Ballone, Rakete … und am Gipfel oder nach dem Tunnel schwenkt die Kamera kurz über die Aussicht')}
+      ${SW('p', 'events', 'Zufallsereignisse', 'Jede Fahrt etwas anderes am Straßenrand, von der Hochzeit bis zur UFO-Landung')}
+      ${SW('p', 'village', 'Mein Dorf', 'Kurz nach dem Start steht dein eigenes Dorf an der Strecke und wächst mit deinen Kilometern vom Lagerfeuer bis zum Schloss')}
+      ${SW('p', 'safari', 'Foto-Safari', 'Seltene Tiere tauchen neben der Straße auf. Tippe auf die Kamera (Taste F), je näher, desto mehr Sterne. Das Sammelalbum steht unter Fortschritt')}
+      ${SW('p', 'photoSpots', 'Fotospots', 'Kamera-Symbole an schönen Stellen: beim Durchfahren entsteht automatisch ein Foto fürs Album (Fortschritt → Fotoalbum, nur auf diesem Gerät)')}
+      <h3 class="sub">Nur in freien Fahrten</h3>
       ${SW('p', 'actionScenes', 'Actionszenen', 'Lawine, Riesenkugel oder T-Rex verfolgen dich, und deine Watt entscheiden, ob du entkommst. Nur in freien Fahrten, nie im Workout. Mit Smart-Trainer steigt das Ziel dabei kurz um etwa 7 %')}
       ${SW('p', 'portals', 'Portale', 'In freien Fahrten öffnet sich ab und zu ein Tor in eine andere Welt, etwa von den Alpen ins Weltall. Strecke, Höhe und Wertung bleiben gleich')}
-      ${SW('p', 'events', 'Zufallsereignisse', 'Jede Fahrt etwas anderes am Straßenrand, von der Hochzeit bis zur UFO-Landung')}
-      ${SW('p', 'safari', 'Foto-Safari', 'Seltene Tiere tauchen neben der Straße auf. Tippe auf die Kamera (Taste F), je näher, desto mehr Sterne. Das Sammelalbum steht unter Fortschritt')}
-      ${SW('p', 'village', 'Mein Dorf', 'Kurz nach dem Start steht dein eigenes Dorf an der Strecke und wächst mit deinen Kilometern vom Lagerfeuer bis zum Schloss')}
-      ${SW('p', 'setPieces', 'Strecken-Höhepunkte', 'An festen Stellen jeder Strecke passiert etwas: Zug, Herde, Lawine, Vulkan, Schiff, Ballone, Rakete … und am Gipfel oder nach dem Tunnel schwenkt die Kamera kurz über die Aussicht')}
       ${SW('p', 'forks', 'Abzweige mit Wahl', 'Nur bei freien Fahrten: An Gabelungen wählst du zwischen Hauptstraße und kurvigem Panoramaweg mit Holzbrücke. Gleiches Höhenprofil, Wertung bleibt gleich')}
       ${SW('p', 'funMode', 'Fun-Modus', 'Nur bei freien Fahrten: Boost-Ringe, Sprungrampen mit Zeitlupen-Kamera, eine Gänse-Eskorte und Wortspiel-Schilder am Rand. Rein optisch, Tempo und Wertung bleiben gleich')}
-      ${SW('p', 'photoSpots', 'Fotospots', 'Kamera-Symbole an schönen Stellen: beim Durchfahren entsteht automatisch ein Foto fürs Album (Fortschritt → Fotoalbum, nur auf diesem Gerät)')}
-      ${SW('p', 'chase', 'Verfolgungsjagd in harten Intervallen', 'Ab Schwelle aufwärts jagt dich etwas Passendes zur Strecke (T-Rex, Lavawelle, Piratenschiff, Felsbrocken …). Hältst du dein Ziel, entkommst du (+15 XP), sonst holt es auf. Gilt auch, wenn Spiel-Extras im Workout aus sind')}
+      <h3 class="sub">Antrieb und Extras</h3>
+      ${SW('p', 'flow', 'Flow-Leiste', 'Gleichmäßiges Treten lädt sie in etwa anderthalb Minuten auf. Ist sie voll, leuchten Welt und Musik auf und es gibt Bonus-XP')}
+      ${SW('p', 'motiv', '🚀 Motivations-Rückenwind', 'Dein Avatar ist etwa 4 % schneller und kommt etwas weiter als in echt – fühlt sich einfach besser an. Nicht bei Gruppenfahrten und echten Mitspielern.')}
       ${SW('p', 'powerups', 'Power-ups auf der Strecke', 'Alle 2,5 km einsammeln, mit U oder Antippen einsetzen: Feder, Aero, Windschatten-Magnet')}
       ${SW('p', 'partyItems', '🎁 Party-Items gegen Mitspieler', 'Erweiterung für Spaß-Rennen: Geschenkboxen mit Bananenschale, Gewitterwolke, Zielreifen, Schutzschild und Rückenwind. Wirkt nur bei echten Mitspielern, die Party-Items auch eingeschaltet haben – nie bei Workouts.', false)}
-      ${SW('p', 'motiv', '🚀 Motivations-Rückenwind', 'Dein Avatar ist etwa 4 % schneller und kommt etwas weiter als in echt – fühlt sich einfach besser an. Nicht bei Gruppenfahrten und echten Mitspielern.')}
+      <h3 class="sub">Im Workout</h3>
+      ${SW('p', 'chase', 'Verfolgungsjagd in harten Intervallen', 'Ab Schwelle aufwärts jagt dich etwas Passendes zur Strecke (T-Rex, Lavawelle, Piratenschiff, Felsbrocken …). Hältst du dein Ziel, entkommst du (+15 XP), sonst holt es auf. Gilt auch, wenn Spiel-Extras im Workout aus sind')}
       ${SW('p', 'gameInWorkouts', 'Spiel-Extras auch bei Workouts', 'Aus (Standard): Bei Workouts gibt es keine Power-ups und Werkstatt-Teile, damit Tempo, Strecke und Strava-Daten echt bleiben. An: alles wie bei freien Fahrten.', false)}
     </div>
-    <div class="card form"><h2>Mitfahrer, Verkehr und Wind</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">👥</span><h2>Mitfahrer, Verkehr und Wind</h2><small class="muted">Anzahl, Namen, Autos, Wind</small></div>
       ${SEL('p', 'npcCount', 'Anzahl', [['auto', 'Automatisch (nach Grafikqualität)'], [4, '4'], [8, '8'], [12, '12'], [16, '16'], [20, '20 (braucht ein starkes Gerät)']], 'auto')}
       ${SW('p', 'npcNames', 'Namen über den Fahrern')}
       ${SW('p', 'traffic', 'Autos und Lkw auf Straßen', 'Überholen ab und zu, manchmal ziemlich knapp. Nur auf asphaltierten Strecken.', false)}
       ${SW('p', 'windPhys', 'Wind auf der Strecke', 'Gegen- und Rückenwind mit Böen, je Fahrt neu. Windschatten wird wichtiger. Nicht bei Workouts (außer Spiel-Extras an) und nicht in Gruppenfahrten.', false)}
     </div>
-    <div class="card form"><h2>Workouts und Hinweise</h2>
+  </div></section>
+  <section class="advgrp"><h2 class="grph">Training</h2><div class="advlist">
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🏋️</span><h2>Workouts und Hinweise</h2><small class="muted">ERG, Zieltore, Tipps, Erinnerungen</small></div>
+      <h3 class="sub">Im Workout</h3>
       ${SW('p', 'ergSoft', 'Sanfter ERG-Einstieg', 'Große Wattsprünge über 5 Sekunden hochfahren')}
       ${SW('p', 'gates', 'Zieltore am Intervallende')}
       ${SW('p', 'tips', 'Trainer-Tipps zu Kadenz und Fahrweise')}
       ${SW('p', 'cheers', 'Motivierende Sprüche im Workout', 'Etwa alle 2–4 Minuten ein Spruch passend zum Intervall, angezeigt und gesprochen')}
+      <h3 class="sub">Essen und Trinken</h3>
       ${SW('p', 'fuelTips', 'Bei langen Fahrten an Kohlenhydrate erinnern', 'Ab 45 Minuten alle 25 Minuten, mit Mengen je nach Härte')}
       ${RNG('p', 'drinkEvery', 'Erinnerung alle', 5, 40, 5, profile.drinkEvery ?? 15, FMT.drinkEvery)}
+      <h3 class="sub">Live-Ansicht</h3>
       ${SW('p', 'liveShare', 'Live-Fahrt an die Companion-Ansicht senden', 'Über den NAS-Ordner alle 5 Sekunden, so siehst du die Fahrt auf dem Handy')}
     </div>
-    <div class="card form"><h2>Gänge und Lenkertasten</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">⚙️</span><h2>Gänge und Lenkertasten</h2><small class="muted">Schaltbereich, bergab, Mehrfachklicks</small></div>
       ${SEL('p', 'gearRange', 'Schaltbereich der virtuellen Gänge', Object.entries(GEAR_RANGES).map(([k, r]) => [k, r.l]), 'strong')}
       ${SEL('p', 'gearDownhill', 'Treten bergab', [['real', 'Wie draußen (bergab kaum Widerstand)'], ['-2', 'Leichter Widerstand bergab'], ['-1', 'Spürbarer Widerstand bergab'], ['0', 'Bergab wie in der Ebene']], '-1')}
       ${SW('p', 'tripleSkip', 'Mehrfachklicks für Zusatzfunktionen', 'Zwei-, drei- oder viermal schnell Plus bzw. Minus löst die unten gewählte Aktion aus. Aus: jeder Klick schaltet sofort.')}
@@ -185,12 +210,10 @@ export async function render(el, params = []) {
       ${[2, 3, 4].map(n => SEL('p', 'clickUp' + n, n + '× Plus', CLICK_ACTS, n === 3 ? 'next' : 'shift') + SEL('p', 'clickDn' + n, n + '× Minus', CLICK_ACTS, n === 3 ? 'restart' : 'shift')).join('')}
       </div>
     </div>
-    <div class="card form"><h2>Fotos</h2>
-      ${RNG('p', 'shotEvery', 'Foto alle', 3, 60, 1, profile.shotEvery, FMT.shotEvery)}
-      ${SW('p', 'streetImgs', 'Echte Straßenbilder bei echten Strecken', 'Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel in den erweiterten Einstellungen')}
-    </div>
-    <div class="card form"><h2>Musik und Raumklang</h2>
-      ${SW('p', 'sound3d', 'Raumklang', 'Tiere, Zuschauer und Autos klingen aus ihrer Richtung, Tunnel hallen. Am besten mit Kopfhörern')}
+  </div></section>
+  <section class="advgrp"><h2 class="grph">Ton</h2><div class="advlist">
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🎵</span><h2>Musik und Raumklang</h2><small class="muted">Stück, Tempo, Instrumente</small></div>
+      <h3 class="sub">Musik</h3>
       ${SEL('p', 'musicFollow', 'Musik wird intensiver mit …', [['power', 'der Leistung (Anteil an der FTP)'], ['hr', 'dem Puls (zwischen Ruhe- und Maximalpuls)']], 'power')}
       ${SEL('p', 'musicTrack', 'Stück', [['auto', 'Automatisch wechseln (alle 32 Takte)'], ['0', 'Stück 1'], ['1', 'Stück 2'], ['2', 'Stück 3 (falls vorhanden)']], 'auto')}
       ${SEL('p', 'musicTempo', 'Tempo', [['style', 'Wie der Stil vorgibt'], ['cadence', 'Im Takt meiner Trittfrequenz'], ['fixed', 'Festes Tempo (Regler unten)']], 'style')}
@@ -199,15 +222,17 @@ export async function render(el, params = []) {
       ${SW('p', 'musicDrums', 'Schlagzeug', 'Aus = nur Flächen und Bass')}
       ${SW('p', 'musicLead', 'Melodie und Arpeggios')}
       <p class="small muted">Die erzeugte Musik passt sich deiner Intensität an: Bei harten Intervallen kommen Hi-Hats und Arpeggios dazu, in Pausen wird sie leiser. „Eigene Musikdateien“ spielt deine Dateien in zufälliger Reihenfolge, sie bleiben nur in diesem Browser.</p>
+      <h3 class="sub">Klang</h3>
+      ${SW('p', 'sound3d', 'Raumklang', 'Tiere, Zuschauer und Autos klingen aus ihrer Richtung, Tunnel hallen. Am besten mit Kopfhörern')}
     </div>
-    <div class="card form"><h2>Stimme</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🗣️</span><h2>Stimme</h2><small class="muted">Welche Stimme und was sie ansagt</small></div>
     ${voiceAvailable ? `
       <label class="f">Stimme<select class="inp" id="rsVoice"><option value="">Standard</option></select></label>
       ${RNG('p', 'voiceRate', 'Sprechtempo', .7, 1.5, .05, profile.voiceRate ?? 1.05, FMT.voiceRate)}
       <div class="vtopics">${Object.entries(VOICE_TOPICS).map(([k, l]) => `<label class="chk"><input type="checkbox" data-vt="${k}" ${(profile.voiceWhat?.[k] ?? true) ? 'checked' : ''}> ${l}</label>`).join('')}</div>
     ` : '<p class="muted">Dieser Browser hat keine Sprachausgabe.</p>'}
     </div>
-    <div class="card form"><h2>Einzelne Geräusche</h2>
+    <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">🔉</span><h2>Einzelne Geräusche</h2><small class="muted">Regler für jedes Geräusch</small></div>
       <p class="small muted">Jeder Regler wirkt zusätzlich zur Gesamtlautstärke und zum Regler „Umgebung“ bzw. „Effekte“. 0 schaltet das Geräusch ganz ab. ▶ spielt es zur Probe.</p>
       <div class="sndgrid">
       <div><h3 class="sub">Umgebung und Fahrgeräusche</h3>${SOUNDS.amb.map(([k, l]) => sndRow(k, l)).join('')}</div>
@@ -215,7 +240,7 @@ export async function render(el, params = []) {
       </div>
       <div class="row"><button class="btn sm ghost" id="rsSndReset">Alle Einzelregler auf 100 %</button><button class="btn sm" id="rsSnd">Probehören</button></div>
     </div>
-  </section>`,
+  </div></section>`,
   };
   el.innerHTML = `<section class="pagehead"><h1>${T[sec]}</h1>${sec === 'view' ? '<span class="row"><a class="btn sm pri" href="#/ride">Fahrt starten</a></span>' : ''}</section>${D[sec]}` + html[sec]();
   const Q = id => $(id, el) || {}; // Elemente gibt es nur im jeweiligen Abschnitt
@@ -225,7 +250,9 @@ export async function render(el, params = []) {
     const wo = !!sel.workoutId, skip = [...NEXT_RIDE, 'camView', ...(wo ? ['gearDiff', 'simDiff'] : ['countdown', 'zoneHints', sel.mode === 'sim' ? 'gearDiff' : 'simDiff', ...(['gear', 'sim'].includes(sel.mode) ? [] : ['gearDiff'])])];
     for (const i of [...el.querySelectorAll(skip.map(k => `[data-k="${k}"]`).join()), ...el.querySelectorAll('#quality, #rsPreS, #rsPreL')]) { const l = i.closest('label'), n = l?.nextElementSibling; if (n?.matches('p.small.muted')) n.remove(); l?.remove(); }
     for (const g of el.querySelectorAll('.grid2.tight')) if (!g.children.length) g.remove();
+    for (const h of el.querySelectorAll('.card > h3.sub')) if (!h.nextElementSibling || h.nextElementSibling.matches('h3')) h.remove();
     for (const c of el.querySelectorAll('.card.form')) if (!c.querySelector('input,select,button')) c.remove();
+    for (const g of el.querySelectorAll('.advgrp')) if (!g.querySelector('.card')) g.remove();
     if (sec === 'view') el.insertAdjacentHTML('beforeend', '<div class="row rsdo"><button class="btn sm" data-do="tLayout">Anzeige anordnen</button><button class="btn sm ghost" data-do="tTour">Einführung</button><button class="btn sm ghost rskeys" data-do="tKeys">Tastenkürzel</button></div>');
   }
   const on = (q, ev, fn) => { const x = $(q, el); if (x) x[ev] = fn; };

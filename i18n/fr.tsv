@@ -4140,7 +4140,7 @@ unter Fortschritt, als Bilder zum Teilen.	sous Progression, en images à partage
 (Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Paramètres › Avatar) grandit avec vos kilomètres. Saisons, effort, traces de pneus et ralenti se règlent sous Sortie et son.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	Lors d'une inscription à un événement, nous enregistrons que tu es inscrit (les autres ne voient que le nombre d'inscriptions). Pour la bataille des territoires, les kilomètres de ton équipe par parcours sont enregistrés chaque semaine (seul le total de l'équipe est public) ; les entrées individuelles sont supprimées après # jours, les totaux d'équipe après # semaines. Dans une équipe, les autres membres voient ton nom affiché (« Membre privé » si ton profil est privé), ton niveau et tes kilomètres des # derniers jours.
 Neuigkeiten (freiwillig)	Actualités (facultatif)
-Nur wenn du es unter Online › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Seulement si tu l'actives sous En ligne › Actualités, tes amis confirmés voient des publications sur tes sorties (parcours, séance, distance, durée, dénivelé), records, badges ou lieux du tour du monde, ainsi que les applaudissements et commentaires. Le pouls et la puissance n'y figurent jamais. Si tu désactives un type, ses publications sont supprimées, sinon après # jours.
+Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Seulement si tu l'actives sous En ligne › Amis › Actualités, tes amis confirmés voient des publications sur tes sorties (parcours, séance, distance, durée, dénivelé), records, badges ou lieux du tour du monde, ainsi que les applaudissements et commentaires. Le pouls et la puissance n'y figurent jamais. Si tu désactives un type, ses publications sont supprimées, sinon après # jours.
 Wer mitmacht, sieht von den anderen Beteiligten Anzeigenamen, Avatar, die Kilometer für dieses Vorhaben und bei Staffeln die Etappenzeit. Du kannst jederzeit aussteigen, dann werden deine Angaben dort gelöscht. Rechtsgrundlage: Art. # Abs. # lit. b DSGVO.	Les participants voient des autres le nom affiché, l'avatar, les kilomètres pour ce projet et, pour les relais, le temps d'étape. Tu peux quitter à tout moment ; tes données y sont alors supprimées. Base juridique : art. #, par. #, point b RGPD.
 Kilometer	Kilomètres
 Zielwert	Valeur cible
@@ -4634,7 +4634,7 @@ im Hintergrund	en arrière-plan
 Abmelden aus der Ferne fehlt in der Datenbank (schema.sql neu ausführen) – das Gerät wurde nur aus der Liste entfernt.	La déconnexion à distance manque dans la base de données (relancer schema.sql) – l’appareil a seulement été retiré de la liste.
 Fahrt-Kanal verbunden	Canal de sortie connecté
 Fahrt-Kanal	Canal de sortie
-Leg zuerst eine Gruppenfahrt in der Lobby an oder starte eine Fahrt, dann kannst du einladen.	Crée d’abord une sortie de groupe dans le salon ou démarre une sortie, puis tu pourras inviter.
+Leg zuerst eine Gruppenfahrt unter Online › Mitfahren an oder starte eine Fahrt, dann kannst du einladen.	Crée d’abord une sortie de groupe sous En ligne › Rouler ensemble ou démarre une sortie, puis tu pourras inviter.
 Einladung konnte nicht gesendet werden	L’invitation n’a pas pu être envoyée
 Workout der Gruppenfahrt	Séance de la sortie de groupe
 (von #)	(de #)
@@ -4818,7 +4818,6 @@ Angemeldet – du bekommst auf der Startseite einen Hinweis	Inscrit – tu recev
 Diese Strecke gibt es in deiner App nicht (eigene, importierte Strecke des Erstellers)	Ce parcours n’existe pas dans ton app (parcours importé par son créateur)
 Noch keine Teams. Gründe das erste!	Pas encore d’équipes. Fonde la première !
 Gründer	Fondateur
-Lade Freunde ein: Sie finden dein Team unter Online › Teams. Ein Team hat bis zu # Mitglieder.	Invite des amis : ils trouvent ton équipe sous En ligne › Équipes. Une équipe compte jusqu’à # membres.
 Team gründen	Fonder une équipe
 Kürzel (#–# Zeichen)	Sigle (#–# caractères)
 Gründen	Fonder
@@ -4845,13 +4844,11 @@ Name (bei eigenem Wert)	Nom (pour une valeur personnalisée)
 Noch keine Abschnitte	Pas encore de sections
 Freunde und Chat fehlen in der Datenbank: Datenbankschema im SQL-Editor erneut ausführen.	Les amis et le chat manquent dans la base de données : relancer le schéma dans l’éditeur SQL.
 Gegenseitig bestätigt · Profil und Chat nur unter Freunden	Confirmé des deux côtés · Profil et chat uniquement entre amis
-Am einfachsten: Code weitergeben (Messenger, persönlich). Oder in der Lobby bei „Wer ist online“ auf „➕ Freund“ tippen.	Le plus simple : transmets ton code (messagerie, en personne). Ou touche « ➕ Ami » dans le salon sous « Qui est en ligne ».
 Die Suche findet nur Spieler, die „In der Suche auffindbar“ eingeschaltet haben.	La recherche ne trouve que les joueurs ayant activé « Trouvable dans la recherche ».
 Freunde dürfen meine einzelnen Fahrten sehen	Mes amis peuvent voir mes sorties individuelles
 Datum, Strecke, Distanz, Dauer, Höhenmeter, Ø Watt. Ohne diese Erlaubnis sehen Freunde nur Level und Summen. Puls, Gewicht und Alter sieht nie jemand.	Date, parcours, distance, durée, dénivelé, watts moyens. Sans cet accord, tes amis ne voient que le niveau et les totaux. Personne ne voit jamais ta fréquence cardiaque, ton poids ni ton âge.
 In der Suche auffindbar	Trouvable dans la recherche
 Andere angemeldete Spieler finden dich über deinen Namen und sehen dabei Name, Avatar und Level. Standardmäßig an. Ausgeschaltet können dich Freunde trotzdem per Freundescode oder über die Online-Liste anfragen.	D’autres joueurs connectés te trouvent par ton nom et voient alors nom, avatar et niveau. Activé par défaut. Désactivé, tes amis peuvent toujours t’ajouter par code ami ou via la liste en ligne.
-Noch keine Freunde. Suche rechts nach Namen und schicke eine Anfrage – sobald sie angenommen ist, seht ihr eure Profile und könnt chatten.	Pas encore d’amis. Cherche un nom à droite et envoie une demande – dès qu’elle est acceptée, vous voyez vos profils et pouvez discuter.
 Niemand gefunden. Manche Spieler sind nicht auffindbar.	Personne trouvé. Certains joueurs ne sont pas trouvables.
 Der alte Code funktioniert dann nicht mehr. Bestehende Freundschaften bleiben.	L’ancien code ne fonctionnera plus. Les amitiés existantes restent.
 Schreib # die erste Nachricht – oder ruf mit 📹 an.	Écris à # le premier message – ou appelle avec 📹.
@@ -4887,7 +4884,7 @@ Erneut prüfen	Vérifier à nouveau
 Rennen (Start an der Linie, Ergebnisliste)	Course (départ sur la ligne, liste des résultats)
 Freie Fahrt (ohne Workout)	Sortie libre (sans séance)
 Jeder fährt seine nächste Plan-Einheit#	Chacun fait la prochaine séance de son plan#
-Alle, die beitreten, starten zur gleichen Zeit auf derselben Strecke mit denselben Einstellungen und sehen sich live. Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle. Die Lobby lebt nur, solange du online bist.	Tous ceux qui rejoignent démarrent en même temps sur le même parcours avec les mêmes réglages et se voient en direct. Avec une séance, tous font le même entraînement selon leur propre FTP ; avec « Séance du plan », chacun fait sa prochaine séance, mais ensemble. L’hôte choisit l’heure du jour et la météo pour tous. Le salon n’existe que tant que tu es en ligne.
+Mit Workout fahren alle dasselbe Training, jeweils nach der eigenen FTP; mit „Plan-Einheit“ fährt jeder seine eigene nächste Einheit, aber gemeinsam. Tageszeit- und Wetterwechsel bestimmt der Gastgeber für alle.	Avec une séance, tous font le même entraînement selon leur propre FTP ; avec « Séance du plan », chacun fait sa prochaine séance, mais ensemble. L’hôte choisit l’heure du jour et la météo pour tous.
 Gerade keine. Leg eine an, andere sehen sie sofort.	Aucune pour l’instant. Crée-en une, les autres la voient aussitôt.
 Wer ist online	Qui est en ligne
 online (mit dir)	en ligne (avec toi)
@@ -7527,3 +7524,64 @@ Sonstiges	Divers
 Übersicht mit Profil, Fahrt, Ton und App. Seltenes steht unter „Erweiterte Einstellungen“, oben kannst du alles durchsuchen.	Aperçu avec profil, sortie, son et app. Le moins courant est sous « Réglages avancés » ; la recherche est en haut.
 Hier findest du Geräte, Einstellungen, Konto, Spiele und Hilfe.	Ici tu trouves appareils, réglages, compte, jeux et aide.
 Den Jahresrückblick gibt es jedes Jahr vom #. Dezember bis #. Januar.	La rétrospective est disponible chaque année du # décembre au # janvier.
+Bild	Image
+Fahrer und App	Cycliste et app
+Anordnung	Disposition
+Zusätzliche Anzeigen	Affichages supplémentaires
+Leuchtrand	Bord lumineux
+Stil und Leistung	Style et performances
+Licht und Schärfe	Lumière et netteté
+Tempo und Fahrer	Vitesse et cycliste
+Kamerafahrten	Mouvements de caméra
+Vollbild und Steuerung	Plein écran et commandes
+An der Strecke	Le long du parcours
+Nur in freien Fahrten	Seulement en sortie libre
+Antrieb und Extras	Élan et extras
+Im Workout	Pendant la séance
+Klang	Rendu sonore
+Essen und Trinken	Manger et boire
+Anordnung, Leuchtrand, Karte	Disposition, bord lumineux, carte
+Grafikstil, Licht, Landschaft	Style graphique, lumière, paysage
+Kamerafahrten, Zeitlupe, Vollbild	Mouvements de caméra, ralenti, plein écran
+Automatische Fotos und Straßenbilder	Photos automatiques et photos de rue
+Jedes Extra einzeln an oder aus	Chaque extra activable séparément
+Anzahl, Namen, Autos, Wind	Nombre, noms, voitures, vent
+ERG, Zieltore, Tipps, Erinnerungen	ERG, portiques, conseils, rappels
+Schaltbereich, bergab, Mehrfachklicks	Plage de vitesses, descente, clics multiples
+Stück, Tempo, Instrumente	Morceau, tempo, instruments
+Welche Stimme und was sie ansagt	Quelle voix et ce qu’elle annonce
+Regler für jedes Geräusch	Un curseur pour chaque son
+Ruhepuls, Rad, Sitzposition	FC de repos, vélo, position
+Startseite, Fernseher, Straßenbilder	Accueil, TV, photos de rue
+Demo-Fahrten, Version, Zurücksetzen	Sorties démo, version, réinitialisation
+Teams & Ziele	Équipes et objectifs
+Gruppenfahrten	Sorties de groupe
++ Neue Gruppenfahrt	+ Nouvelle sortie de groupe
+Training, Wetter und Extras	Séance, météo et extras
+Geplante Events	Événements prévus
++ Freunde hinzufügen	+ Ajouter des amis
++ Team gründen	+ Créer une équipe
+Teams	Équipes
+Ansehen	Voir
+# online · # auf der Strecke	# en ligne · # sur la route
+Alle starten zur gleichen Zeit auf derselben Strecke. Die Gruppenfahrt bleibt offen, solange du online bist.	Tous démarrent en même temps sur le même parcours. La sortie de groupe reste ouverte tant que tu es en ligne.
+Noch keine Freunde. Füge unten jemanden hinzu. Sobald die Anfrage angenommen ist, seht ihr eure Profile und könnt chatten.	Pas encore d’amis. Ajoute quelqu’un ci-dessous. Une fois la demande acceptée, vous voyez vos profils et pouvez discuter.
+Am einfachsten: Code weitergeben (Messenger, persönlich). Oder unter „Mitfahren“ bei „Wer ist online“ auf „➕ Freund“ tippen.	Le plus simple : partage ton code (messagerie, en personne). Ou touche « ➕ Ami » dans la liste des personnes en ligne.
+Lade Freunde ein: Sie finden dein Team unter Online › Teams & Ziele. Ein Team hat bis zu # Mitglieder.	Invite des amis : ils trouvent ton équipe sous En ligne › Équipes et objectifs. Une équipe compte jusqu’à # membres.
+Alle Teams	Toutes les équipes
+Gruppenfahrt angelegt	Sortie de groupe créée
+Gruppenfahrt	Sortie de groupe
+Freund	Ami
+fährt §	roule sur §
+# angemeldet	# inscrits
+Startet	Départ
+Gemeinsam fahren	Rouler ensemble
+Etappe #	Étape #
+Gesamt	Général
+Berg	Montagne
+Sprint	Sprint
+Farbe	Couleur
+Wer seid ihr?	Qui êtes-vous ?
+z. B. Kurbelkumpels	p. ex. Les Pédaleurs
+# Runde	# tour
+Teilnehmen	Participer
