@@ -1,11 +1,21 @@
 // IndooRado Online: Abgleich läuft über js/sync.js (gleiches Verfahren wie NAS/Cloud, Speicherort = privater Supabase-Ordner).
 // Hier: Fahrt-Zusammenfassungen für Bestenlisten, Ankündigungen, Online-Daten und Konto löschen.
 import { db, kv } from '../db.js';
-import { online, client, access } from './client.js';
+import { online, client, access, updateProfile } from './client.js';
+import { levelOf } from '../state.js';
 import { PREF_DEFAULT } from '../sync.js';
 
 export const prefs = async () => ({ ...PREF_DEFAULT, ...(await kv.get('onlinePrefs', {})) });
 export async function setPrefs(p) { await kv.set('onlinePrefs', { ...(await prefs()), ...p }); }
+
+// Level im Online-Profil aktuell halten (Freunde, Chat, Teams und Rangliste lesen es dort). Nur nach oben: Ein neues Gerät,
+// dessen Fortschritt noch nicht geladen ist, darf das richtige Level nicht mit 1 überschreiben.
+let lvBusy = false;
+export async function syncLevel() {
+  const P = online.profile; if (lvBusy || !online.user || !online.profileFresh || P?.id !== online.user.id || !access().ok) return false;
+  const lv = levelOf((await kv.get('progress', {})).xp || 0).lv; if (lv <= (P.level || 1)) return false;
+  lvBusy = true; try { await updateProfile({ level: lv }); return true; } finally { lvBusy = false; }
+}
 
 // Zusammenfassungen für Bestenliste und Statistik. Ohne Freigabe werden vorhandene Zeilen entfernt.
 export async function pushRides() {

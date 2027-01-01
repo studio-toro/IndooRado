@@ -1,4 +1,4 @@
-// Spiele-Fortschritt: XP und Level, Münzbank, Tagesserie, tägliche Missionen, Sterne je Spiel, Abzeichen.
+// Spiele-Fortschritt: eigene XP und Spielrang (unabhängig vom Level der App), Münzbank, Tagesserie, tägliche Missionen, Sterne je Spiel, Abzeichen.
 // Alles lokal (kv 'gameMeta'); record() wertet ein Spielergebnis aus und liefert, was es Neues gab.
 import { kv } from '../db.js';
 
@@ -32,7 +32,7 @@ export const BADGES = [
   ['streak3', '📅', 'Dranbleiber', '3 Tage am Stück gespielt', M => M.streak.n >= 3],
   ['streak7', '🗓️', 'Wochenkrieger', '7 Tage am Stück gespielt', M => M.streak.n >= 7],
   ['missions10', '🎯', 'Auftragserfüller', '10 Tagesmissionen erledigt', M => M.missionsDone >= 10],
-  ['lvl10', '👑', 'Level 10', 'Level 10 erreicht', M => levelOf(M.xp).level >= 10],
+  ['lvl10', '👑', 'Spielrang 10', 'Spielrang 10 erreicht', M => levelOf(M.xp).level >= 10],
 ];
 // Tagesmissionen (3 pro Tag, aus Vorlagen)
 const MISSIONS = [

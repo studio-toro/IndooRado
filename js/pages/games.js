@@ -50,8 +50,8 @@ export async function render(el) {
   const mDone = M.daily.list.filter(m => m.done).length, DG = META.dailyGame(GAMES.map(g => g.k)), dg = GAMES.find(g => g.k === DG.k);
   const tile = g => `<button class="gtile" data-open="${g.k}" style="--bg:${g.bg}"><span class="gti">${g.ico}</span>${!M.plays[g.k] ? '<b class="gnew">NEU</b>' : ''}${g.k === DG.k ? '<b class="gdbadge">×2 XP</b>' : ''}${starsHtml(M.stars[g.k] || 0)}<span class="gtn">${esc(g.name)}</span><small class="gtb">🏆 ${fmtScore(g.k, best[g.k])}</small></button>`;
   el.innerHTML = `<section class="ghero">
-      <div class="glevel"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="trk"/><circle cx="40" cy="40" r="34" class="val" stroke-dasharray="${(213.6 * L.into / L.need).toFixed(1)} 213.6"/></svg><b class="num">${L.level}</b><small>Level</small></div>
-      <div class="ghinfo"><b>${esc(L.title)}</b><div class="gxpbar"><i style="width:${(L.into / L.need * 100).toFixed(1)}%"></i></div><small class="num">${L.into} / ${L.need} XP bis Level ${L.level + 1}</small>
+      <div class="glevel"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="trk"/><circle cx="40" cy="40" r="34" class="val" stroke-dasharray="${(213.6 * L.into / L.need).toFixed(1)} 213.6"/></svg><b class="num">${L.level}</b><small>Rang</small></div>
+      <div class="ghinfo"><b>${esc(L.title)}</b><div class="gxpbar"><i style="width:${(L.into / L.need * 100).toFixed(1)}%"></i></div><small class="num">${L.into} / ${L.need} XP bis Spielrang ${L.level + 1}</small>
         <div class="ghstats"><button class="gchip" data-shop title="Münzen – im Shop ausgeben">🪙 <b class="num">${M.bank}</b></button><span class="gchip" title="Tage am Stück">🔥 <b class="num">${M.streak.n}</b></span><span class="gchip" title="Sterne">⭐ <b class="num">${totalStars}</b>/${GAMES.length * 3}</span><span class="gchip" title="Abzeichen">🏅 <b class="num">${nBadges}</b>/${META.BADGES.length}</span></div></div>
     </section>
     <section class="gdaily" style="--bg:${dg.bg}"><span class="gdico">${dg.ico}</span><div class="gdtxt"><small>⭐ SPIEL DES TAGES · ×2 XP</small><b>${esc(dg.name)}</b><span>Heute für alle derselbe Kurs</span></div><button class="btn pri gdplay" data-play="${dg.k}" data-daily>▶</button></section>
@@ -130,8 +130,8 @@ async function start(k, el, o) {
     ov.innerHTML = `<div class="card gocard"><h2>${res.won ? '🏁 Geschafft!' : res.quit ? 'Spiel beendet' : k === 'beat' ? '🎵 Aus dem Takt!' : '💥 Erwischt!'}</h2><p class="small">${esc(g.name)}: ${esc(line)}${res.coins ? ' · 🪙 ' + res.coins : ''}${res.combo > 1 ? ' · 🔥 Combo ×' + res.combo : ''}</p>
       ${R.daily ? '<p class="gomis">⭐ Spiel des Tages: doppelte XP!</p>' : ''}<p class="big num" id="goScore">0</p><div class="gostars">${[1, 2, 3].map(i => `<i class="${i <= R.stars ? 'on' : ''}" style="animation-delay:${.5 + i * .25}s">★</i>`).join('')}</div>
       ${R.record ? '<p class="accent">🏆 Neuer Bestwert!</p>' : ''}
-      <div class="goxp"><span>+<b class="num">${R.xp}</b> XP</span><div class="gxpbar"><i style="width:${(L.into / L.need * 100).toFixed(1)}%"></i></div><small>Level ${L.level} · ${esc(L.title)}</small></div>
-      ${R.levelUp ? `<p class="golvl">⬆️ Level ${L.level}! Neuer Titel: ${esc(L.title)}</p>` : ''}
+      <div class="goxp"><span>+<b class="num">${R.xp}</b> XP</span><div class="gxpbar"><i style="width:${(L.into / L.need * 100).toFixed(1)}%"></i></div><small>Spielrang ${L.level} · ${esc(L.title)}</small></div>
+      ${R.levelUp ? `<p class="golvl">⬆️ Spielrang ${L.level}! Neuer Titel: ${esc(L.title)}</p>` : ''}
       ${R.missions.map(m => `<p class="gomis">🎯 Mission erledigt: ${esc(m.txt)} · +${m.xp} XP</p>`).join('')}${R.allMissions ? '<p class="gomis">🎉 Alle Tagesmissionen! +150 XP</p>' : ''}
       ${R.badges.map(b => `<div class="gobadge"><span>${b.icon}</span><div><b>Neues Abzeichen: ${esc(b.name)}</b><small>${esc(b.txt)}</small></div></div>`).join('')}
       ${R.streak > 1 ? `<p class="small">🔥 ${R.streak} Tage am Stück gespielt!</p>` : ''}

@@ -38,3 +38,5 @@ jobs:
         run: node tests/smoke.mjs
       - name: Bluetooth-Verbindung (nachgebaute Geräte)
         run: node tests/ble.mjs
+      - name: Level im Online-Profil
+        run: node tests/level.mjs

@@ -424,6 +424,9 @@ function onlineHooks(O) {
   // Admins: Hinweis, wenn die Datenbank älter ist als die App (neue Funktionen fehlen dann)
   bus.on('online', async ev => { if (!['SIGNED_IN', 'MFA_CHALLENGE_VERIFIED', 'mfa'].includes(ev) || window.__schemaChecked) return; const O = await import('./online/client.js'); await new Promise(r => setTimeout(r, 4000)); if (!O.isAdmin?.() || window.__schemaChecked) return; window.__schemaChecked = true; if (!(await O.schemaOk())) toast('🛠️ Die Datenbank ist älter als die App: supabase/schema.sql aus dem privaten Repo im Supabase-SQL-Editor neu ausführen.', 9000); });
   bus.on('online', ev => { if (['SIGNED_IN', 'SIGNED_OUT', 'MFA_CHALLENGE_VERIFIED', 'mfa', 'out'].includes(ev)) bindOnline(O); });
+  // Level im Online-Profil nachziehen, sobald sich der Fortschritt ändert oder das Profil frisch geladen ist
+  let lvT = null; const level = () => { clearTimeout(lvT); lvT = setTimeout(() => import('./online/sync.js').then(m => m.syncLevel()).catch(() => { }), 3000); };
+  bus.on('dbchange', ({ s, k }) => { if (s === 'kv' && k === 'progress') level(); }); bus.on('online', level); bus.on('profile', level); level();
   bus.on('rideSaved', async () => { if (sync.online) (await import('./online/sync.js')).pushRides().catch(() => { }); });
 }
 // Ladeanzeige für Online-Anfragen: erscheint erst nach 400 ms, damit schnelle Antworten nicht flackern
