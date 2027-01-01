@@ -2,8 +2,8 @@
 export default {
   nav: ['Waar vind ik wat?', [
     `<b>Start</b>: begroeting, aanbeveling voor vandaag, route, trainingsschema, missies, apparaten, rit instellen, week en laatste ritten. Met <b>✏️ Startpagina aanpassen</b> (helemaal onderaan) verberg je blokken en verander je de volgorde.`,
-    `<b>Training</b>: workouts en trainingsschema’s.`,
-    `<b>Routes</b>: alle routes, bouwdoos, GPX- en videoritten.`,
+    `<b>Training</b>: workouts, trainingsschema’s en routes (tabbladen bovenaan).`,
+    `<b>Routes</b> (Training › Routes): alle routes, bouwdoos, GPX- en videoritten.`,
     `<b>Ritten</b>: geschiedenis van alle ritten, voortgang &amp; seizoen, week- en maandoverzichten.`,
     `<b>Online</b>: Meerijden (groepsritten, evenementen, wie er online is), Vrienden (met chat en nieuws), Teams &amp; doelen. Je hebt hiervoor een account nodig.`,
     `<b>Apparaten</b> en <b>Instellingen</b>: op de computer links in het menu, op de telefoon onder <b>⋯ Meer</b>. Instellingen: Profiel · Avatar · Account · Rit · Geluid · App &amp; gegevens · Meldingen &amp; privacy · Verbindingen · <b>Geavanceerde instellingen</b> · Help. Bovenaan elke instellingenpagina staat een <b>zoekveld</b>.`,
@@ -14,7 +14,7 @@ export default {
     `Verbind je <b>apparaten</b>: smarttrainer, hartslagband, cadanssensor, stuurknoppen. Zonder apparaten probeer je alles uit met de <b>demo-apparaten</b>.`,
     `Rechtsboven <b>⚡ Snelstart</b> (laatste route, meteen weg), of kies op de startpagina een route en workout en tik op ‘Fietsen’. De rit start zodra je trapt.`,
     `Aan het eind <b>Beëindigen › Opslaan</b>. Alleen opgeslagen ritten tellen voor niveau, seizoen, missies, schema en beste tijden.`],
-    `Bluetooth werkt in Chrome en Edge (Windows, macOS, Android, ChromeOS), niet in Safari en niet op de iPhone. Bij de eerste rit legt een korte <b>introductie</b> de weergave uit (later opnieuw via Meer › Introductie).`],
+    `Bluetooth werkt in Chrome en Edge (Windows, macOS, Android, ChromeOS), niet in Safari en niet op de iPhone. Bij de eerste rit legt een korte <b>introductie</b> de weergave uit (later opnieuw via Meer › Instellingen, helemaal onderaan).`],
   geraete: ['Apparaten', [
     `<b>Smarttrainer</b> (FTMS): levert vermogen en cadans en wordt door de app aangestuurd – vaste watts (ERG), helling of virtuele versnellingen.`,
     `<b>Hartslagband</b>: hartslagweergave, hartslagzones, hartslagdoelmodus, muziek op hartslag en adaptieve workouts.`,
@@ -63,8 +63,8 @@ export default {
     `<b>Hoe zwaar was het?</b> Geef na elke workoutrit kort een oordeel – het schema past de volgende trainingen aan. Het <b>🧬 rennerstype</b> onder Voortgang toont sterke en zwakke punten. <b>🍌 Voeding:</b> herinneringen bij lange ritten, verbruik in de analyse.`,
     `<b>Spelextra’s bij workouts</b> (power-ups, werkplaatsonderdelen, wind) staan standaard uit, zodat snelheid en Strava-gegevens echt blijven. Aanzetten onder Geavanceerde instellingen.`]],
   strecken: ['Routes en bouwdoos', [
-    `Bijna 30 ingebouwde werelden, van heuvelland tot heelal, diepzee, lava-eiland, wolken en snoepland. Elke route heeft een voorbeeldafbeelding.`,
-    `<b>🧱 Route-bouwdoos</b> (Routes › Bouwdoos): tik op bouwstenen – rechte stukken, bochten, haarspeldbochten, serpentines, klimmen, muren, afdalingen, achtbaan, kurkentrekker en meer. Pas van elke bouwsteen lengte, steilheid en richting aan, kies landschap en ondergrond, sluit hem tot een rondje, sla op en fiets. Sjablonen en 🎲 Willekeurig helpen je op weg.`,
+    `Meer dan 40 ingebouwde routes, van heuvelland tot heelal, diepzee, lava-eiland, wolken en snoepland. Elke route heeft een voorbeeldafbeelding.`,
+    `<b>🧱 Route-bouwdoos</b> (Training › Routes › Bouwdoos): tik op bouwstenen – rechte stukken, bochten, haarspeldbochten, serpentines, klimmen, muren, afdalingen, achtbaan, kurkentrekker en meer. Pas van elke bouwsteen lengte, steilheid en richting aan, kies landschap en ondergrond, sluit hem tot een rondje, sla op en fiets. Sjablonen en 🎲 Willekeurig helpen je op weg.`,
     `<b>🏙️ Echte gebouwen</b> (bij geïmporteerde echte routes, als je bent aangemeld): huizen, kerken en hallen langs de route uit OpenStreetMap, in echte vorm en hoogte. Laden op de pagina van de route.`,
     `Importeer <b>GPX- en Strava-routes</b>; desgewenst met <b>echt terrein</b> uit een vrij beschikbaar hoogtemodel.`,
     `Eén keer de hele route fietsen levert de <b>routebadge</b> 🏅 op (+100 XP).`,
@@ -98,7 +98,7 @@ export default {
     `De toets <kbd>?</kbd> toont het overzicht overal in de app.`,
     `<b>Toegankelijkheid</b> (Instellingen › App &amp; gegevens): lettergrootte tot 130 %, hoog contrast, minder beweging (geen camerabewegingen en animaties). Alles is met het toetsenbord te bedienen, vensters sluiten met Esc, meldingen worden door schermlezers voorgelezen.`]],
   daten: ['Gegevens, kluis en Strava', [
-    `Zonder account blijft <b>alles in de browser</b> van dit apparaat; de app stuurt dan niets naar internet. Onder Profiel staat een back-upbestand om te downloaden en terug te zetten.`,
+    `Zonder account blijft <b>alles in de browser</b> van dit apparaat; de app stuurt dan niets naar internet. Onder Instellingen › App &amp; gegevens staat een back-upbestand om te downloaden en terug te zetten.`,
     `<b>Online synchronisatie</b>: met een account worden instellingen en ritten tussen je apparaten gesynchroniseerd (versleuteld verzonden via HTTPS). Foto’s van ritten komen nooit in het account, alleen op je verbonden NAS of cloudopslag; de app toont rit en foto’s samen.`,
     `<b>🔐 Kluis</b> (Account › Kluis, aanbevolen): versleutelt je onlinegegevens al in de browser met een eigen kluiswachtwoord (AES-256). Dan kan ook de serverbeheerder ze niet lezen. Bewaar het wachtwoord goed – zonder zijn de onlinegegevens niet te herstellen.`,
     `Of synchroniseer via <b>NAS</b>, OneDrive, Google Drive of Dropbox (Instellingen › Verbindingen).`,

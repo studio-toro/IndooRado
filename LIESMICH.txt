@@ -13,7 +13,7 @@ Wichtig für Bluetooth
 Varianten
 1. Synology NAS: Web Station installieren, Ordner in "web" kopieren,
    in DSM ein Let's-Encrypt-Zertifikat für die eigene Domain einrichten,
-   App über https://deine-domain/trittwerk/ öffnen.
+   App über https://deine-domain/indoorado/ öffnen.
 2. Android-Tablet: App "Simple HTTP Server" auf diesen Ordner zeigen lassen
    und in Chrome http://localhost:PORT/ öffnen (nicht die 192.168-Adresse).
 3. Laptop: im Ordner "python -m http.server 8000" ausführen und
@@ -21,5 +21,5 @@ Varianten
 
 Daten
 Fahrten, Fotos und Fortschritt liegen im Browser (IndexedDB) und hängen an der
-Adresse. Unter einer anderen Adresse sind es andere Daten. Im Profil gibt es
-Sicherung und Wiederherstellung als Datei.
+Adresse. Unter einer anderen Adresse sind es andere Daten. Unter Einstellungen ›
+App & Daten gibt es Sicherung und Wiederherstellung als Datei.

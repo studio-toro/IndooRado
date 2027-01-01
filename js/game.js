@@ -34,7 +34,6 @@ export function missionState(rides, key = weekKey()) {
 // Titel je Level
 const TITLES = [[1, 'Neuling'], [3, 'Freizeitfahrer'], [6, 'Hobbyrennfahrer'], [10, 'Kilometerfresser'], [15, 'Bergfloh'], [20, 'Ausreißer'], [26, 'Kapitän'], [33, 'Klassikerjäger'], [40, 'Legende']];
 export const titleOf = lv => TITLES.filter(t => lv >= t[0]).at(-1)[1];
-export const nextTitle = lv => TITLES.find(t => t[0] > lv) || null;
 
 // Freischaltbare Farben für den Avatar
 export const UNLOCKS = [

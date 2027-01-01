@@ -2,8 +2,8 @@
 export default {
   nav: ['Où trouver quoi ?', [
     `<b>Accueil</b> : message de bienvenue, recommandation du jour, parcours, plan d’entraînement, missions, appareils, préparation de la sortie, semaine et dernières sorties. Avec <b>✏️ Personnaliser l’accueil</b> (tout en bas), tu masques des blocs et changes leur ordre.`,
-    `<b>Entraînement</b> : séances et plans d’entraînement.`,
-    `<b>Parcours</b> : tous les parcours, constructeur, sorties GPX et vidéo.`,
+    `<b>Entraînement</b> : séances, plans d’entraînement et parcours (onglets en haut).`,
+    `<b>Parcours</b> (Entraînement › Parcours) : tous les parcours, constructeur, sorties GPX et vidéo.`,
     `<b>Sorties</b> : historique de toutes les sorties, progression et saison, bilans de la semaine et du mois.`,
     `<b>En ligne</b> : Rouler ensemble (sorties de groupe, événements, qui est en ligne), Amis (avec chat et actualités), Équipes et objectifs. Un compte est nécessaire.`,
     `<b>Appareils</b> et <b>Réglages</b> : dans le menu à gauche sur ordinateur, sous <b>⋯ Plus</b> sur téléphone. Réglages : Profil · Avatar · Compte · Sortie · Son · App et données · Alertes et confidentialité · Connexions · <b>Réglages avancés</b> · Aide. En haut de chaque page de réglages, il y a une <b>recherche</b>.`,
@@ -14,7 +14,7 @@ export default {
     `Connecte tes <b>appareils</b> : home trainer connecté, ceinture cardio, capteur de cadence, boutons au guidon. Sans appareil, essaie tout avec les <b>appareils démo</b>.`,
     `En haut à droite <b>⚡ Départ rapide</b> (dernier parcours, c’est parti), ou choisis un parcours et une séance sur l’accueil puis « Rouler ». La sortie démarre dès que tu pédales.`,
     `À la fin, <b>Terminer › Enregistrer</b>. Seules les sorties enregistrées comptent pour le niveau, la saison, les missions, le plan et les meilleurs temps.`],
-    `Le Bluetooth fonctionne dans Chrome et Edge (Windows, macOS, Android, ChromeOS), pas dans Safari ni sur iPhone. Lors de la première sortie, une courte <b>introduction</b> explique les affichages (à revoir plus tard via Plus › Introduction).`],
+    `Le Bluetooth fonctionne dans Chrome et Edge (Windows, macOS, Android, ChromeOS), pas dans Safari ni sur iPhone. Lors de la première sortie, une courte <b>introduction</b> explique les affichages (à revoir plus tard via Plus › Réglages, tout en bas).`],
   geraete: ['Appareils', [
     `<b>Home trainer connecté</b> (FTMS) : fournit puissance et cadence et est piloté par l’app – watts fixes (ERG), pente ou vitesses virtuelles.`,
     `<b>Ceinture cardio</b> : affichage de la FC, zones de FC, mode cible de FC, musique selon la FC et séances adaptatives.`,
@@ -63,8 +63,8 @@ export default {
     `<b>C’était dur comment ?</b> Donne une note rapide après chaque séance : le plan adapte les suivantes. Le <b>🧬 type de cycliste</b> sous Progression montre points forts et faibles. <b>🍌 Nutrition :</b> rappels lors des longues sorties, dépense dans l’analyse.`,
     `Les <b>extras de jeu pendant les séances</b> (power-ups, pièces de l’atelier, vent) sont désactivés par défaut pour que la vitesse et les données Strava restent fidèles. À activer sous Réglages avancés.`]],
   strecken: ['Parcours et constructeur', [
-    `Près de 30 mondes intégrés, des collines à l’espace, aux grands fonds, à l’île de lave, aux nuages et au pays des sucreries. Chaque parcours a une image d’aperçu.`,
-    `<b>🧱 Constructeur de parcours</b> (Parcours › Constructeur) : touche des blocs – lignes droites, virages, épingles, lacets, montées, murs, descentes, montagnes russes, tire-bouchon et plus. Ajuste longueur, pente et direction de chaque bloc, choisis paysage et revêtement, ferme la boucle, enregistre et roule. Des modèles et 🎲 Hasard aident à démarrer.`,
+    `Plus de 40 parcours intégrés, des collines à l’espace, aux grands fonds, à l’île de lave, aux nuages et au pays des sucreries. Chaque parcours a une image d’aperçu.`,
+    `<b>🧱 Constructeur de parcours</b> (Entraînement › Parcours › Constructeur) : touche des blocs – lignes droites, virages, épingles, lacets, montées, murs, descentes, montagnes russes, tire-bouchon et plus. Ajuste longueur, pente et direction de chaque bloc, choisis paysage et revêtement, ferme la boucle, enregistre et roule. Des modèles et 🎲 Hasard aident à démarrer.`,
     `<b>🏙️ Bâtiments réels</b> (parcours réels importés, une fois connecté) : maisons, églises et halles le long du parcours depuis OpenStreetMap, avec leur forme et leur hauteur réelles. À charger sur la page du parcours.`,
     `Importe des <b>parcours GPX et Strava</b> ; si tu veux, avec le <b>relief réel</b> d’un modèle d’altitude librement accessible.`,
     `Rouler une fois le parcours en entier rapporte le <b>badge de parcours</b> 🏅 (+100 XP).`,
@@ -98,7 +98,7 @@ export default {
     `La touche <kbd>?</kbd> affiche la liste partout dans l’app.`,
     `<b>Accessibilité</b> (Réglages › App et données) : taille du texte jusqu’à 130 %, contraste élevé, moins de mouvement (ni travellings ni animations). Tout s’utilise au clavier, Échap ferme les fenêtres, les messages sont lus aux lecteurs d’écran.`]],
   daten: ['Données, coffre-fort et Strava', [
-    `Sans compte, <b>tout reste dans le navigateur</b> de cet appareil ; l’app n’envoie alors rien sur Internet. Sous Profil, un fichier de sauvegarde peut être téléchargé et restauré.`,
+    `Sans compte, <b>tout reste dans le navigateur</b> de cet appareil ; l’app n’envoie alors rien sur Internet. Sous Réglages › App et données, un fichier de sauvegarde peut être téléchargé et restauré.`,
     `<b>Synchronisation en ligne</b> : avec un compte, réglages et sorties sont synchronisés entre tes appareils (transfert chiffré en HTTPS). Les photos ne vont jamais dans le compte, seulement sur ton NAS ou ton cloud connecté ; l’app affiche sortie et photos ensemble.`,
     `<b>🔐 Coffre-fort</b> (Compte › Coffre-fort, recommandé) : chiffre tes données en ligne dès le navigateur avec un mot de passe propre (AES-256). Même l’exploitant du serveur ne peut alors pas les lire. Garde bien le mot de passe – sans lui, les données en ligne sont irrécupérables.`,
     `Autre possibilité : synchronisation via <b>NAS</b>, OneDrive, Google Drive ou Dropbox (Réglages › Connexions).`,

@@ -46,7 +46,7 @@ export async function render(el, params = []) {
       ${SW('p', 'autoPause', 'Automatische Pause, wenn du aufhörst zu treten')}
     </div>
     <div class="card form"><h2>Bild und Kamera</h2>
-      <label class="f">Qualität der 3D-Welt<select class="inp" id="quality">${[['auto', 'Automatisch (' + ({ ultra: 'ultra', high: 'hoch', medium: 'mittel', low: 'niedrig' }[autoQuality()]) + ')'], ['ultra', 'Ultra: Städte mit Verkehr und Ampeln, Fußgänger, Tiere, Seen, detailreiche Fahrer (starke Geräte)'], ['high', 'Hoch: Schatten, weite Sicht (bisherige Grafik)'], ['medium', 'Mittel: für Tablets'], ['low', 'Niedrig: für ältere Geräte']].map(([v, l]) => `<option value="${v}" ${profile.quality === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f">Qualität der 3D-Welt<select class="inp" id="quality">${[['auto', 'Automatisch (' + ({ ultra: 'ultra', high: 'hoch', medium: 'mittel', low: 'niedrig' }[autoQuality()]) + ')'], ['ultra', 'Ultra: Städte mit Verkehr und Ampeln, Fußgänger, Tiere, Seen, detailreiche Fahrer (starke Geräte)'], ['high', 'Hoch: Schatten, weite Sicht'], ['medium', 'Mittel: für Tablets'], ['low', 'Niedrig: für ältere Geräte']].map(([v, l]) => `<option value="${v}" ${profile.quality === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       ${SEL('p', 'camView', 'Standardansicht', [[0, 'Verfolger'], [1, 'Weit'], [2, 'Seite'], [3, 'Vogel'], [4, 'Fahrer (Ich-Perspektive)'], [6, 'Rückblick (nach hinten aufs Feld)']], 0)}
       ${SEL('p', 'hudStyle', 'Stil der Anzeige', Object.entries(STYLES), 'dark')}
       <div class="f">Akzentfarbe<div class="swatches" id="rsAcc">${ACCENTS.map(c => `<button style="background:${c}" data-c="${c}" aria-pressed="${(profile.hudAccent || '#ff6a3d') === c}" aria-label="Farbe ${c}"></button>`).join('')}<input type="color" id="rsAccC" value="${profile.hudAccent || '#ff6a3d'}" title="Eigene Farbe"></div></div>
@@ -156,7 +156,7 @@ export async function render(el, params = []) {
     </div>
     <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">📷</span><h2>Fotos</h2><small class="muted">Automatische Fotos und Straßenbilder</small></div>
       ${RNG('p', 'shotEvery', 'Foto alle', 3, 60, 1, profile.shotEvery, FMT.shotEvery)}
-      ${SW('p', 'streetImgs', 'Echte Straßenbilder bei echten Strecken', 'Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel in den erweiterten Einstellungen')}
+      ${SW('p', 'streetImgs', 'Echte Straßenbilder bei echten Strecken', 'Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; eigener Schlüssel möglich unter „Technik“')}
     </div>
   </div></section>
   <section class="advgrp"><h2 class="grph">Spielwelt</h2><div class="advlist">
@@ -199,7 +199,7 @@ export async function render(el, params = []) {
       ${SW('p', 'fuelTips', 'Bei langen Fahrten an Kohlenhydrate erinnern', 'Ab 45 Minuten alle 25 Minuten, mit Mengen je nach Härte')}
       ${RNG('p', 'drinkEvery', 'Erinnerung alle', 5, 40, 5, profile.drinkEvery ?? 15, FMT.drinkEvery)}
       <h3 class="sub">Live-Ansicht</h3>
-      ${SW('p', 'liveShare', 'Live-Fahrt an die Companion-Ansicht senden', 'Über den NAS-Ordner alle 5 Sekunden, so siehst du die Fahrt auf dem Handy')}
+      ${SW('p', 'liveShare', 'Laufende Fahrt auf anderen Geräten zeigen', 'Werte der Fahrt live auf dem Handy, über dein Konto oder deinen Cloud-Speicher')}
     </div>
     <div class="card form"><div class="row advh"><span class="seti" aria-hidden="true">⚙️</span><h2>Gänge und Lenkertasten</h2><small class="muted">Schaltbereich, bergab, Mehrfachklicks</small></div>
       ${SEL('p', 'gearRange', 'Schaltbereich der virtuellen Gänge', Object.entries(GEAR_RANGES).map(([k, r]) => [k, r.l]), 'strong')}

@@ -54,7 +54,6 @@ export function* footprints(osm) {
 // ---------- Landnutzung: Wald, Wasser, Felder, Wiesen, Siedlungen (Streifen 1,2 km, auch für den Hintergrund) ----------
 export const LAND_R = 1200;
 // Klassen: 1 Laubwald, 2 Nadelwald, 3 Mischwald, 4 Wasser, 5 Acker, 6 Wiese, 7 Siedlung, 8 Obst/Wein, 9 Gebüsch/Heide, 10 Lichtung (Loch im Wald)
-export const LAND_N = { 1: 'Wald', 2: 'Wald', 3: 'Wald', 4: 'Wasser', 5: 'Acker', 6: 'Wiese', 7: 'Siedlung', 8: 'Obst/Wein', 9: 'Gebüsch' };
 const LAND_PRIO = [6, 5, 9, 8, 1, 3, 2, 7, 10, 4]; // später gezeichnet = wichtiger
 function landClass(t) {
   const lu = t.landuse, na = t.natural, lt = t.leaf_type;

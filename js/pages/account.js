@@ -12,7 +12,7 @@ export const NOTICE = `<div class="notice small">
   <p><b>⚠️ Experimentelles Hobbyprojekt.</b> IndooRado Online befindet sich im Aufbau und wird privat und ohne Gewinnabsicht betrieben. Die Nutzung erfolgt freiwillig und auf eigene Verantwortung, ohne Gewähr für Verfügbarkeit, Fehlerfreiheit oder dauerhaften Erhalt der Daten. Funktionen können sich jederzeit ändern oder eingestellt werden.</p>
   <p><b>Welche Daten?</b> Für das Konto: E-Mail-Adresse, Passwort (nur als verschlüsselter Hash), Anzeigename, Zeitpunkt der letzten Anmeldung. Nur wenn du den Abgleich nutzt: deine App-Daten (Einstellungen, Fahrten, Trainingspläne). Welche Fahrtwerte (z. B. Herzfrequenz, Leistung, GPS-Spur) hochgeladen werden, legst du im Konto selbst fest. Fotos der Fahrten werden nie im Konto gespeichert. Herzfrequenz ist ein Gesundheitswert: lade sie nur hoch, wenn du das möchtest.</p>
   <p><b>Wo?</b> Bei Supabase (Datenbank und Login) im Rechenzentrum der Projektregion; die Website liegt bei GitHub Pages. Deine Abgleichsdaten sind privat, auch der Betreiber sieht sie in der App nicht. Andere sehen nur deinen Anzeigenamen, bei Live-Fahrten Position, Tempo, W/kg und Avatar, in Bestenlisten Strecke und Zeit (abschaltbar).</p>
-  <p><b>Deine Rechte.</b> Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App › Sicherung herunterladen).</p>
+  <p><b>Deine Rechte.</b> Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App &amp; Daten › Sicherung herunterladen).</p>
 </div>`;
 
 let off = null;
@@ -100,7 +100,7 @@ function renderAuth(el, mode = 'in') {
       <li>🌐 Live mit anderen auf derselben Strecke fahren</li>
       <li>🏆 Bestenlisten je Strecke</li>
       <li>🔐 Du bestimmst, was hochgeladen wird (z. B. ohne Puls)</li></ul>
-      <p class="small muted">Ohne Konto bleibt alles wie bisher lokal in diesem Browser.</p>
+      <p class="small muted">Ohne Konto bleibt alles lokal in diesem Browser.</p>
       <details class="small"><summary>Hinweis zu Datenschutz und Nutzung</summary>${NOTICE}</details></div>
   </section>`;
   el.querySelectorAll('[data-back-acc]').forEach(b => b.onclick = () => { O.switchAccount(b.dataset.backAcc); });
@@ -314,7 +314,7 @@ async function renderAccount(el) {
   <section class="grid2">
     <div class="card form"><h2>Abgleich zwischen Geräten</h2>
       <p class="small muted">Solange du angemeldet bist, gleicht die App automatisch über dein Konto ab${S.nasPaused() ? ' und der Abgleich mit ' + esc(S.providerName(S.sync.cfg.mode)) + ' pausiert (bis auf die Fotos)' : ''}. Einstellungen: die neuere Änderung gewinnt. Fahrten: werden nur ergänzt. Gelöschtes verschwindet überall.</p>
-      <p class="small">📷 Fotos der Fahrten: ${S.photoTarget() ? `werden nur in <b>${esc(S.photoTarget())}</b> gespeichert und zu den Fahrten aus dem Konto nachgeladen${S.sync.extError ? ` · <span style="color:var(--hr)">${esc(S.sync.extError)}</span>` : S.sync.extNeedLogin ? ' · <span style="color:var(--hr)">Anmeldung dort nötig (Einstellungen › App &amp; Daten)</span>' : ''}` : 'bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › App &amp; Daten ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.'}</p>
+      <p class="small">📷 Fotos der Fahrten: ${S.photoTarget() ? `werden nur in <b>${esc(S.photoTarget())}</b> gespeichert und zu den Fahrten aus dem Konto nachgeladen${S.sync.extError ? ` · <span style="color:var(--hr)">${esc(S.sync.extError)}</span>` : S.sync.extNeedLogin ? ' · <span style="color:var(--hr)">Anmeldung dort nötig (Einstellungen › Verbindungen)</span>' : ''}` : 'bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.'}</p>
       <p class="small">Zuletzt: <b>${S.sync.last ? new Date(S.sync.last).toLocaleString(document.documentElement.lang, { dateStyle: 'short', timeStyle: 'short' }) : 'noch nie'}</b>${S.sync.error ? ` · <span style="color:var(--hr)">${esc(S.sync.error)}</span>` : ''}</p>
       ${S.sync.locked ? '<p class="small warn">🔐 Die Liste ist unvollständig, solange der Tresor auf diesem Gerät gesperrt ist: unten unter Tresor das Tresor-Passwort eingeben.</p>' : ''}
       ${devs.length ? `<div class="small devlist">${devs.map(([id, d]) => `<div class="row between"><span>${id === S.sync.device?.id ? '📍 ' : '💻 '}${esc(d.name)}${id === S.sync.device?.id ? ' <span class="muted">(dieses Gerät)</span>' : ''}</span><span class="row" style="gap:8px"><span class="muted">${d.last ? new Date(d.last).toLocaleDateString(document.documentElement.lang) : ''}</span>${id === S.sync.device?.id ? '' : `<button class="btn xs ghost danger" data-devrm="${esc(id)}" data-devname="${esc(d.name)}" title="Gerät entfernen und dort abmelden">✕</button>`}</span></div>`).join('')}</div>` : ''}

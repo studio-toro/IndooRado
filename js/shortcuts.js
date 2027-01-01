@@ -11,7 +11,7 @@ const tbl = rows => `<table class="keys">${rows.map(([k, l]) => `<tr><td>${k.spl
 let open = false;
 export function showShortcuts() {
   if (open) return; open = true;
-  dialog({ title: 'Tastenkürzel', html: `<h3>In der Fahrt</h3>${tbl(RIDE)}<h3>Überall</h3>${tbl(APP)}<p class="small muted">Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Tasten anlernen belegen.</p>`, buttons: [{ label: 'Schließen', value: 1, cls: 'pri' }] }).then(() => { open = false; });
+  dialog({ title: 'Tastenkürzel', html: `<h3>In der Fahrt</h3>${tbl(RIDE)}<h3>Überall</h3>${tbl(APP)}<p class="small muted">Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Lenkertasten belegen.</p>`, buttons: [{ label: 'Schließen', value: 1, cls: 'pri' }] }).then(() => { open = false; });
 }
 export function initShortcuts() {
   document.addEventListener('keydown', e => {

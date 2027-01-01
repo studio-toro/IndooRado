@@ -1090,7 +1090,6 @@ async function dayForm(S) {
   const wrap = document.createElement('div'); wrap.className = 'modal on';
   wrap.innerHTML = `<div class="card dlg formdlg" role="dialog" aria-modal="true" aria-labelledby="formT">
     <div class="fdhead"><h2 id="formT">Wie fühlst du dich heute?</h2><p class="small muted">Das Workout passt sich deiner Tagesform an.</p></div>
-    <div id="fdGarmin" hidden></div>
     <div class="fdwo"><div class="row between"><b>${esc(S.wo.name)}</b><span class="small muted num">${Math.round(tot / 60)} min</span></div><div id="fdProf">${woProfile(S.wo)}</div><div class="small fdeff" id="fdEff">wie geplant</div></div>
     <div class="formgrid" role="radiogroup">${FORMS.filter(f => f[0] !== 'short' || mins.length).map(([k, i, l, d]) => `<button class="formbtn ${k === 'ok' ? 'on' : ''}" role="radio" aria-checked="${k === 'ok'}" data-form="${k}"><span class="fdi" aria-hidden="true">${i}</span><span class="fdl"><b>${l}</b><small>${FORM_TXT[k]}</small></span><em class="fdchip ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${k === 'short' ? 'kürzer' : k === 'legs' ? d + ' %, ohne Spitzen' : d ? (d > 0 ? '+' : '') + d + ' %' : 'wie geplant'}</em></button>`).join('')}</div>
     <div class="formmins" id="formMins" hidden><span class="small muted">Wie viel Zeit hast du?</span><div class="row">${mins.map(m => `<button class="btn sm" data-min="${m}">${m} min</button>`).join('')}</div></div>
@@ -1109,20 +1108,13 @@ async function dayForm(S) {
     wrap.querySelector('[data-go]').disabled = k === 'short' && !curMin;
   };
   wrap.querySelector('[data-go]').focus();
-  // Garmin (falls verbunden): Werte der letzten Nacht zeigen und eine Tagesform vorschlagen, solange noch nichts gewählt ist
-  let touched = false;
-  import('../garmin.js').then(async G => { const c = await G.cfg(); if (!c?.key || c.form === false) return;
-    const w = await G.wellness(), h = G.wellnessHtml(w), box = wrap.querySelector('#fdGarmin'); if (!h || !wrap.isConnected) return;
-    const sg = G.suggest(w), lbl = FORMS.find(f => f[0] === sg?.form)?.[2];
-    box.innerHTML = `<div class="small muted">⌚ Garmin, letzte Nacht</div>${h}${sg && sg.form !== 'ok' ? `<div class="small fdsug">Vorschlag: <b>${lbl}</b>${sg.why.length ? ' – ' + sg.why.join(', ') : ''}</div>` : ''}`; box.hidden = false;
-    if (sg && !touched && sg.form !== 'ok') sel_(sg.form); }).catch(() => { });
   return new Promise(res => {
     const done = k => { if (wrap.querySelector('#fdNever').checked) { profile.askForm = false; saveProfile(); toast('Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt', 4000); } wrap.remove(); removeEventListener('keydown', key); if (k && k !== 'skip' && k !== 'ok') applyForm(S, k, curMin); res(); };
     const key = e => { if (e.key === 'Escape') done(null); else if (e.key === 'Enter' && !e.target.closest('button,input')) { e.preventDefault(); done(cur); } }; addEventListener('keydown', key);
     wrap.onclick = e => {
       const m = e.target.closest('[data-min]'); if (m) { curMin = +m.dataset.min; wrap.querySelectorAll('[data-min]').forEach(x => x.classList.toggle('pri', x === m)); sel_('short'); return; }
       if (e.target.closest('[data-go]')) return done(cur);
-      const b = e.target.closest('[data-form]'); if (!b) return; touched = true;
+      const b = e.target.closest('[data-form]'); if (!b) return;
       if (b.dataset.form === 'skip') return done('skip');
       sel_(b.dataset.form); if (e.detail === 2 && b.dataset.form !== 'short') done(cur);
     };
@@ -1442,7 +1434,7 @@ function adaptTarget(target, wi, dt, cad, running) {
   if (A.hrHigh > 25 && S.t - A.lastAdj > 60 && S.wOff > -15) { S.wOff -= 3; A.lastAdj = S.t; A.hrHigh = 0; note('Puls sehr hoch, Intensität −3 %'); flash('Puls sehr hoch: Intensität −3 %', 2200); }
   // Trainer schafft das Ziel nicht (z. B. Maximalleistung erreicht)
   if (live.fresh && cad > 60 && live.power < target * .8 && !A.cap) A.weak += dt; else A.weak = Math.max(0, A.weak - dt);
-  if (A.weak > 20) { A.weak = 0; note('Trainer erreicht das Ziel nicht, Max-Leistung im Profil prüfen'); if (!S.trimHint) { S.trimHint = true; flash('Der Trainer schafft die Ziel-Watt nicht ganz – unter Geräte › „Rolle trimmen“ lässt sich das kalibrieren', 6000); } }
+  if (A.weak > 20) { A.weak = 0; note('Trainer erreicht das Ziel nicht, Max. Trainerleistung unter Geräte prüfen'); if (!S.trimHint) { S.trimHint = true; flash('Der Trainer schafft die Ziel-Watt nicht ganz – unter Geräte › „Rolle trimmen“ lässt sich das kalibrieren', 6000); } }
   return Math.min(target, profile.maxW);
 }
 
@@ -1486,7 +1478,7 @@ function step(dt, first) {
   }
   if (target == null && (S.mode === 'gear' || S.ergOff)) { gearMode = true; const gp = gearPower(cad, S.gear, gearGrade(grade) * profile.gearDiff / 100) * (1 - S.draft * .8); S.curP += (gp - S.curP) * Math.min(1, dt * 2.5); target = S.curP; 
     // Hinweise, wenn der Widerstand nicht ankommt: Grenze aus dem Profil oder der Trainer schafft es nicht
-    if (gp > profile.maxW && !S.maxWHint) { S.maxWHint = true; flash(`Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von ${profile.maxW} W (Profil › Gerät)`, 4500); }
+    if (gp > profile.maxW && !S.maxWHint) { S.maxWHint = true; flash(`Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von ${profile.maxW} W (Geräte › Trainer einstellen)`, 4500); }
     if (first && live.fresh && (cad || 0) > 60 && target > 150 && live.power < target * .8) S.gearWeak = (S.gearWeak || 0) + dt; else S.gearWeak = Math.max(0, (S.gearWeak || 0) - dt);
     if (S.gearWeak > 15 && !S.gearWeakHint) { S.gearWeakHint = true; flash(`Der Trainer erreicht ${Math.round(target)} W gerade nicht (nur ${Math.round(live.power)} W). Etwas höhere Trittfrequenz hilft – oder unter Geräte › „Rolle trimmen“ nachschärfen.`, 6000); }
   }
@@ -1552,7 +1544,7 @@ function step(dt, first) {
   if (first && !S.demoUsed && (S.eggT = (S.eggT || 0) + 1) % 10 === 0) rideEggs(S, flash);
   if (S.pace && (S.paceT = (S.paceT || 0) + 1) % 20 === 0) paceTick();
   if (S.windOn) { const gust = 1 + .25 * Math.sin(S.t / 7) + .1 * Math.sin(S.t / 2.3), w = S.windSpd * gust * Math.cos(S.route.headAt(S.dist) - S.windDir); physEnv.wind = w; S.windHead = w; }
-  if (S.tour && !S.tourSent && !S.beamed && (S.finished || S.lap >= 1) && (S.tourSent = true)) import('../stagetour.js').then(async T => { const t = S.t; if (await T.submitStage(S)) flash(`🏆 Etappe ${S.tour.n} geschafft: ${fmtT(t)} – Wertung unter Online › Events`, 4500); });
+  if (S.tour && !S.tourSent && !S.beamed && (S.finished || S.lap >= 1) && (S.tourSent = true)) import('../stagetour.js').then(async T => { const t = S.t; if (await T.submitStage(S)) flash(`🏆 Etappe ${S.tour.n} geschafft: ${fmtT(t)} – Wertung unter Online › Teams & Ziele`, 4500); });
   if (profile.drinkTips !== false && S.t > S.nextDrink) { S.nextDrink += (profile.drinkEvery || 15) * 60; flash('💧 Kurz trinken', 2000); }
   // Ernährung: ab 45 min alle 25 min an Kohlenhydrate erinnern (bei harten Fahrten mehr)
   if (profile.fuelTips !== false && S.t > (S.nextFuel ??= 45 * 60)) { S.nextFuel += 25 * 60; const IF = S.np.n ? Math.pow(S.np.s4 / S.np.n, .25) / profile.ftp : .6; flash(`🍌 Zeit für Kohlenhydrate: ${IF > .75 ? '20–30 g (Gel, Riegel)' : '15–20 g (Banane, Riegel, Saftschorle)'}`, 3000); }

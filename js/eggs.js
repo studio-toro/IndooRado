@@ -9,7 +9,6 @@ export function unlockEgg(id, msg) {
   toast(msg, 5000); confetti();
   return true;
 }
-export const eggCount = () => Object.keys(progress.eggs || {}).length;
 
 // Konfetti über dem ganzen Bildschirm
 export function confetti(n = 120) {

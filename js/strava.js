@@ -93,12 +93,11 @@ export const activityUrl = id => 'https://www.strava.com/activities/' + id;
 async function api(path) {
   const tk = await token();
   const res = await fetch('https://www.strava.com/api/v3' + path, { headers: { Authorization: 'Bearer ' + tk } });
-  if (res.status === 401 || res.status === 403) throw new Error('Strava erlaubt diesen Zugriff nicht. Unter Profil die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.');
+  if (res.status === 401 || res.status === 403) throw new Error('Strava erlaubt diesen Zugriff nicht. Unter Einstellungen › Verbindungen die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.');
   if (res.status === 429) throw new Error('Strava-Abfragelimit erreicht, bitte in 15 Minuten erneut versuchen');
   if (!res.ok) throw new Error('Strava: HTTP ' + res.status);
   return res;
 }
-export const canRead = () => connected() && /read/.test(strava.cfg?.scope || 'read');
 export async function listRoutes() {
   if (!strava.cfg.athleteId) { strava.cfg.athleteId = (await (await api('/athlete')).json()).id; await save(); }
   const out = [];

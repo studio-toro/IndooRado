@@ -15,4 +15,3 @@ export const LEGAL = {
   // Stand der Texte
   updated: '27.11.2026',
 };
-export const legalIncomplete = () => Object.values(LEGAL).some(v => typeof v === 'string' && /^\[.*\]$/.test(v));

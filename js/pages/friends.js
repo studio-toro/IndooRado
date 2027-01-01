@@ -144,7 +144,7 @@ async function openFriend(sb, me, f, redraw) {
   // Anrufen nicht möglich? Knopf abgeschwächt, beim Tippen steht der Grund da (ein ausgegrauter Knopf allein erklärt nichts)
   const noCall = why => { const cb = w.querySelector('[data-call]'); if (!cb || cb.dataset.why) return; cb.dataset.why = why; cb.classList.add('calloff'); cb.title = why; };
   import('../call.js').then(C => { if (C.sameApp(f.id)) noCall(`${f.display_name} ist auch in dieser App als Konto angemeldet – Anrufe zwischen Konten in derselben App gehen nicht. Entfernen: Konto-Menü oben rechts, beim Konto auf ✕ tippen.`); });
-  if (O.online.profile?.allow_calls === false) noCall('Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen');
+  if (O.online.profile?.allow_calls === false) noCall('Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre');
   // Darf ich diesen Freund anrufen bzw. anschreiben? (Einstellung des Freundes, vom Server geprüft)
   sb.rpc('friend_privacy', { p_other: f.id }).then(({ data }) => {
     if (!data || !w.isConnected) return;

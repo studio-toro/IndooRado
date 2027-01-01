@@ -30,7 +30,7 @@ export async function render(el) {
   <section class="comp">
     <div class="comphead"><div><div class="small muted">Übersicht</div><h1>Hallo ${esc(profile.name)}</h1><div class="small muted">Level ${L.lv} · ${titleOf(L.lv)} · FTP ${profile.ftp} W</div></div>
       ${nas ? `<button class="btn sm" id="cRefresh">↻ Abgleichen</button>` : ""}</div>
-    <div class="small muted" id="cSync">${nas ? syncText() : OC.hasStoredSession() ? onlineState() : '<details class="compnote"><summary>ℹ️ Nur Daten dieses Geräts</summary>Unter Einstellungen › Verbindungen einen Cloud-Speicher verbinden (NAS, OneDrive, Google Drive, Dropbox), dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.</details>'}</div>
+    <div class="small muted" id="cSync">${nas ? syncText() : OC.hasStoredSession() ? onlineState() : '<details class="compnote"><summary>ℹ️ Nur Daten dieses Geräts</summary>Melde dich unter Einstellungen › Konto an oder verbinde unter Einstellungen › Verbindungen einen Cloud-Speicher. Dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.</details>'}</div>
 
     <div class="card live livewrap" id="cLiveWrap" hidden>
       ${OC.loggedIn() ? `<div class="seg lvtabs" id="lvTabs" role="tablist"><button data-lt="live" aria-pressed="${!sessionStorage.getItem('vvLvTab') || sessionStorage.getItem('vvLvTab') === 'live'}">📊 Live</button><button data-lt="remote" aria-pressed="${sessionStorage.getItem('vvLvTab') === 'remote'}">🎮 Fernbedienung</button></div>` : ''}
@@ -74,7 +74,7 @@ export async function render(el) {
 
     <div class="card"><h2>Missionen</h2>${missionState(rides).map(m => `<div class="mission ${m.done ? 'done' : ''}"><span class="mi">${m.done ? '✅' : m.icon}</span><div style="flex:1"><div class="small"><b>${esc(m.text)}</b></div><div class="bar"><i style="width:${(m.frac * 100).toFixed(0)}%"></i></div></div></div>`).join('')}</div>
 
-    <div class="card"><div class="row between"><h2>Aktivitäten</h2><a class="small" href="#/history">Alle</a></div>
+    <div class="card"><div class="row between"><h2>Letzte Fahrten</h2><a class="small" href="#/history">Alle</a></div>
       ${rides.slice(0, 6).map(r => { const ico = r.race ? '🏁' : r.workoutName ? '🏋️' : r.imported ? '⬇' : '🚴'; return `<a class="compride" href="#/summary/${esc(r.id)}" data-rid="${esc(r.id)}"><span class="cri">${ico}</span><div class="crm"><b>${esc(r.title)}</b><div class="small muted num">${fmtDate(r.date, { dateStyle: 'medium' })} · ${fmtKm(r.sum.dist)} km · ${fmtDur(r.sum.dur)} · ${r.sum.avgP ?? '–'} W</div></div><span class="crgo" aria-hidden="true">›</span></a>`; }).join('') || '<p class="muted">Noch keine Fahrten.</p>'}
     </div>
   </section>`;

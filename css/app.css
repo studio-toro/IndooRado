@@ -1,4 +1,4 @@
-/* Trittwerk: dunkles Sport-Cockpit, Signalorange als Akzent, Zonenfarben für Leistung */
+/* IndooRado: dunkles Sport-Cockpit, Signalorange als Akzent, Zonenfarben für Leistung */
 :root{
   --bg:#12161a;--panel:#1a2026;--panel2:#222a32;--panel3:#2b343e;--line:#2f3943;--ink:#eef2f5;--soft:#94a1ad;
   --acc:#ff6a3d;--acc2:#ff8a5f;--hr:#ef4458;--cad:#3fa7f5;--ok:#4fd18b;--warn:#f5c542;--purple:#b06cf0;
@@ -209,7 +209,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .cel-xp{text-align:center}.cel-xp b{display:block;font-size:52px;line-height:1;color:var(--acc)}.cel-xp span{color:var(--soft)}
 .lvup{font:700 24px "Barlow Condensed",sans-serif;color:var(--warn);margin-bottom:4px}
 .badges-new{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.sumhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+
 .testbox{border-color:#5a4a1c;background:#2a2412}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
 .shot{padding:0;border:0;background:var(--bg);border-radius:10px;overflow:hidden;text-align:left;color:var(--soft);font-size:12px}
@@ -262,7 +262,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 .hud-wo{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));width:300px;background:var(--hudbg);backdrop-filter:blur(8px);border-radius:14px;padding:10px 12px;z-index:6;display:flex;flex-direction:column;gap:6px}
 .wo-step{font-weight:600}.wo-left{font-size:34px;font-weight:700;line-height:1}
 .wo-target{display:flex;align-items:baseline;gap:8px}.wo-target .num{font-size:40px;font-weight:700;line-height:1;color:var(--warn)}
-.wo-next{margin-left:auto}
+
 .wo-chart{width:100%;height:58px;display:block;background:rgba(0,0,0,.25);border-radius:7px}
 /* Canvas-Pixelgröße darf die Breite nicht bestimmen (sonst wächst das Widget mit jedem Bild) */
 .wo-chart,.xgraph canvas,.elevwrap canvas,.miniwrap canvas{contain:size}
@@ -413,7 +413,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 .hudedit .hud-bottom{pointer-events:none}
 .editbar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:rgba(14,18,22,.94);border:1px solid var(--acc);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
 .help{scroll-margin-top:calc(var(--top) + 10px)}.help .tbl td{white-space:normal}
-.helpnav{position:sticky;top:calc(var(--top) + 4px);z-index:5;background:var(--bg);padding:6px 0}
+
 .syno{max-width:420px}
 .syno-head{display:flex;gap:12px;align-items:center;margin-bottom:4px}
 .syno-head svg{width:40px;height:40px;fill:none;stroke:var(--cad);stroke-width:1.6;flex:none}
@@ -470,7 +470,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 .hudedit .toolbar{outline:2px dashed rgba(255,255,255,.5);outline-offset:3px;overflow:visible}
 .hudedit .toolbar .tbtn{pointer-events:none}
 .editbar{top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(560px,calc(100% - 24px));max-height:70vh;overflow:auto;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}
-.edgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
 .edlist{display:flex;flex-wrap:wrap;gap:6px 14px}
 .switch.sm{font-size:13px;gap:6px}.switch.sm span{width:32px;height:18px}.switch.sm span::after{width:12px;height:12px}.switch.sm input:checked+span::after{transform:translateX(14px)}
 /* Knopfleiste: immer unten rechts verankert, Breite einstellbar */
@@ -679,7 +679,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 .newsbar.multi .nbarr{display:block}.newsbar:hover .nbarr{opacity:.9}.nbarr.l{left:6px}.nbarr.r{right:6px}
 @media(hover:none){.nbarr{display:none!important}}
 @media(hover:hover){.newsbar.multi .nbslide{padding-left:42px;padding-right:42px}}
-.onlinfo{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.onl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-left:4px solid #2fe6ff}.onl.lobby{border-left-color:var(--acc)}
+.onl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-left:4px solid #2fe6ff}.onl.lobby{border-left-color:var(--acc)}
 .ann{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-left:4px solid var(--cad)}
 .ann.event{border-left-color:var(--acc)}.ann.warn{border-left-color:var(--warn)}.ann p{margin:4px 0 0}
 
@@ -709,11 +709,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 .plannext{width:100%;height:46px;display:block;margin-top:10px;border-radius:8px;background:var(--panel2)}
 
 /* Fahrt-Extras */
-.pring{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:150px;width:150px;height:150px;z-index:6;background:var(--hudbg);border-radius:50%;backdrop-filter:blur(8px)}
-.pring svg{position:absolute;inset:0;width:100%;height:100%}
-.prtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:var(--hudfg,#fff)}
-.prtxt b{font-size:42px;font-weight:700}.prtxt span{font-size:12px;opacity:.75}.prtxt small{font-size:11px;opacity:.75;margin-top:4px}
-@media(max-width:820px){.pring{width:110px;height:110px;bottom:120px}.prtxt b{font-size:30px}}
+
 .zoneedge{position:absolute;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 0 0 var(--zl,3px) var(--zc,#4fd18b),inset 0 0 var(--zw,42px) var(--zc,#4fd18b);opacity:0;transition:opacity .6s,box-shadow .6s}
 .pupbox{position:absolute;left:50%;bottom:180px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:2px solid #ffd23f;background:rgba(20,22,26,.85);color:#fff;font-weight:700;animation:puppulse 1.4s infinite}
 .pupbox span{font-size:24px}.pupbox small{opacity:.7;font-weight:500}.pupbox.active{animation:none;border-color:var(--ok)}
@@ -753,7 +749,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
 /* Anmelden-Knopf in der Kopfleiste */
 .loginbtn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .loginbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
-.lbav{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#1d0d06;font:700 13px Barlow,sans-serif;font-style:normal}
+
 .loginbtn.in{padding-left:4px}
 @media(max-width:900px){.loginbtn span{display:none}.loginbtn{padding:0 8px}.loginbtn.in{padding:0 4px}}
 
@@ -847,7 +843,7 @@ span.badge{display:inline-flex;padding:5px 10px;font-weight:600}span.badge svg{w
   .hud-top:not([data-user]){top:max(6px,env(safe-area-inset-top));transform:translateX(-50%) scale(.68);transform-origin:top center}
   .hud-sub{display:none}
   .hud-right:not([data-user]){transform:translateY(-55%) scale(.68);transform-origin:right center}
-  .pring:not([data-user]){display:none}
+  
   .miniwrap:not([data-user]){width:84px;height:84px}
   .elevwrap:not([data-user]){height:54px;max-width:none;margin-right:calc(min(330px,40vw))}
   .elevtxt{font-size:12px}
@@ -1078,7 +1074,7 @@ html.calm .view.swl, html.calm .view.swr { animation: none; }
 .msg.call span { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 @media (max-width: 520px) { .callwin { min-width: 160px; } .callring { left: 12px; right: 12px; max-width: none; } }
 .callwin .cwbody { position: relative; flex: 1; min-height: 0; background: #000; }
-.callwin .cwremote { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
 .callwin .cwlocal { position: absolute; right: 8px; bottom: 8px; width: 28%; max-width: 140px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,.35); background: #222; transform: scaleX(-1); }
 .callwin .cwwait { position: absolute; inset: 0; display: grid; place-items: center; color: #cfd6dd; font-size: 13px; text-align: center; padding: 10px; }
 .callwin .cwctl { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px; }
@@ -1094,9 +1090,7 @@ html.calm .view.swl, html.calm .view.swr { animation: none; }
 .msgchip { position: relative; font-size: 17px; width: 36px; height: 36px; border: 0; cursor: pointer; }
 .msgchip { display: grid; place-items: center; padding: 0; line-height: 1; }
 .msgchip .mbadge { position: absolute; top: -5px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: var(--acc); color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; font-family: inherit; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
-.msgbtn .mbadge { background: var(--acc); color: #fff; border-radius: 99px; padding: 1px 7px; font-size: 12px; margin-left: 4px; }
-.msgbtn.has { border-color: var(--acc); }
-.hero-lv .msgbtn { align-self: flex-start; margin-bottom: 6px; }
+
 .inboxdlg { width: min(520px, calc(100vw - 24px)); max-height: calc(100vh - 60px); overflow: auto; }
 
 /* Handy hochkant: in der Kopfleiste nur Logo, Nachrichten, Konto und Schnellstart (Geräte, Online-Zähler, Vollbild ausgeblendet) */
@@ -1515,8 +1509,7 @@ body.watchtv .tvprof { height: 15vh; }
 @media (max-width: 820px) { .tbpop { max-height: calc(100dvh - 70px - env(safe-area-inset-bottom) - 12px); } }
 /* Fernbedienung: Optionen und Vollbild */
 .remote .rmhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.remote .rmopts { gap: 8px; align-items: center; }
-.remote .rmwake { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; }
+
 .remote.rmfull { position: fixed; inset: 0; z-index: 9000; background: var(--bg); padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; }
 .remote.rmfull { height: 100dvh; overflow: hidden; gap: 8px; }
 /* Alles passt ohne Scrollen: Knopfraster teilen sich die freie Höhe, der Hilfetext entfällt */
@@ -1615,7 +1608,7 @@ html.pwa .fsbtn, html.pwa #tFull { display: none !important; }
 .toolbar .tbtn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #fff; }
 .tbtn.stop.pulse { outline: none; box-shadow: inset 0 0 0 3px #fff; }
 /* „Mehr“-Menü der Fahrt: Gruppen */
-.tbpop .tbhd { grid-column: 1 / -1; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .7; padding: 2px 2px 0; color: var(--hudfg, #e6ebf0); }
+
 .tbpop .tbexp { grid-column: 1 / -1; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: var(--hudfg, #e6ebf0); font: inherit; font-size: 12px; font-weight: 600; padding: 8px; cursor: pointer; }
 .tbpop .tbexp:hover { background: rgba(255,255,255,.14); }
 .tbpop .tbtn.tbext, .tbpop .tbtn[hidden], .tbpop.xopen .tbtn.tbext[hidden] { display: none; }
@@ -1848,7 +1841,7 @@ html.noptr, html.noptr body { overscroll-behavior-y: contain; }
 html.kbpage body { padding-bottom: var(--kb, 0px); }
 /* Online › Lobby: links offene Gruppenfahrten, darunter „anlegen“; rechts schmale Spalte „Wer ist online“ */
 .lbgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 16px; align-items: start; }
-.lbleft, .lbright, .lbstack, .plstack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lbleft, .lbright, .lbstack{ display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .lbright .plcard .pllist { max-height: max(260px, calc(100dvh - 330px)); overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
 .lbleft .lblist { max-height: max(220px, calc(100dvh - 420px)); overflow-y: auto; overscroll-behavior: contain; }
 @media (min-width: 901px) { .lbright { position: sticky; top: 12px; } }
@@ -1907,11 +1900,7 @@ html.kbpage body { padding-bottom: var(--kb, 0px); }
 /* Doppeltipp auf Strecken ohne Zoomen/Verzögerung */
 .ritem, .rcard { touch-action: manipulation; }
 /* Spiele */
-.gamegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.gamecard{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.gameart{height:120px;display:grid;place-items:center;font-size:64px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.gamebody{padding:14px 16px;display:flex;flex-direction:column;gap:8px}.gamebody h2{margin:0}.gamebody p{margin:0}
-.gamebody .row{align-items:center;gap:12px;flex-wrap:wrap}
+
 body.gaming{overflow:hidden}
 .gamehost{position:fixed;inset:0;z-index:900;background:#0b0f14;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
 .gamehost .pageload{display:grid;place-items:center;height:100%}
@@ -1935,12 +1924,10 @@ body.gaming{overflow:hidden}
 .gameover .row{justify-content:center}.gameover .accent{color:var(--acc);font-weight:700}
 @media (max-width:600px){.ghud>div{min-width:48px;padding:4px 7px}.ghud b{font-size:18px}.gcompass{top:calc(60px + env(safe-area-inset-top))}}
 /* Spiele: Einstellungen, Handy-Steuerung, neue Spiele */
-.gsettings{margin-bottom:14px}.gsettings summary,.gper summary{cursor:pointer;font-weight:600}.gsettings>*+*{margin-top:10px}
-.gsettings .check,.gper .check{display:flex;gap:8px;align-items:center}
+.gsettings{margin-bottom:14px}.gsettings summary{cursor:pointer;font-weight:600}.gsettings>*+*{margin-top:10px}
+.gsettings .check{display:flex;gap:8px;align-items:center}
 .gopt{display:flex;flex-direction:column;gap:4px;margin-top:8px}.gopt>span{font-size:12px;color:var(--soft)}
-.gper{margin:2px 0 6px}
-.gameart{position:relative}.gbest{position:absolute;right:10px;bottom:8px;font-size:12px;background:rgba(0,0,0,.45);color:#fff;padding:3px 8px;border-radius:10px}
-.gamebody .btn.big{width:100%;min-height:50px;font-size:17px}
+
 .gpad.hide,.gamehost .gpad.hide{display:none}
 .gamehost .gquit{width:40px;height:40px;padding:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .genergy,.gbal{position:absolute;left:10px;width:min(240px,46vw);height:14px;border-radius:8px;background:rgba(0,0,0,.5);overflow:visible}
@@ -1980,11 +1967,10 @@ body.gaming{overflow:hidden}
 .gmissions{margin-bottom:12px}.gmissions h2{margin:0;font-size:17px}
 .gmis{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--line)}.gmis>span:nth-child(2){flex:1}.gmis b{color:var(--acc)}
 .gmck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}.gmis.done .gmck{background:var(--ok);border-color:var(--ok);color:#06240f}.gmis.done>span:nth-child(2){text-decoration:line-through;opacity:.6}
-.gamecard{transition:transform .15s}.gamecard:active{transform:scale(.985)}
-.gameart span{transition:transform .3s;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}.gamecard:hover .gameart span{transform:scale(1.12) rotate(-6deg)}
+
 .gstars{position:absolute;left:10px;bottom:6px;font-size:20px;letter-spacing:2px}.gstars i{font-style:normal;color:rgba(0,0,0,.35)}.gstars i.on{color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.8)}
 .gnew{position:absolute;left:10px;top:10px;background:#ff4d6d;color:#fff;font-size:11px;padding:3px 8px;border-radius:8px;animation:gpulse .8s infinite alternate}
-.gamebody .btn.big{box-shadow:0 6px 20px rgba(255,106,61,.35)}.gamebody .center{text-align:center;display:block}
+
 .gbadges{margin-top:14px}.gbadges summary{cursor:pointer;font-weight:700}
 .gbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
 .gbadge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 6px;border-radius:14px;background:var(--panel2);opacity:.45;filter:grayscale(1)}.gbadge span{font-size:28px}.gbadge b{font-size:12px}.gbadge small{font-size:10px;color:var(--soft)}
@@ -2246,7 +2232,7 @@ details.rmtrim{display:block;text-align:center}details.rmtrim summary{cursor:poi
 #gCadBox.ok{background:rgba(79,209,139,.7)}
 
 /* ---- Routenplaner (OpenStreetMap) ---- */
-.optabs{margin-bottom:10px}
+
 .oplayout{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:1000px){.oplayout{grid-template-columns:minmax(0,1fr) 380px}}
 .opmapwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e9e5dd}
@@ -2263,10 +2249,7 @@ details.rmtrim{display:block;text-align:center}details.rmtrim summary{cursor:poi
 .opstats{display:flex;gap:8px}.opstats>div{flex:1;background:var(--panel2);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column}.opstats b{font-size:22px}.opstats small{color:var(--soft);font-size:12px}
 .opele{width:100%;height:90px;display:block}
 .opchecks{display:flex;flex-direction:column;gap:6px}.opchecks .check{display:flex;gap:8px;align-items:center}
-.oprels{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
-.oprel{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:inherit;font:inherit;cursor:pointer}.oprel>span:first-child{font-size:22px}.oprel b{display:block}.oprel small{color:var(--soft)}
-.oprel.on{border-color:#7b3fe4;box-shadow:inset 0 0 0 1px #7b3fe4}
-.opsec{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:var(--panel2)}
+
 .spinner.sm{width:16px;height:16px;border-width:2px;display:inline-block;vertical-align:middle;margin:0 4px}
 .oplayout{align-items:start}.opmapwrap{align-self:start}
 
@@ -2324,11 +2307,7 @@ details.rmtrim{display:block;text-align:center}details.rmtrim summary{cursor:poi
 .foldcard.form>details.fold>.foldbody{display:flex;flex-direction:column;gap:12px}
 .foldcard.form>details.fold>.foldbody>h2,.foldcard.form>details.fold>.foldbody>h3{margin:10px 0 0}
 .foldcard.form>details.fold>.foldbody>p{margin:0}
-details.subfold{border-top:1px dashed var(--line);padding-top:8px}
-details.subfold>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px;list-style:none;padding:4px 0}
-details.subfold>summary::-webkit-details-marker{display:none}
-details.subfold>summary::before{content:'＋ '}details.subfold[open]>summary::before{content:'－ '}
-details.subfold>.subbody{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+
 .osmbox .btn{white-space:normal;max-width:100%;text-align:left}.osmprog{flex-basis:100%}
 
 .hbox.main.ringed{flex:none;aspect-ratio:1;max-width:none}
@@ -2413,12 +2392,6 @@ body.is-admin[data-abuse]:not([data-abuse=""]) .loginbtn.in::after{content:'';po
 /* 3D-Ansicht: Ziehen dreht die Kamera (Browser soll die Geste nicht übernehmen) */
 .ridewrap>canvas#gl{touch-action:none;cursor:grab}
 .ridewrap>canvas#gl:active{cursor:grabbing}
-/* Garmin-Werte (Tagesform, Verbindungen) */
-.gmwell{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin:6px 0}
-.gmwell>div{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border-radius:10px;background:color-mix(in srgb,var(--fg,#fff) 6%,transparent)}
-.gmwell>div>span{font-size:1.05em}
-#fdGarmin{margin:4px 0 8px}
-.fdsug{margin-top:2px}
 /* Fahrzeit klein über der Wattzahl (eigene Zeit-Box entfällt, Watt-Anzeige steht mittig) */
 .hbox.main .htime{display:block;font-size:13px;line-height:1.1;font-weight:700;color:var(--soft);letter-spacing:.02em;position:relative;white-space:nowrap}
 .hbox.main .htime.paused{color:#ffb547}
@@ -2724,7 +2697,7 @@ input,textarea,[contenteditable],.selectable{-webkit-touch-callout:default}
 }
 .hdlinks a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 4px; }
 /* Zähler auf Orange: dunkle Schrift ist deutlich besser lesbar als weiße */
-.msgchip .mbadge, .msgbtn .mbadge, .cprow .cpbadge { color: #1d0d06; }
+.msgchip .mbadge, .cprow .cpbadge{ color: #1d0d06; }
 .cltag { text-shadow: 0 0 2px #000a, 0 1px 2px #000a; } .cltag.sm { font-size: 11px; }
 .wo-foot { flex-wrap: nowrap; } .wo-foot #woTot { white-space: nowrap; font-size: 12px; } .wo-foot .row { flex-wrap: nowrap; }
 @media (max-width: 480px) { .gstats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); gap: 6px; } .gstats:has(> :nth-child(4):last-child) > div { padding: 9px 8px; } .grcf .btn.xs { min-height: 36px; } }

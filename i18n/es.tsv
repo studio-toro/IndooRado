@@ -33,7 +33,6 @@ Verbinden	Conectar
 Trennen	Desconectar
 Herzfrequenz	Frecuencia cardiaca
 Trittfrequenz	Cadencia
-Click-Controller	Mando Click
 Bekannte Geräte suchen	Buscar dispositivos conocidos
 Demo-Geräte	Dispositivos demo
 Demo-Kadenz	Cadencia demo
@@ -402,13 +401,11 @@ Zurücksetzen	Restablecer
 Trainer testen	Probar rodillo
 Steigung #	Pendiente #
 So klappt die Verbindung	Así funciona la conexión
-Den Kadenzsensor kurz drehen, damit er aufwacht.	Gira un poco el sensor de cadencia para despertarlo.
 Weitere Sensoren	Más sensores
 Sensor hinzufügen	Añadir sensor
 Leistung kommt von	La potencia viene de
 Trainer	Rodillo
 Powermeter (falls verbunden)	Potenciómetro (si está conectado)
-Zusätzliche Dienst-UUIDs (optional)	UUID de servicios adicionales (opcional)
 Noch keine weiteren Sensoren.	Aún no hay otros sensores.
 Protokoll	Registro
 Freunde	Amigos
@@ -433,7 +430,6 @@ Welche Daten?	¿Qué datos?
 Deine Rechte.	Tus derechos.
 Passwort anzeigen	Mostrar contraseña
 Profil	Perfil
-Fahrt & Ton	Salida y sonido
 App & Daten	App y datos
 Hilfe	Ayuda
 Familienprofile	Perfiles familiares
@@ -586,7 +582,6 @@ Trainer-Tipps zu Kadenz und Fahrweise	Consejos del entrenador sobre cadencia y t
 Adaptive Workouts	Entrenamientos adaptativos
 Sanfter ERG-Einstieg	Inicio suave de ERG
 Große Wattsprünge über # Sekunden hochfahren	Subir los grandes saltos de vatios en # segundos
-Live-Fahrt an die Companion-Ansicht senden	Enviar la salida en directo a la vista acompañante
 Fahrgefühl	Sensación de pedaleo
 Steigung an den Trainer	Pendiente al rodillo
 ERG, feste Wattzahl	ERG, vatios fijos
@@ -611,7 +606,6 @@ Erinnerung alle	Recordatorio cada
 Automatische Fotos	Fotos automáticas
 Foto alle	Foto cada
 Grafik	Gráficos
-Lautstärken und Musik unter	Volumen y música en
 Ton	Sonido
 Ton an	Sonido activado
 In der Fahrt auch mit Taste M	En la salida también con la tecla M
@@ -680,7 +674,6 @@ Erscheinungsbild	Apariencia
 Thema	Tema
 Wie das Gerät	Como el dispositivo
 Erinnerungen	Recordatorios
-Uhrzeit für die Trainings-Erinnerung	Hora del recordatorio de entrenamiento
 IndooRado als App installieren	Instalar IndooRado como app
 Mapillary-Schlüssel für Straßenbilder	Clave de Mapillary para imágenes de calle
 (optional)	(opcional)
@@ -703,7 +696,7 @@ Wie im Gerät eingestellt	Como en el dispositivo
 Alle Animationen	Todas las animaciones
 Qualität der #D-Welt	Calidad del mundo #D
 Automatisch (hoch)	Automática (alta)
-Hoch: Schatten, weite Sicht	Alta: sombras, vista lejana
+Hoch: Schatten, weite Sicht	Alta: sombras, gran distancia de visión
 Mittel: für Tablets	Media: para tabletas
 Niedrig: für ältere Geräte	Baja: para dispositivos antiguos
 Daten	Datos
@@ -714,7 +707,6 @@ Sicherung herunterladen	Descargar copia de seguridad
 Sicherung einspielen	Restaurar copia de seguridad
 App zurücksetzen	Restablecer app
 Einwilligungen	Consentimientos
-Keine Einwilligungen erteilt.	No hay consentimientos.
 Technik	Técnico
 Fahrten mit Demo-Geräten speichern	Guardar salidas con dispositivos demo
 Version # · lokaler Stand	Versión # · estado local
@@ -731,13 +723,9 @@ Cloud-Speicher	Almacenamiento en la nube
 Fotos der Fahrten	fotos de las salidas
 Beim NAS anmelden	Entrar en el NAS
 Nicht eingerichtet	No configurado
-Erstellen. Quelle: HTTPS, z. B.	Crear. Origen: HTTPS, p. ej.
 Port #. Ziel: HTTPS	Puerto #. Destino: HTTPS
 Port	Puerto
 (für WebDAV: #).	(para WebDAV: #).
-Als NAS-Adresse dann	Luego introduce como dirección del NAS
-eintragen. Als Ordner z. B.	. Como carpeta p. ej.
-NAS hinter einem eigenen Server (VPS, Tunnel)	NAS detrás de tu propio servidor (VPS, túnel)
 Übersicht	Resumen
 Level # · Neuling · FTP # W	Nivel # · Novato · FTP # W
 Abgleichen	Sincronizar
@@ -976,7 +964,6 @@ Acht kurze Sprints mit voller Erholung. Im Sprint frei fahren.	Ocho sprints cort
 Adaptiv	Adaptativo
 Alle # km einsammeln, mit U oder Antippen einsetzen: Feder, Aero, Windschatten-Magnet	Recoge cada # km, úsalo con U o tocando: pluma, aero, imán de rebufo
 Alle Knöpfe sind per Tastatur erreichbar (Tab, Enter). Mit	Todos los botones son accesibles con el teclado (Tab, Enter). Con
-Alles, was du während der Fahrt siehst und wie sie sich anfühlt. Änderungen gelten sofort und auch für die nächste Fahrt. Einzelne Anzeigen verschiebst und vergrößerst du in der Fahrt mit „Anordnen“.	Todo lo que ves durante la salida y cómo se siente. Los cambios se aplican al momento y también a la próxima salida. Mueve y redimensiona cada indicador durante la salida con «Organizar».
 Als Datei speichern: .fit für Garmin/Wahoo oder .zwo	Guardar como archivo: .fit para Garmin/Wahoo o .zwo
 Als PDF / Drucken	PDF / Imprimir
 Am Ende	Al final
@@ -1019,7 +1006,7 @@ Diese Übersicht	Esta vista general
 Dieser Browser bietet kein Web Bluetooth. Nutze Chrome oder Edge auf Android, Windows, macOS oder ChromeOS. Samsung Internet, Firefox und Safari können es nicht.	Este navegador no tiene Web Bluetooth. Usa Chrome o Edge en Android, Windows, macOS o ChromeOS. Samsung Internet, Firefox y Safari no pueden.
 Drei Blöcke im Tempobereich, gut für die Grundlagenausdauer mit Biss.	Tres bloques en zona de tempo, buenos para la resistencia con algo de mordiente.
 Du bestimmst, was hochgeladen wird (z. B. ohne Puls)	Tú decides qué se sube (p. ej. sin pulso)
-Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App › Sicherung herunterladen).	Puedes decidir en cualquier momento qué se sube, borrar tus datos en línea y eliminar tu cuenta por completo (al final de la página de cuenta). Haz también copias de seguridad de tus datos importantes (Ajustes › App › Descargar copia de seguridad).
+Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App & Daten › Sicherung herunterladen).	Puedes decidir en cualquier momento qué se sube, borrar tus datos en línea y eliminar tu cuenta por completo (al final de la página de cuenta). Haz también copias de seguridad de tus datos importantes (Ajustes › App y datos › Descargar copia de seguridad).
 Echte Gebäude	Edificios reales
 Echte Straßenbilder	Imágenes reales de calles
 Echte Straßenbilder (Mapillary)	Imágenes reales de calles (Mapillary)
@@ -1033,8 +1020,6 @@ Einladungen zu Gruppenfahrten	Invitaciones a salidas en grupo
 Einstellungen durchsuchen	Buscar ajustes
 Einstellungen durchsuchen …	Buscar ajustes …
 Einstellungen › App & Daten	Ajustes › App y datos
-Einstellungen › Benachrichtigungen	Ajustes › Notificaciones
-Einstellungen › Fahrt & Ton	Ajustes › Salida y sonido
 Einstellungen › Konto	Ajustes › Cuenta
 Einstellungen › Profil	Ajustes › Perfil
 Erinnerungen und Hinweise des Geräts, solange IndooRado geöffnet ist (auch im Hintergrund). Was genau, wählst du darunter.	Recordatorios y notificaciones del dispositivo mientras IndooRado está abierto (también en segundo plano). Elige abajo qué exactamente.
@@ -1089,7 +1074,6 @@ Hier siehst du deine Watt. Die Farbe zeigt die Trainingszone, der Ring füllt si
 Hochschalten	Subir marcha
 Hochschalten (schwerer)	Subir marcha (más duro)
 Häkchen: anzeigen. Pfeile: Reihenfolge. Begrüßung und wichtige Hinweise bleiben immer oben.	Marca: mostrar. Flechas: orden. El saludo y los avisos importantes siempre quedan arriba.
-Häufig	Frecuentes
 Häuser	Casas
 In der Fahrt	Durante la salida
 In der Zusammenfassung lädt „Zu Strava“ die FIT-Datei und die Bilder herunter, kopiert Titel und Beschreibung und öffnet die Upload-Seite von Strava. Die direkte Verbindung braucht eine eigene Strava-API-App; Strava bietet das inzwischen nur noch mit Abo an.	En el resumen, «A Strava» descarga el archivo FIT y las imágenes, copia título y descripción y abre la página de subida de Strava. Una conexión directa necesita tu propia app de la API de Strava; Strava ya solo la ofrece con suscripción.
@@ -1119,7 +1103,6 @@ Konto-Menü	Menú de la cuenta
 Kraft am Berg: niedrige Kadenz, lange Anstiege bei Sweet Spot und Über-Unter-Wechsel wie bei Attacken.	Fuerza en las subidas: cadencia baja, subidas largas en sweet spot y cambios over-under como ataques.
 Kräftigere Schrift, deutlichere Ränder und Fokusrahmen	Texto más marcado, bordes y marcos de foco más claros
 Körpertemperatur	Temperatura corporal
-Lautstärken, Musik und jedes einzelne Geräusch. In der Fahrt schaltet Taste M den Ton stumm.	Volumen, música y cada sonido. Durante la salida la tecla M silencia el sonido.
 Leertaste	Barra espaciadora
 Leistung, Trittfrequenz, Pedal-Balance	Potencia, cadencia, equilibrio de pedaleo
 Lenkertasten	Botones del manillar
@@ -1157,9 +1140,7 @@ Nächstes Stück	Siguiente pista
 Ohne Cloud-Abgleich siehst du hier nur die Daten dieses Geräts. Unter Einstellungen › Verbindungen einen Cloud-Speicher verbinden (NAS, OneDrive, Google Drive, Dropbox), dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Sin sincronización en la nube aquí solo ves los datos de este dispositivo. Conecta un almacenamiento en Ajustes › Conexiones (NAS, OneDrive, Google Drive, Dropbox) y el móvil mostrará tus salidas, planes y la salida en curso del PC.
 Ohne Geräte kannst du alles im Demo-Modus ausprobieren.	Sin dispositivos puedes probarlo todo en modo demo.
 Ohne Konto bleibt	Sin cuenta
-Ohne Konto bleibt alles wie bisher lokal in diesem Browser.	Sin cuenta todo se queda en local en este navegador, como antes.
 Ohne Passwort: Du bekommst einen #-stelligen Code, den du hier eingibst. Das klappt auch, wenn du die Mail auf dem Handy liest.	Sin contraseña: recibes un código de # cifras que introduces aquí. También funciona si lees el correo en el móvil.
-Online › Events	En línea › Eventos
 Online › Freunde	En línea › Amigos
 Online-Abgleich	Sincronización en línea
 Power-up benutzen	Usar power-up
@@ -1241,7 +1222,6 @@ Was möchtest du verbinden? Die Auswahl zeigt dann nur passende Geräte. Standar
 Wechsel zwischen # und # % FTP. Lehrt, Laktat abzubauen.	Alternando entre # y # % FTP. Enseña a eliminar el lactato.
 Weitere	Otros
 Weitere Räder und Tiere gibt es mit höherem Level, ein paar nur für Entdecker.	Más bicis y animales se desbloquean en niveles altos, algunos solo para exploradores.
-Weiterleiten muss der Proxy dabei mindestens den Pfad	El proxy debe reenviar al menos la ruta
 Welliger Rundkurs durch Wiesen, Wälder und Dörfer.	Circuito ondulado por prados, bosques y pueblos.
 Welt wird aufgebaut …	Construyendo el mundo …
 Werkstatt-Teile	Piezas de taller
@@ -1279,14 +1259,13 @@ auch während der Fahrt	también durante la salida
 aus	desactivado
 aus.	desactivado.
 beamen	teletransportarse
-bleiben im Browser, auf Wunsch auch auf deinem NAS oder in OneDrive, Google Drive oder Dropbox, Fahrten gehen auf Wunsch zu Strava.	se queda en tu navegador, opcionalmente también en tu NAS o en OneDrive, Google Drive o Dropbox; las salidas pueden ir a Strava si quieres.
+bleiben im Browser, auf Wunsch auch in deinem Konto, auf deinem NAS oder in OneDrive, Google Drive oder Dropbox. Fahrten gehen auf Wunsch zu Strava.	se quedan en tu navegador y, si quieres, también en tu cuenta, en tu NAS o en OneDrive, Google Drive o Dropbox. Las salidas pueden ir a Strava si quieres.
 chatten	chatear
 dein	tu
 dem Puls	pulso
 dem Tempo	velocidad
 der Trainer stellt sie im ERG-Modus ein. Ideal mit Trainern ohne Schaltung und Lenkertasten.	el rodillo la ajusta en modo ERG. Ideal para rodillos sin cambios ni botones en el manillar.
 die Anzeigen	los indicadores
-dreimal schnell = Intervall vor/zurück	tres veces rápido = intervalo adelante/atrás
 eigene Workouts aus Bausteinen	entrenamientos propios con bloques
 eine App anlegen (Name z. B. „IndooRado“, Website beliebig).	crea una app (nombre p. ej. «IndooRado», cualquier web).
 einen Cloud-Speicher ein (NAS, OneDrive, Google Drive, Dropbox).	(NAS, OneDrive, Google Drive, Dropbox).
@@ -1344,11 +1323,9 @@ wird bei der Nutzung gefragt	se pregunta al usarlo
 z. B. #fff#-#-#-#-#f#b#fb	p. ej. #fff#-#-#-#-#f#b#fb
 z. B. auf dem Handy	p. ej. en el móvil
 zoomen	zoom
-zum Aufwecken eine Taste drücken	pulsa un botón para despertarlo
 zur eingestellten Uhrzeit, wenn du heute noch nicht gefahren bist	a la hora fijada si hoy no has rodado
 Öffentlicher Client-Schlüssel von mapillary.com › Developers (kostenlos). Ohne Eintrag gilt der Schlüssel des Betreibers, falls vorhanden.	Clave pública de cliente de mapillary.com › Developers (gratis). Sin entrada se usa la clave del operador, si existe.
 Ø Leistung, NP, kJ, kcal und XP unter den Hauptwerten	Potencia media, NP, kJ, kcal y XP bajo los valores principales
-Über den NAS-Ordner alle # Sekunden, so siehst du die Fahrt auf dem Handy	Por la carpeta del NAS cada # segundos, para ver la salida en el móvil
 Überholen	Adelantar
 Überholen ab und zu, manchmal ziemlich knapp. Nur auf asphaltierten Strecken.	Adelantan de vez en cuando, a veces bastante cerca. Solo en rutas asfaltadas.
 Übernommene Fahrten zählen für Fitness, Form, Leistungskurve und Summen, bringen aber keine XP.	Las salidas importadas cuentan para forma física, forma, curva de potencia y totales, pero no dan XP.
@@ -1463,7 +1440,6 @@ Schwächer	Más suave
 Power-up	Power-up
 Hochschalten/Runterschalten bedient die virtuellen Gänge (nur sichtbar, wenn sie aktiv sind), Stärker/Schwächer ändert die Workout-Intensität um # %.	Subir/Bajar cambia las marchas virtuales (solo visible si están activas), Más fuerte/Más suave cambia la intensidad del entrenamiento en un # %.
 Ultra: Städte mit Verkehr und Ampeln, Fußgänger, Tiere, Seen, detailreiche Fahrer (starke Geräte)	Ultra: ciudades con tráfico y semáforos, peatones, animales, lagos, ciclistas detallados (dispositivos potentes)
-Hoch: Schatten, weite Sicht (bisherige Grafik)	Alta: sombras, gran distancia de visión (gráficos anteriores)
 Automatisch (ultra)	Automático (ultra)
 Automatisch (mittel)	Automático (media)
 Automatisch (niedrig)	Automático (baja)
@@ -1471,13 +1447,9 @@ Automatisch (Grafik-Test)	Automático (prueba gráfica)
 Ultra (detailreich)	Ultra (detallado)
 Grafik-Test starten	Iniciar prueba gráfica
 Teste …	Probando …
-Noch nicht getestet	Aún no probado
 Ergebnis	Resultado
 # ms pro Bild	# ms por fotograma
-Für „Automatisch“ gilt jetzt	“Automático” ahora significa
 Grafik-Test	Prueba gráfica
-Ändern unter Einstellungen › App	Cámbialo en Ajustes › App
-Städte, Verkehr, Tiere und Seen in voller Pracht	ciudades, tráfico, animales y lagos con todo detalle
 Ultra	Ultra
 Niedrig	Baja
 Fahrt gespeichert	Recorrido guardado
@@ -1587,7 +1559,6 @@ Mittelalter: Ritterburg Falkenstein	Edad Media: castillo de Falkenstein
 # km auf Lehmwegen: eine Burg auf dem Hügel mit Mauern, Türmen und Fahnen, Fachwerkdorf mit Marktplatz, Windmühle, ein Turnierplatz mit Rittern – und Ritter, die neben dir reiten.	# km por caminos de tierra: un castillo en la colina con murallas, torres y estandartes, un pueblo de entramado con plaza del mercado, un molino, un torneo de caballeros – y caballeros que cabalgan a tu lado.
 Grafikqualität und Grafik-Test findest du unter	La calidad gráfica y la prueba gráfica están en
 App-Thema und Datensicherung findest du unter	El tema de la app y la copia de seguridad están en
-Ausgegraut = gilt erst ab der nächsten Fahrt.	En gris = se aplica a partir del próximo recorrido.
 Gilt ab der nächsten Fahrt – während der Fahrt nicht änderbar	Se aplica a partir del próximo recorrido; no se puede cambiar durante el recorrido
 Gewitter	Tormenta
 Schnee	Nieve
@@ -1602,7 +1573,7 @@ Mikrofon nicht erlaubt	Micrófono no permitido
 Dieser Browser kann keine Spracheingabe (Chrome, Edge oder Safari nehmen)	Este navegador no admite entrada de voz (usa Chrome, Edge o Safari)
 Chat mit Freunden – auch während der Fahrt	Chatea con amigos, también mientras ruedas
 Chats	Chats
-Zum Chatten mit deinem IndooRado-Konto anmelden (Online › Konto)	Inicia sesión con tu cuenta IndooRado para chatear (Online › Cuenta)
+Zum Chatten mit deinem IndooRado-Konto anmelden (Einstellungen › Konto)	Inicia sesión con tu cuenta IndooRado para chatear (Ajustes › Cuenta)
 Noch keine Freunde	Aún no tienes amigos
 Freunde hinzufügen unter Online › Freunde.	Añade amigos en Online › Amigos.
 Noch keine Nachrichten	Aún no hay mensajes
@@ -1621,7 +1592,6 @@ Unter Konto lesen und antworten	Leer y responder en Cuenta
 🐒 Geschafft! Die Affen feiern mit dir	🐒 ¡Lo lograste! Los monos celebran contigo
 🛠️ Antwort der Admins – unter Konto lesen	🛠️ Respuesta de los admins – léela en Cuenta
 Installierte App immer im Vollbild	App instalada siempre en pantalla completa
-Handy und Tablet: Vollbild schon beim ersten Antippen nach dem Öffnen, nicht erst bei der Fahrt. Neu laden durch Herunterziehen ganz oben	Móvil y tableta: pantalla completa desde el primer toque al abrir, no solo al rodar. Desliza hacia abajo arriba del todo para recargar
 Im Browser. Die installierte App bleibt mit der Einstellung darunter ohnehin im Vollbild	En el navegador. Con el ajuste de abajo, la app instalada ya se queda en pantalla completa
 🔄 Kadenz #–# U/min	🔄 Cadencia #–# rpm
 🔄 Niedrige Kadenz #–# U/min	🔄 Cadencia baja #–# rpm
@@ -1639,13 +1609,11 @@ Spiele	Juegos
 Ruinen-Sprint	Sprint de ruinas
 Stadt-Slalom	Slalom urbano
 Stadt-Labyrinth	Laberinto urbano
-Dein Avatar, deine Welt – mit kleinen Spielideen.	Tu avatar, tu mundo, con pequeños juegos.
 ⚡ Trainer verbunden: deine Watt bestimmen das Tempo.	⚡ Rodillo conectado: tus vatios marcan el ritmo.
 Ohne Trainer fährt das Rad automatisch; mit Trainer bestimmen deine Watt das Tempo.	Sin rodillo la bici avanza sola; con rodillo tus vatios marcan el ritmo.
 Flucht durch den Dschungel: über Baumstämme springen, Felsbrocken ausweichen und an den Ruinen rechtzeitig abbiegen.	Huye por la selva: salta troncos, esquiva rocas y gira a tiempo en las ruinas.
 Drei Spuren voller Lieferwagen, Absperrungen und entgegenkommender Busse. Münzen sammeln, Turbo und Magnet nutzen.	Tres carriles llenos de furgonetas, vallas y autobuses de frente. Recoge monedas, usa turbo e imán.
 Verwinkelte Altstadt mit vielen Kreuzungen und Sackgassen. Wenden, neuen Weg suchen und den Stadtausgang finden.	Casco antiguo laberíntico con muchos cruces y callejones sin salida. Da la vuelta, busca otro camino y encuentra la salida.
-Profi: ohne Kompass, größere Stadt	Pro: sin brújula, ciudad más grande
 Welt wird gebaut …	Construyendo el mundo …
 Geschafft!	¡Lo lograste!
 Erwischt!	¡Choque!
@@ -1737,7 +1705,6 @@ Erfolge, Bestwerte und XP werden berechnet …	Calculando logros, récords y XP 
 Trainer-Modell	Modelo de rodillo
 Automatisch erkennen	Detectar automáticamente
 Anderes / unbekanntes Gerät	Otro / dispositivo desconocido
-⏸ Ausgegraute Einstellungen gelten erst ab der nächsten Fahrt. Wetter und Tageszeit änderst du während der Fahrt im Wetter-Menü (Taste W), den Widerstand über die Knopfleiste.	⏸ Los ajustes en gris se aplican a partir de la próxima salida. El tiempo y la hora se cambian durante la salida en el menú del tiempo (tecla W), la resistencia en la barra de botones.
 Gilt ab der nächsten Fahrt	Se aplica desde la próxima salida
 Takt-Tritt	Pedal al ritmo
 SPIEL DES TAGES	JUEGO DEL DÍA
@@ -1780,7 +1747,6 @@ Weiter!	¡Sigue!
 Rausch vorbei	Frenesí terminado
 Routenplaner	Planificador de rutas
 Route planen	Planificar ruta
-Offizielle Radrouten	Rutas ciclistas oficiales
 Ort suchen …	Buscar lugar …
 Suchen	Buscar
 Touren	Cicloturismo
@@ -1797,13 +1763,11 @@ Wald, Wasser und Felder	Bosques, agua y campos
 Aus OpenStreetMap laden	Cargar de OpenStreetMap
 Im Kartenausschnitt suchen	Buscar en la vista del mapa
 Nach Name suchen	Buscar por nombre
-In den Planer übernehmen	Pasar al planificador
 Echte Karten (OpenStreetMap)	Mapas reales (OpenStreetMap)
 Karte (Minikarte und große Karte) bei echten Strecken	Mapa (minimapa y mapa grande) en rutas reales
 Gelände (gezeichnet, offline)	Terreno (dibujado, sin conexión)
 Radkarte (CyclOSM)	Mapa ciclista (CyclOSM)
 Topografisch (OpenTopoMap)	Topográfico (OpenTopoMap)
-Keine Radrouten gefunden.	No se encontraron rutas ciclistas.
 Nichts gefunden	Nada encontrado
 Teil	Parte
 Ende	Fin
@@ -1862,27 +1826,10 @@ Auswählen · Strecke ›	Elegir · Ruta ›
 Drohnenflug im Stand und am Ziel	Vuelo de dron parado y en la meta
 Stehst du länger als ein paar Sekunden, kreist die Kamera langsam um dich und zeigt die Landschaft; beim Losfahren gleitet sie zurück. Auf der 3D-Ansicht kannst du die Kamera außerdem jederzeit mit Finger oder Maus drehen und zoomen	Si te detienes más de unos segundos, la cámara gira lentamente a tu alrededor y muestra el paisaje; al volver a pedalear regresa suavemente. Además, puedes girar y hacer zoom en la vista 3D en cualquier momento con el dedo o el ratón
 ✓ vorgemerkt	✓ previsto
-FIT-Datei speichern und den Import von Garmin Connect öffnen	Guardar archivo FIT y abrir la importación de Garmin Connect
-FIT-Datei gespeichert – in Garmin Connect auf „Datei importieren“ ziehen	Archivo FIT guardado: arrástralo a «Importar datos» en Garmin Connect
-Garmin Connect verbinden	Conectar Garmin Connect
-Mit Garmin verbinden	Conectar con Garmin
 Schlüssel ändern / trennen	Cambiar clave / desconectar
-Heutige Werte anzeigen	Ver valores de hoy
 Fahrten übernehmen › Verlauf	Importar salidas › Historial
-Garmin-Werte in der Tagesform-Abfrage	Valores de Garmin en la consulta de forma del día
-Gewicht aus Garmin übernehmen	Tomar el peso de Garmin
-⌚ Aus Garmin übernehmen	⌚ Importar de Garmin
-Fahrten aus Garmin übernehmen	Importar salidas de Garmin
-⌚ Garmin, letzte Nacht	⌚ Garmin, anoche
-Garmin heute	Garmin hoy
 Schlaf	Sueño
 Speichern und prüfen	Guardar y comprobar
-✅ Garmin verbunden	✅ Garmin conectado
-Garmin getrennt	Garmin desconectado
-Garmin ist nicht verbunden	Garmin no está conectado
-Für Garmin bitte mit deinem IndooRado-Konto anmelden	Para Garmin, inicia sesión con tu cuenta de IndooRado
-Erst unter Einstellungen › Verbindungen mit Garmin verbinden	Primero conecta Garmin en Ajustes › Conexiones
-Keine Rad-Aktivitäten in diesem Zeitraum gefunden	No hay actividades de ciclismo en este periodo
 klarer Himmel	cielo despejado
 ein Gewitter zieht auf	se acerca una tormenta
 es beginnt zu schneien	empieza a nevar
@@ -2672,8 +2619,6 @@ je Training	por entrenamiento
 Pausentimer nach jedem Satz automatisch starten	Iniciar el temporizador de descanso tras cada serie
 Bildschirm während des Trainings anlassen	Mantener la pantalla encendida durante el entrenamiento
 gefühlte Anstrengung #–#	esfuerzo percibido #–#
-RPE-Spalte	Columna RPE
-RPE-Spalte (gefühlte Anstrengung #–#) anzeigen	Mostrar columna RPE (esfuerzo percibido #–#)
 Gleich geht’s los	Prepárate
 Pause vorbei – nächster Satz!	Descanso terminado: ¡siguiente serie!
 Pause vorbei	Descanso terminado
@@ -3285,7 +3230,6 @@ Körperwerte	Medidas corporales
 Einheiten im Detail	Sesiones en detalle
 Gefühl	Sensación
 Notiz:	Nota:
-Unter Einstellungen › Verbindungen einen Cloud-Speicher verbinden (NAS, OneDrive, Google Drive, Dropbox), dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Conecta un almacenamiento en la nube en Ajustes › Conexiones (NAS, OneDrive, Google Drive, Dropbox) y el móvil mostrará tus salidas, planes y la salida en curso del PC.
 Die Auswahl gilt auf diesem Gerät.	La selección se aplica en este dispositivo.
 Die Auswahl wird über den Cloud-Speicher an IndooRado auf dem PC übertragen und ist dort beim nächsten Öffnen bereit.	La selección se envía a IndooRado en el PC a través de la nube y estará lista allí la próxima vez que lo abras.
 Kopieren nicht möglich	No se puede copiar
@@ -4007,7 +3951,6 @@ Legende	Leyenda
 Halsband	Collar
 Halstuch	Pañuelo
 Rennbrille	Gafas de carrera
-Goldkette	Cadena de oro
 Du bist dran! § übergibt dir den Stab	¡Te toca! § te pasa el testigo
 § lädt dich zu einem gemeinsamen Vorhaben ein	§ te invita a un proyecto común
 Staffel und gemeinsame Reisen	Relevos y viajes en grupo
@@ -4054,12 +3997,10 @@ in drei Stufen,	en tres niveles,
 (Online): gemeinsame Weltreise und	(Online): vuelta al mundo en grupo y
 . Wer seine Etappe geschafft hat, übergibt den Stab automatisch, der Nächste bekommt eine Meldung.	. Quien termina su etapa pasa el testigo automáticamente; la siguiente persona recibe un aviso.
 (Online): Fahrten, Rekorde und Abzeichen von Freunden mit Applaus und Kommentar. Du teilst nur, was du dort einschaltest.	(Online): salidas, récords e insignias de amigos, con aplausos y comentarios. Solo compartes lo que actives ahí.
-(Online › Events & Teams): Teams erobern jede Woche Felder, indem sie die Strecke dazu fahren.	(Online › Eventos y equipos): los equipos conquistan casillas cada semana rodando la ruta correspondiente.
 in der Auswertung: ob dein Puls bei gleicher Leistung wegdriftet.	en el análisis: si tu pulso se desvía con la misma potencia.
 (Fortschritt & Saison): Kette, Reifen und Bremsen nutzen sich ab. Auf Wunsch mit Erinnerungen für dein echtes Rad.	(Progreso y temporada): la cadena, las cubiertas y los frenos se desgastan. Con recordatorios para tu bici real si quieres.
 auf der Startseite und	en la página de inicio y
 unter Fortschritt, als Bilder zum Teilen.	en Progreso, como imágenes para compartir.
-(Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Ajustes › Avatar) crece con vuestros kilómetros. Estaciones, esfuerzo, huellas y cámara lenta se ajustan en Salida y sonido.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	Al inscribirte en un evento se guarda que estás inscrito (los demás solo ven el número de inscripciones). En la batalla por los territorios se guardan cada semana los kilómetros de tu equipo por ruta (solo es público el total del equipo); las entradas individuales se borran a los # días y los totales de equipo a las # semanas. En un equipo, los demás miembros ven tu nombre visible («Miembro privado» si tu perfil es privado), tu nivel y tus kilómetros de los últimos # días.
 Neuigkeiten (freiwillig)	Novedades (voluntario)
 Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Solo si lo activas en Online › Amigos › Novedades, tus amigos confirmados ven entradas sobre tus salidas (ruta, entrenamiento, distancia, duración, desnivel), récords, insignias o lugares de la vuelta al mundo, además de aplausos y comentarios. Nunca se incluyen pulso ni potencia. Si desactivas un tipo, sus entradas se borran; si no, a los # días.
@@ -4258,7 +4199,6 @@ Wie verspielt soll die Fahrt sein?	¿Qué tan divertida debe ser la salida?
 Nur Landschaft und Training: keine Portale, Actionszenen, Ereignisse oder Power-ups	Solo paisaje y entrenamiento: sin portales, escenas de acción, eventos ni power-ups
 Alles dabei, in ruhigem Abstand	Todo incluido, con calma entre cada cosa
 Alles dabei und doppelt so oft: Portale, Actionszenen, Ereignisse und Tiere	Todo incluido y el doble de frecuente: portales, escenas de acción, eventos y animales
-Eigene Mischung aus den Schaltern unten	Tu propia mezcla con los interruptores de abajo
 Bilder pro Sekunde	Imágenes por segundo
 Automatisch (etwa #, im Stand weniger)	Automático (unas #, menos en parado)
 #: spart Strom, Gerät bleibt kühler	#: ahorra energía, el dispositivo se calienta menos
@@ -4315,7 +4255,6 @@ Demo-Geräte sind an	Dispositivos demo activos
 Bekannte Geräte werden gesucht …	Buscando dispositivos conocidos …
 Der Browser hat sich noch keine Geräte gemerkt. Wähle sie einmal über „Verbinden“ aus.	El navegador aún no recuerda ningún dispositivo. Elígelos una vez con «Conectar».
 Trainer einstellen	Ajustes del rodillo
-Modell, Höchstleistung und Fahrgefühl	Modelo, potencia máxima y sensaciones
 Wenn die Zielwatt nicht genau ankommen	Si no se alcanzan los vatios objetivo
 Nimmt er Befehle an?	¿Acepta órdenes?
 Sensoren und Tasten	Sensores y botones
@@ -4575,8 +4514,8 @@ Die Fahrt ist zu kurz für einen Geist	La salida es demasiado corta para un fant
 Freunde fahren gegen deine Fahrt auf	Tus amigos corren contra tu salida en
 (# km in #): Du erscheinst bei ihnen als durchsichtiger Fahrer mit deinem Namen und Trikot.	(# km en #): apareces como un ciclista transparente con tu nombre y tu maillot.
 Enthalten sind nur Strecke, Name, Aussehen, Tag und deine Position alle # Sekunden – kein Puls, keine Watt.	Solo incluye ruta, nombre, aspecto, día y tu posición cada # segundos: ni pulso ni vatios.
-Fahr gegen mich auf #! Datei in IndooRado unter Aktivitäten › Importieren › Geist öffnen.	¡Corre contra mí en #! Abre el archivo en IndooRado en Actividades › Importar › Fantasma.
-Fahr gegen mich auf §! Datei in IndooRado unter Aktivitäten › Importieren › Geist öffnen.	¡Corre contra mí en §! Abre el archivo en IndooRado en Actividades › Importar › Fantasma.
+Fahr gegen mich auf #! Datei in IndooRado unter Fahrten › Importieren › Geist öffnen.	¡Corre contra mí en #! Abre el archivo en IndooRado en Salidas › Importar › Fantasma.
+Fahr gegen mich auf §! Datei in IndooRado unter Fahrten › Importieren › Geist öffnen.	¡Corre contra mí en §! Abre el archivo en IndooRado en Salidas › Importar › Fantasma.
 Geister fahren automatisch mit, wenn du ihre Strecke wählst (bis zu fünf gleichzeitig). Du erhältst sie als Datei (.vvghost) oder Code von Freunden.	Los fantasmas ruedan contigo automáticamente cuando eliges su ruta (hasta cinco a la vez). Los recibes de tus amigos como archivo (.vvghost) o código.
 Datei öffnen	Abrir archivo
 oder Code einfügen	o pegar código
@@ -4626,7 +4565,6 @@ Ride On von	Ride On de
 Hole # ein	Alcanza a #
 Hole § ein	Alcanza a §
 Anzeige, Ton und Hinweise	Pantalla, sonido y avisos
-Automatisch nach Uhrzeit und Tag	Automático según la hora y el día
 In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	Durante la salida, con «Ordenar» puedes mover, ampliar, ocultar o añadir cada indicador. Plantillas: #.
 Ziel und Plan	Objetivo y plan
 Möchtest du gleich mit einem Trainingsplan starten?	¿Quieres empezar ya con un plan de entrenamiento?
@@ -5093,9 +5031,8 @@ Puls sehr hoch, Intensität −#	Pulso muy alto, intensidad −#
 Puls sehr hoch, Intensität −	Pulso muy alto, intensidad −
 Puls sehr hoch: Intensität −#	Pulso muy alto: intensidad −#
 Puls sehr hoch: Intensität −	Pulso muy alto: intensidad −
-Trainer erreicht das Ziel nicht, Max-Leistung im Profil prüfen	El rodillo no alcanza el objetivo, revisa la potencia máx. en el perfil
 Demo-Geräte: die Fahrt wird trotzdem gespeichert (App-Einstellungen)	Dispositivos demo: la salida se guarda igualmente (ajustes de la app)
-Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von # W (Profil › Gerät)	Marchas virtuales: limitadas a la potencia máx. de tu rodillo de # W (perfil › dispositivo)
+Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von # W (Geräte › Trainer einstellen)	Marchas virtuales: limitadas a la potencia máx. de tu rodillo de # W (Dispositivos › Ajustes del rodillo)
 XP Überholt	XP Adelantado
 Du hast # überholt!	¡Has adelantado a #!
 Du hast § überholt!	¡Has adelantado a §!
@@ -5293,7 +5230,7 @@ Durch Knöpfe und Felder springen	Saltar entre botones y campos
 Knopf auslösen	Pulsar botón
 Dialog schließen	Cerrar ventana
 Überall	En todas partes
-Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Tasten anlernen belegen.	Puedes asignar los botones del manillar de tu rodillo o de un mando Bluetooth en Dispositivos › Aprender botones.
+Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Lenkertasten belegen.	Puedes asignar los botones del manillar de tu rodillo o de un mando Bluetooth en Dispositivos › Botones del manillar.
 Tour: Ergebnis nicht gespeichert	Tour: resultado no guardado
 schema.sql neu ausführen	volver a ejecutar schema.sql
 Fünf Etappen in dieser Woche. Fahr jede Strecke einmal komplett (bzw. eine volle Runde) – die schnellste Zeit je Etappe zählt.	Cinco etapas esta semana. Haz cada ruta completa una vez (o una vuelta entera): cuenta el mejor tiempo de cada etapa.
@@ -5305,7 +5242,7 @@ Bitte bei Strava das Hochladen von Aktivitäten erlauben	Permite en Strava la su
 Nicht mit Strava verbunden	No conectado con Strava
 Strava verarbeitet die Fahrt …	Strava está procesando la salida …
 Strava braucht länger, die Aktivität erscheint gleich in deinem Profil	Strava tarda más, la actividad aparecerá enseguida en tu perfil
-Strava erlaubt diesen Zugriff nicht. Unter Profil die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.	Strava no permite este acceso. En Perfil, desconecta Strava y vuelve a conectarlo para poder leer rutas y actividades.
+Strava erlaubt diesen Zugriff nicht. Unter Einstellungen › Verbindungen die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.	Strava no permite este acceso. En Ajustes › Conexiones, desconecta Strava y vuelve a conectarlo para poder leer rutas y actividades.
 Für Fotos der echten Straße fragt IndooRado den Dienst	Para las fotos de la calle real, IndooRado consulta el servicio
 (Meta Platforms Ireland Ltd.) nach Bildern entlang deiner Strecke. Dabei werden Kartenausschnitte deiner Strecke und – technisch bedingt – deine IP-Adresse an Mapillary übertragen.	(Meta Platforms Ireland Ltd.) sobre imágenes a lo largo de tu ruta. Se envían a Mapillary zonas del mapa de tu ruta y, por razones técnicas, tu dirección IP.
 Online-Daten sind verschlüsselt: bitte unter Konto › Tresor das Tresor-Passwort eingeben.	Los datos en línea están cifrados: introduce la contraseña en Cuenta › Caja fuerte.
@@ -5420,7 +5357,7 @@ ans	a la
 und wenn deine	y cuando tu
 in Gefahr ist	está en peligro
 wenn ein Freund gerade fährt	cuando un amigo está rodando
-Jede Art lässt sich später einzeln abwählen: Einstellungen › App & Daten › Benachrichtigungen. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	Cada tipo se puede desactivar después por separado: Ajustes › App y datos › Notificaciones. Mensajes y llamadas con la app cerrada necesitan una cuenta; el aviso (sin el contenido) va cifrado por el servicio push de tu dispositivo.
+Jede Art lässt sich später einzeln abwählen: Einstellungen › Mitteilungen & Privatsphäre. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	Cada tipo se puede desactivar después por separado: Ajustes › Avisos y privacidad. Mensajes y llamadas con la app cerrada necesitan una cuenta; el aviso (sin el contenido) va cifrado por el servicio push de tu dispositivo.
 Aktivieren	Activar
 Benachrichtigungen an	Notificaciones activadas
 Wird vorbereitet …	Preparando …
@@ -5475,7 +5412,7 @@ Nicht mehr fragen	No volver a preguntar
 Los geht’s	¡Vamos!
 Zeit wählen	Elegir tiempo
 auf # min gekürzt	acortado a # min
-Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt & Ton	Pregunta de forma del día desactivada: actívala en Ajustes › Salida y sonido
+Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt	Pregunta de forma del día desactivada: actívala en Ajustes › Salida
 Verpasster Anruf	Llamada perdida
 Chat öffnen	Abrir chat
 # hat nicht abgenommen	# no ha contestado
@@ -5517,11 +5454,11 @@ anderes Konto	otra cuenta
 Dieses Konto ist auch in dieser App angemeldet – Anrufen nicht möglich	Esta cuenta también está en esta app: no se puede llamar
 Anrufe (Video und Sprache)	Llamadas (vídeo y voz)
 Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. Nachrichten gehen weiter. Standardmäßig an.	Desactivado, nadie puede llamarte ni tú a nadie. Los mensajes siguen funcionando. Activado por defecto.
-📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Las llamadas están desactivadas: actívalas en Ajustes › Notificaciones
+📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre	📵 Las llamadas están desactivadas: actívalas en Ajustes › Avisos y privacidad
 Hier gibt es kein Straßenbild	Aquí no hay foto de calle
 Straßenbilder für diese Fahrt ausblenden	Ocultar fotos de calle en esta salida
 Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Fotos de calle desactivadas en esta salida · de forma permanente en Ajustes avanzados
-Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Las llamadas están desactivadas en tus ajustes: actívalas en Ajustes › Notificaciones
+Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre	Las llamadas están desactivadas en tus ajustes: actívalas en Ajustes › Avisos y privacidad
 ⛶ Vollbild	⛶ Pantalla completa
 Fernbedienung bildschirmfüllend	Mando a pantalla completa
 Dieser Browser kann das Display nicht anlassen – bitte in den Geräte-Einstellungen die Bildschirmzeit verlängern	Este navegador no puede mantener la pantalla encendida: amplía el tiempo de pantalla en los ajustes del dispositivo
@@ -6693,22 +6630,12 @@ Schranke übersehen!	¡No has visto la barrera!
 Zusammenstoß!	¡Choque!
 Handy neigen zum Lenken	Inclina el móvil para girar
 ◀ ▶ halten oder wischen zum Lenken	Mantén ◀ ▶ o desliza para girar
-Garmin-Weiterleitung nicht erreichbar	Reenvío de Garmin no accesible
 Die Garmin-Funktion ist auf dem Server noch nicht eingerichtet (Supabase › Edge Functions › „garmin“)	La función de Garmin aún no está configurada en el servidor (Supabase › Edge Functions › «garmin»)
-Garmin hat den Schlüssel abgelehnt – abgelaufen oder gelöscht? Unter Verbindungen neu eintragen	Garmin ha rechazado la clave: ¿caducada o eliminada? Introdúcela de nuevo en Conexiones
-Garmin meldet zu viele Abfragen – bitte später noch einmal	Garmin indica demasiadas consultas: inténtalo más tarde
-einen Schlüssel erstellen und hier einfügen. Garmin zeigt ihn nur einmal an.	crear una clave y pegarla aquí. Garmin solo la muestra una vez.
-Der Schlüssel bleibt nur auf diesem Gerät (nicht im Abgleich, nicht in Sicherungen). Abfragen laufen über die IndooRado-Funktion „garmin“ und brauchen ein angemeldetes IndooRado-Konto. Nur lesend: Fahrten, Tagesform-Werte und Gewicht.	La clave queda solo en este dispositivo (no se sincroniza ni va en las copias). Las consultas pasan por la función «garmin» de IndooRado y necesitan una cuenta con sesión iniciada. Solo lectura: salidas, valores de forma del día y peso.
 Der Schlüssel scheint unvollständig	La clave parece incompleta
-§ Hochladen zu Garmin geht über diese Schnittstelle nicht – dafür in der Auswertung „Garmin Connect“ (FIT-Datei importieren).	§ Por esta interfaz no se puede subir a Garmin: usa «Garmin Connect» en el análisis (importar archivo FIT).
 Für heute liegen noch keine Werte vor.	Aún no hay valores para hoy.
 Ruhepuls erhöht	Pulso en reposo elevado
 Ruhepuls leicht erhöht	Pulso en reposo algo elevado
-Garmin: keine Wägung in den letzten # Tagen	Garmin: ningún pesaje en los últimos # días
-⚖️ Gewicht aus Garmin: § kg	⚖️ Peso de Garmin: § kg
-Lade Liste von Garmin …	Cargando lista de Garmin …
 Fahrt § von § …	Salida § de § …
-Garmin-Fahrt	Salida de Garmin
 Geist löschen	Eliminar fantasma
 👻 § auf § hinzugefügt	👻 § añadido a §
 Abstand zum Geist	Distancia al fantasma
@@ -6785,7 +6712,7 @@ Overpass (§) antwortet mit §	Overpass (§) responde con §
 Overpass (§) antwortet nicht	Overpass (§) no responde
 OpenStreetMap-Server (Overpass) sind gerade ausgelastet. Bitte später erneut versuchen.	Los servidores de OpenStreetMap (Overpass) están saturados. Inténtalo más tarde.
 Wir haben einen Anmeldecode an	Hemos enviado un código de acceso a
-Anmeldung dort nötig (Einstellungen › App & Daten)	Hay que iniciar sesión allí (Ajustes › App y datos)
+Anmeldung dort nötig (Einstellungen › Verbindungen)	Hay que iniciar sesión allí (Ajustes › Conexiones)
 Bei Abweichungen gewinnt der Stand im Konto	Si hay diferencias, gana el estado de la cuenta
 #. QR-Code mit der Authenticator-App scannen.	#. Escanea el código QR con la app de autenticación.
 🔓 Tresor aus	🔓 Caja fuerte desactivada
@@ -6808,7 +6735,6 @@ Keine lesbaren Messwerte gefunden.	No se han encontrado valores legibles.
 Bitte mindestens einen Abschnitt anlegen	Crea al menos un bloque
 Neuen Code erzeugen, der alte wird ungültig	Crear un código nuevo; el antiguo deja de valer
 Wer dich finden, anrufen und anschreiben darf und ob Freunde deine Fahrten sehen:	Quién puede encontrarte, llamarte y escribirte, y si tus amigos ven tus salidas:
-Einstellungen › Benachrichtigungen & Privatsphäre	Ajustes › Notificaciones y privacidad
 Chat löschen	Eliminar chat
 § ist auch in dieser App als Konto angemeldet – Anrufe zwischen Konten in derselben App gehen nicht. Entfernen: Konto-Menü oben rechts, beim Konto auf ✕ tippen.	§ también tiene la sesión iniciada en esta app: no se puede llamar entre cuentas de la misma app. Para quitarla: menú de cuenta arriba a la derecha, toca ✕ en la cuenta.
 🔕 § empfängt gerade keine Nachrichten.	🔕 § no recibe mensajes ahora.
@@ -6828,7 +6754,6 @@ Ausgang nach § gefunden	Salida encontrada tras §
 § m · § Höhenmeter	§ m · § m de desnivel
 Spiel konnte nicht gestartet werden:	No se pudo iniciar el juego:
 §. Eine Woche mit weniger Sätzen und leichterem Gewicht beugt Plateaus und Überlastung vor.	§. Una semana con menos series y menos peso previene estancamientos y sobrecargas.
-Rad-Aktivitäten mit Originaldatei, braucht Garmin-Schlüssel und Anmeldung	Actividades de bici con archivo original; requiere clave de Garmin e inicio de sesión
 § Fahrten aus Strava übernommen§	§ salidas importadas de Strava§
 § Fahrten aus Strava übernommen	§ salidas importadas de Strava
 Keine neuen Fahrten gefunden	No se han encontrado salidas nuevas
@@ -7276,10 +7201,10 @@ Steigungsgefühl virtuelle Gänge	Sensación de pendiente con marchas virtuales
 Noch kein Trainer verbunden.	Aún no hay ningún rodillo conectado.
 Standard bzw. was der Trainer meldet	Estándar o lo que indique el rodillo
 Unbekanntes Gerät? Max. Leistung aus dem Datenblatt eintragen (im Zweifel eher niedriger) und unten mit „Rolle trimmen“ kalibrieren. Pulsgurte, Trittfrequenz- und Leistungssensoren nutzen Bluetooth-Standards und funktionieren ohne weitere Einstellung.	¿Dispositivo desconocido? Introduce la potencia máx. de la ficha técnica (en caso de duda, algo menos) y calibra abajo con «Calibrar rodillo». Las bandas de pulso y los sensores de cadencia y potencia usan estándares Bluetooth y funcionan sin más ajustes.
-Der Trainer meldet keinen Widerstandsbereich (die App nimmt # … # an). Max. Trainerleistung im Profil:	El rodillo no indica rango de resistencia (la app supone # … #). Potencia máx. del rodillo en el perfil:
+Der Trainer meldet keinen Widerstandsbereich (die App nimmt # … # an). Eingestellte Max. Trainerleistung:	El rodillo no indica rango de resistencia (la app supone # … #). Potencia máx. del rodillo ajustada:
 Der Trainer meldet einstellbaren Widerstand	El rodillo indica resistencia ajustable
 und regelbare Leistung	y potencia regulable
-. Max. Trainerleistung im Profil:	. Potencia máx. del rodillo en el perfil:
+. Eingestellte Max. Trainerleistung:	. Potencia máx. del rodillo ajustada:
 Die App schickt dem Trainer etwas mehr (oder weniger) als die Ziel-Watt, damit am Ende die Ziel-Watt ankommen.	La app envía al rodillo algo más (o menos) que los vatios objetivo para que al final lleguen los vatios correctos.
 Die App stellt die Bremse selbst ein und regelt jede Sekunde nach, bis die Watt passen. Hilft, wenn der ERG-Modus des Trainers oben herum schwächelt.	La app ajusta el freno ella misma y corrige cada segundo hasta que cuadran los vatios. Ayuda si el modo ERG del rodillo flojea por arriba.
 dein NAS oder deinen Cloud-Speicher (OneDrive, Google Drive, Dropbox, WebDAV). Dann liegen deine Workout-Sammlungen dort und nur dort.	tu NAS o tu nube (OneDrive, Google Drive, Dropbox, WebDAV). Así tus colecciones de entrenamientos están allí y solo allí.
@@ -7290,7 +7215,6 @@ Erweiterung für Spaß-Rennen: Geschenkboxen mit Bananenschale, Gewitterwolke, Z
 Echte Straßenbilder bei echten Strecken	Fotos de calle reales en rutas reales
 Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel unter App & Daten	Fotos de la calle real (Mapillary) junto a la salida, solo en rutas GPX subidas y del planificador. Solo con cuenta y consentimiento; clave en App y datos
 Wird beim Verbinden erkannt (z. B. Van Rysel D#: # W), mehr unter Geräte	Se detecta al conectar (p. ej. Van Rysel D#: # W), más en Dispositivos
-Mit deinem persönlichen Garmin-Schlüssel: Outdoor-Fahrten in den Verlauf übernehmen, HRV, Schlaf, Ruhepuls und Body Battery in der Tagesform-Abfrage anzeigen, Gewicht übernehmen.	Con tu clave personal de Garmin: importar salidas al aire libre al historial, mostrar VFC, sueño, pulso en reposo y Body Battery en la pregunta de forma del día e importar el peso.
 m ü. NN	m s. n. m.
 Ab Schwelle aufwärts jagt dich etwas Passendes zur Strecke (T-Rex, Lavawelle, Piratenschiff, Felsbrocken …). Hältst du dein Ziel, entkommst du (+# XP), sonst holt es auf. Gilt auch, wenn Spiel-Extras im Workout aus sind	Desde el umbral hacia arriba te persigue algo propio de la ruta (T-Rex, ola de lava, barco pirata, roca …). Si mantienes el objetivo, escapas (+# XP); si no, te alcanza. Vale también con los extras de juego desactivados en el entrenamiento
 behält alle Fahrten von beiden Seiten; bei Einstellungen gewinnt jeweils der neuere Stand, online kann dabei überschrieben werden.	conserva todas las salidas de ambos lados; en los ajustes gana siempre el estado más reciente y puede sobrescribirse lo que hay en línea.
@@ -7298,9 +7222,8 @@ behält alle Fahrten von beiden Seiten; bei Einstellungen gewinnt jeweils der ne
 „Dieses Gerät“ überschreibt den Online-Stand dieser Datenart; bei Fahrten werden dann online-only Fahrten gelöscht. „Beides“ führt zusammen.	«Este dispositivo» sobrescribe el estado en línea de este tipo de datos; en las salidas se eliminan las que solo están en línea. «Ambos» los combina.
 Smartbikes sind ab Werk kalibriert; die Sitzposition kannst du am Gerät einstellen.	Las smartbikes vienen calibradas de fábrica; la posición se ajusta en el propio aparato.
 Der Schlüssel wird auf diesem Gerät gelöscht; danach ist das Tresor-Passwort erneut nötig	La clave se borra de este dispositivo; después se vuelve a necesitar la contraseña de la caja fuerte
-Welchen Zeitraum? Übernommen werden Rad-Aktivitäten (draußen und drinnen) mit der Originaldatei von Garmin; schon vorhandene werden übersprungen.	¿Qué periodo? Se importan actividades de bici (exterior e interior) con el archivo original de Garmin; las que ya existen se omiten.
 von OpenStreetMap ab (Server der FOSSGIS e.V., Deutschland; bei Überlastung die öffentlichen Spiegelserver overpass.private.coffee und overpass.kumi.systems). Dabei werden der	de OpenStreetMap (servidores de FOSSGIS e.V., Alemania; si están saturados, los espejos públicos overpass.private.coffee y overpass.kumi.systems). Se envían
-Die Bilder stammen von Freiwilligen und stehen unter CC BY-SA #. Abschalten jederzeit unter Einstellungen › Fahrt & Ton; Widerruf unter App & Daten › Einwilligungen.	Las imágenes son de voluntarios y tienen licencia CC BY-SA #. Desactívalas cuando quieras en Ajustes › Salida y sonido; revocación en App y datos › Consentimientos.
+Die Bilder stammen von Freiwilligen und stehen unter CC BY-SA #. Abschalten jederzeit unter Einstellungen › Erweiterte Einstellungen; Widerruf unter App & Daten › Einwilligungen.	Las imágenes son de voluntarios y tienen licencia CC BY-SA #. Desactívalas cuando quieras en Ajustes › Ajustes avanzados; revocación en App y datos › Consentimientos.
 Drei #-Minuten-Blöcke; jede dritte Minute beginnt mit # Sekunden bei # %.	Tres bloques de # minutos; cada tercer minuto empieza con # segundos al # %.
 Der Verlauf dieser Strecke	El trazado de esta ruta
 für alle gleich, morgen neu	igual para todos, mañana otro
@@ -7357,7 +7280,6 @@ Wo?	¿Dónde?
 ab km	desde el km
 Zuschauen	Mirar
 Fitness	Condición
-Mit deinem persönlichen Garmin-Schlüssel: Outdoor-Fahrten in den Verlauf übernehmen, HRV, Schlaf, Ruhepuls und Body Battery in der Tagesform-Abfrage anzeigen, Gewicht übernehmen. Hochladen zu Garmin geht über diese Schnittstelle nicht – dafür in der Auswertung „Garmin Connect“ (FIT-Datei importieren).	Con tu clave personal de Garmin: importar salidas al aire libre al historial, mostrar VFC, sueño, pulso en reposo y Body Battery en la pregunta de forma del día e importar el peso. Por esta interfaz no se puede subir a Garmin: usa «Garmin Connect» en el análisis (importar archivo FIT).
 Ganz locker, Kadenz frei	Muy suave, cadencia libre
 Kadenz #, ohne Druck	Cadencia #, sin presión
 Kurz antreten	Arrancada corta
@@ -7503,7 +7425,6 @@ Trainer, Puls, Lenkertasten	Rodillo, pulso, botones del manillar
 Sprache, Aussehen, Schrift, Sicherung	Idioma, aspecto, letra, copia de seguridad
 Mitteilungen & Privatsphäre	Avisos y privacidad
 Was dich erreicht und wer dich findet	Qué te llega y quién te encuentra
-Strava, Garmin, Cloud-Speicher	Strava, Garmin, nube
 Erweiterte Einstellungen	Ajustes avanzados
 Alle Feinheiten, nach Themen sortiert	Todos los detalles, por temas
 Anleitung und Antworten	Guía y respuestas
@@ -7524,7 +7445,7 @@ Gänge und Lenkertasten	Marchas y botones del manillar
 Musik und Raumklang	Música y sonido espacial
 Fahrer und Trainer genau	Ciclista y rodillo en detalle
 App und Bedienung	App y manejo
-Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel in den erweiterten Einstellungen	Fotos de la carretera real (Mapillary) junto a la salida: solo en rutas GPX subidas y rutas del planificador. Requiere cuenta y consentimiento; clave en los ajustes avanzados
+Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; eigener Schlüssel möglich unter „Technik“	Fotos de la carretera real (Mapillary) junto a la salida: solo en rutas GPX subidas y rutas del planificador. Requiere cuenta y consentimiento; clave propia posible en «Técnico»
 Eigene Mischung, einzeln einstellbar unter Erweitert	Tu propia mezcla, ajustable en Avanzado
 Erweitert	Avanzado
 Art der Fahrt	Tipo de salida
@@ -7596,3 +7517,16 @@ Wer seid ihr?	¿Quiénes sois?
 z. B. Kurbelkumpels	p. ej. Los Pedales
 # Runde	# vuelta
 Teilnehmen	Participar
+🏆 Etappe # geschafft: #:# – Wertung unter Online › Teams & Ziele	🏆 Etapa # completada: #:# – clasificación en Online › Equipos y metas
+Trainer erreicht das Ziel nicht, Max. Trainerleistung unter Geräte prüfen	El rodillo no alcanza el objetivo, revisa la potencia máx. en Dispositivos
+Ohne Konto bleibt alles lokal in diesem Browser.	Sin cuenta todo se queda en local en este navegador.
+Laufende Fahrt auf anderen Geräten zeigen	Mostrar la salida en curso en otros dispositivos
+Werte der Fahrt live auf dem Handy, über dein Konto oder deinen Cloud-Speicher	Datos de la salida en directo en el móvil, por tu cuenta o tu nube
+Modell und Höchstleistung	Modelo y potencia máxima
+Melde dich unter Einstellungen › Konto an oder verbinde unter Einstellungen › Verbindungen einen Cloud-Speicher. Dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Inicia sesión en Ajustes › Cuenta o conecta un almacenamiento en la nube en Ajustes › Conexiones. El móvil mostrará tus salidas, planes y la salida en curso del PC.
+ein Konto anlegen	crear una cuenta
+(Abgleich zwischen deinen Geräten, gemeinsame Fahrten),	(sincronización entre tus dispositivos, salidas juntos),
+Strava und Cloud-Speicher	Strava y almacenamiento en la nube
+bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	se quedan solo en este dispositivo. Nunca se guardan en la cuenta. Conecta un NAS, OneDrive, Google Drive o Dropbox en Ajustes › Conexiones para verlas en tus otros dispositivos.
+Steigungsgefühl und Widerstand stellst du unter	Ajusta la sensación de pendiente y la resistencia en
+Einstellungen › Fahrt	Ajustes › Salida

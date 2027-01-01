@@ -2,8 +2,8 @@
 export default {
   nav: ['¿Dónde encuentro qué?', [
     `<b>Inicio</b>: saludo, recomendación para hoy, ruta, plan de entrenamiento, misiones, dispositivos, preparar salida, semana y últimas salidas. Con <b>✏️ Personalizar inicio</b> (abajo del todo) ocultas bloques y cambias su orden.`,
-    `<b>Entrenamiento</b>: entrenamientos y planes de entrenamiento.`,
-    `<b>Rutas</b>: todas las rutas, constructor, salidas GPX y en vídeo.`,
+    `<b>Entrenamiento</b>: entrenamientos, planes y rutas (pestañas arriba).`,
+    `<b>Rutas</b> (Entrenamiento › Rutas): todas las rutas, constructor, salidas GPX y en vídeo.`,
     `<b>Salidas</b>: historial de todas las salidas, progreso y temporada, informes semanales y mensuales.`,
     `<b>Online</b>: Rodar juntos (salidas en grupo, eventos, quién está en línea), Amigos (con chat y novedades), Equipos y metas. Necesitas una cuenta.`,
     `<b>Dispositivos</b> y <b>Ajustes</b>: en el menú de la izquierda en el ordenador, en <b>⋯ Más</b> en el móvil. Ajustes: Perfil · Avatar · Cuenta · Salida · Sonido · App y datos · Avisos y privacidad · Conexiones · <b>Ajustes avanzados</b> · Ayuda. Arriba en cada página de ajustes hay una <b>búsqueda</b>.`,
@@ -14,7 +14,7 @@ export default {
     `Conecta tus <b>dispositivos</b>: rodillo inteligente, banda de pulso, sensor de cadencia, botones del manillar. Sin dispositivos puedes probarlo todo con los <b>dispositivos demo</b>.`,
     `Arriba a la derecha <b>⚡ Inicio rápido</b> (última ruta, en marcha), o elige ruta y entrenamiento en el inicio y pulsa «Rodar». La salida empieza en cuanto pedaleas.`,
     `Al final, <b>Terminar › Guardar</b>. Solo las salidas guardadas cuentan para nivel, temporada, misiones, plan y mejores tiempos.`],
-    `Bluetooth funciona en Chrome y Edge (Windows, macOS, Android, ChromeOS), no en Safari ni en el iPhone. En la primera salida, una breve <b>introducción</b> explica los indicadores (más tarde de nuevo en Más › Introducción).`],
+    `Bluetooth funciona en Chrome y Edge (Windows, macOS, Android, ChromeOS), no en Safari ni en el iPhone. En la primera salida, una breve <b>introducción</b> explica los indicadores (más tarde de nuevo en Más › Ajustes, abajo del todo).`],
   geraete: ['Dispositivos', [
     `<b>Rodillo inteligente</b> (FTMS): da potencia y cadencia, y la app lo controla: vatios fijos (ERG), pendiente o marchas virtuales.`,
     `<b>Banda de pulso</b>: indicador de pulso, zonas de pulso, modo objetivo de pulso, música según el pulso y entrenamientos adaptativos.`,
@@ -63,8 +63,8 @@ export default {
     `<b>¿Qué tan duro fue?</b> Valóralo tras cada entrenamiento: el plan adapta las próximas sesiones. El <b>🧬 tipo de ciclista</b> en Progreso muestra puntos fuertes y débiles. <b>🍌 Nutrición:</b> recordatorios en salidas largas, consumo en el análisis.`,
     `Los <b>extras de juego en los entrenamientos</b> (power-ups, piezas del taller, viento) están desactivados por defecto para que la velocidad y los datos de Strava sean reales. Actívalos en Ajustes avanzados.`]],
   strecken: ['Rutas y constructor', [
-    `Casi 30 mundos integrados, desde colinas hasta el espacio, el fondo del mar, la isla de lava, las nubes y el país de los dulces. Cada ruta tiene una imagen de vista previa.`,
-    `<b>🧱 Constructor de rutas</b> (Rutas › Constructor): toca bloques: rectas, curvas, horquillas, zigzags, subidas, muros, bajadas, montaña rusa, sacacorchos y más. Ajusta longitud, pendiente y dirección de cada bloque, elige paisaje y superficie, ciérralo como circuito, guarda y rueda. Las plantillas y 🎲 Al azar ayudan a empezar.`,
+    `Más de 40 rutas integradas, desde colinas hasta el espacio, el fondo del mar, la isla de lava, las nubes y el país de los dulces. Cada ruta tiene una imagen de vista previa.`,
+    `<b>🧱 Constructor de rutas</b> (Entrenamiento › Rutas › Constructor): toca bloques: rectas, curvas, horquillas, zigzags, subidas, muros, bajadas, montaña rusa, sacacorchos y más. Ajusta longitud, pendiente y dirección de cada bloque, elige paisaje y superficie, ciérralo como circuito, guarda y rueda. Las plantillas y 🎲 Al azar ayudan a empezar.`,
     `<b>🏙️ Edificios reales</b> (en rutas reales importadas, con sesión iniciada): casas, iglesias y naves junto a la ruta desde OpenStreetMap, con su forma y altura reales. Se cargan en la página de la ruta.`,
     `Importa <b>rutas GPX y de Strava</b>; si quieres, con <b>terreno real</b> de un modelo de elevación de libre acceso.`,
     `Rodar una vez la ruta completa da la <b>insignia de ruta</b> 🏅 (+100 XP).`,
@@ -98,7 +98,7 @@ export default {
     `La tecla <kbd>?</kbd> muestra la lista en cualquier lugar de la app.`,
     `<b>Accesibilidad</b> (Ajustes › App y datos): tamaño de letra hasta el 130 %, alto contraste, menos movimiento (sin movimientos de cámara ni animaciones). Todo se maneja con el teclado, los diálogos se cierran con Esc y los lectores de pantalla leen los avisos.`]],
   daten: ['Datos, caja fuerte y Strava', [
-    `Sin cuenta, <b>todo se queda en el navegador</b> de este dispositivo; la app no envía entonces nada a internet. En Perfil hay un archivo de copia de seguridad para descargar y restaurar.`,
+    `Sin cuenta, <b>todo se queda en el navegador</b> de este dispositivo; la app no envía entonces nada a internet. En Ajustes › App y datos hay un archivo de copia de seguridad para descargar y restaurar.`,
     `<b>Sincronización en línea</b>: con cuenta, los ajustes y las salidas se sincronizan entre tus dispositivos (transferidos cifrados por HTTPS). Las fotos nunca van a la cuenta, solo a tu NAS o nube conectados; la app muestra salida y fotos juntas.`,
     `<b>🔐 Caja fuerte</b> (Cuenta › Caja fuerte, recomendada): cifra tus datos en línea ya en el navegador con su propia contraseña (AES-256). Así ni el operador del servidor puede leerlos. Guarda bien la contraseña: sin ella, los datos en línea no se pueden recuperar.`,
     `Como alternativa, sincroniza por <b>NAS</b>, OneDrive, Google Drive o Dropbox (Ajustes › Conexiones).`,

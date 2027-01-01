@@ -39,7 +39,6 @@ export function gearPower(cad, gear, gradePct) {
   const v = cad / 60 * GEARS[gear] * profile.circ / 1000;
   return Math.max(0, resist(v, gradePct, 0, upg) * v / ETA);
 }
-export const gearSpeed = (cad, gear) => (cad || 0) / 60 * GEARS[gear] * profile.circ / 1000;
 
 // Geschwindigkeit integrieren (mit Trägheit)
 export function integrate(v, power, gradePct, dt, draft = 0) {

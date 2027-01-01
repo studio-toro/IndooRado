@@ -78,14 +78,14 @@ export async function render(el, [id], query) {
       ${ride.mp ? `<div class="small" style="color:#9ff3ff">🌐 Mit ${ride.mp.riders.map(esc).join(', ')} gefahren · zusammen ${Math.round(ride.mp.together / 60)} min${ride.mp.won || ride.mp.lost ? ` · Duelle ${ride.mp.won}:${ride.mp.lost}` : ''}${ride.mp.goal ? ` · 🏆 Gruppenziel ${ride.mp.goal} km` : ''}</div>` : ''}
       ${ride.rideOns && (ride.rideOns.got || ride.rideOns.given) ? `<div class="small muted">👍 ${ride.rideOns.got} Ride Ons bekommen, ${ride.rideOns.given} verteilt</div>` : ''}</div>
     </section>` : ''}
-  <div class="row sumtop"><button class="btn pri" data-top="eStrava" id="eStravaTop">${ride.stravaId ? 'Auf Strava ansehen' : '⬆️ Zu Strava'}</button><button class="btn" data-top="eShare">📤 Teilen</button><a class="btn ghost" href="#/history">Alle Fahrten</a></div>
+  <div class="row sumtop"><button class="btn pri" id="eStrava" title="FIT-Datei speichern und Strava-Upload öffnen">${ride.stravaId ? 'Auf Strava ansehen' : '⬆️ Zu Strava'}</button><button class="btn" id="eShare">📤 Teilen</button><a class="btn ghost" href="#/history">Alle Fahrten</a></div>
   ${ride.workoutName && ride.rpe == null && !ride.imported ? `<section class="card rpecard compact" id="rpeCard"><b>Wie hart war's?</b>
     <div class="rpegrid">${[[1, '😌', 'Locker'], [2, '🙂', 'Gut'], [3, '😤', 'Fordernd'], [4, '🥵', 'Sehr hart'], [5, '💀', 'Limit']].map(([v, i, l]) => `<button class="btn rpeb" data-rpe="${v}" title="${l}"><b>${i}</b><span>${l}</span></button>`).join('')}</div></section>` : ''}
   ${(() => { const kj = ride.sum?.kj || 0, IF = ride.sum?.IF || .65, h = (ride.sum?.dur || 0) / 3600; if (kj < 150) return ''; const carb = Math.round(kj * Math.min(.9, Math.max(.3, .35 + (IF - .55) * 1.2)) / 4);
     return `<section class="card small fuel">🍌 <b>Energie:</b> ca. ${Math.round(kj)} kcal verbraucht, davon etwa <b>${carb} g Kohlenhydrate</b>. ${h >= 1 ? `Bei Fahrten dieser Länge und Härte ${IF > .75 ? '60–90' : '30–60'} g Kohlenhydrate pro Stunde während der Fahrt zuführen.` : 'Nach der Fahrt: Kohlenhydrate und etwas Eiweiß in der nächsten Stunde helfen der Erholung.'} <span class="muted">(Richtwerte)</span></section>`; })()}
   <section class="card act">
     <div class="acthead"><div class="actav" style="background:${esc(profile.jersey || '#ff6a3d')}">${esc((profile.name || 'F')[0].toUpperCase())}</div>
-      <div style="flex:1;min-width:0"><div class="small muted">${esc(profile.name)} · ${fmtDate(ride.date, { dateStyle: 'full', timeStyle: 'short' })} · ${ride.imported ? 'übernommen aus ' + (ride.imported === 'strava' ? 'Strava' : ride.imported === 'garmin' ? 'Garmin Connect' : 'FIT-Datei') : 'Indoor mit IndooRado'}</div>
+      <div style="flex:1;min-width:0"><div class="small muted">${esc(profile.name)} · ${fmtDate(ride.date, { dateStyle: 'full', timeStyle: 'short' })} · ${ride.imported ? 'übernommen aus ' + (ride.imported === 'strava' ? 'Strava' : 'FIT-Datei') : 'Indoor mit IndooRado'}</div>
         <h1 id="title">${esc(ride.title)}${ride.demoDevices ? ' <span class="prtag">🧪 Demo</span>' : ''}</h1>
         <div class="small muted">${esc(ride.routeName || '')}${ride.laps ? ` · ${ride.laps + 1} Runden` : ''}${ride.workoutName ? ' · Workout ' + esc(ride.workoutName) + (ride.workoutDone ? ' ✅' : '') : ''}${ride.mode && ride.mode !== 'import' ? ' · ' + ({ gear: 'virtuelle Gänge', sim: 'Steigung', erg: 'ERG', hr: 'Puls-Ziel' }[ride.mode] || ride.mode) : ''} · FTP ${ride.ftpUsed} W</div></div></div>
     <div class="actmain">
@@ -109,7 +109,7 @@ export async function render(el, [id], query) {
       <div class="actmap"><canvas id="map"></canvas></div>
     </div>
     <div class="row actbtns">
-      <button class="btn sm pri" id="eStrava" title="FIT-Datei speichern und Strava-Upload öffnen">Zu Strava</button><button class="btn sm" id="eIcu" title="Zu intervals.icu hochladen (eigener API-Schlüssel)">intervals.icu</button><button class="btn sm" id="eGarmin" title="FIT-Datei speichern und den Import von Garmin Connect öffnen">Garmin Connect</button><button class="btn sm" id="eShare">📤 Teilen</button><button class="btn sm" id="eGhost" title="Freunde fahren gegen diese Fahrt">👻 Als Geist</button><button class="btn sm" id="eFit">FIT</button><button class="btn sm" id="eTcx">TCX</button>${hasTrack(ride) ? '<button class="btn sm" id="eGpx" title="Gefahrene virtuelle Strecke als GPX">GPX</button>' : ''}<button class="btn sm ghost" id="eRen">Umbenennen</button><button class="btn sm ghost danger" id="eDel">Löschen</button>
+      <button class="btn sm" id="eIcu" title="Zu intervals.icu hochladen (eigener API-Schlüssel)">intervals.icu</button><button class="btn sm" id="eGhost" title="Freunde fahren gegen diese Fahrt">👻 Als Geist</button><button class="btn sm" id="eFit">FIT</button><button class="btn sm" id="eTcx">TCX</button>${hasTrack(ride) ? '<button class="btn sm" id="eGpx" title="Gefahrene virtuelle Strecke als GPX">GPX</button>' : ''}<button class="btn sm ghost" id="eRen">Umbenennen</button><button class="btn sm ghost danger" id="eDel">Löschen</button>
     </div>
   </section>
   ${ride.test ? `<section class="card testbox"><h2>${esc(ride.test.type)}: neue FTP ${ride.test.ftp} W</h2><p class="muted">${esc(ride.test.basis)}. Aktuell eingetragen: ${profile.ftp} W.</p>${ride.test.ftp !== profile.ftp ? '<button class="btn pri" id="ftpApply">FTP übernehmen</button>' : '<p>Bereits übernommen.</p>'}</section>` : ''}
@@ -169,13 +169,12 @@ export async function render(el, [id], query) {
     try {
       const r = await uploadRide(ride, t => b.textContent = t);
       ride.stravaId = r.id; await db.put('rides', ride);
-      b.textContent = 'Auf Strava ansehen'; b.disabled = false; if ($('#eStravaTop', el)) $('#eStravaTop', el).textContent = 'Auf Strava ansehen'; b.onclick = () => window.open(activityUrl(r.id), '_blank', 'noopener');
+      b.textContent = 'Auf Strava ansehen'; b.disabled = false; b.onclick = () => window.open(activityUrl(r.id), '_blank', 'noopener');
       toast(r.duplicate ? 'Diese Fahrt ist schon auf Strava' : 'Auf Strava hochgeladen ✅');
       if (manual) { gpx(); const base = fileBase(ride), ov = await overviewImage(ride, ride.ftpUsed || profile.ftp); if (ov) download(base + '-strecke.jpg', ov); const bs = bestShot(shots); if (bs) setTimeout(() => download(base + '-foto.jpg', bs.blob), 500); const fb = await factsP(ride, ride.ftpUsed || profile.ftp, shots); if (fb) setTimeout(() => download(base + '-fakten.jpg', fb), 900); toast('Strava erlaubt Apps kein Hochladen von Fotos: die Bilder sind gespeichert, bitte auf Strava unter „Fotos hinzufügen“ ergänzen.', 7000); }
-    } catch (e) { b.disabled = false; b.textContent = 'Zu Strava'; toast('Strava: ' + e.message, 6000); }
+    } catch (e) { b.disabled = false; b.textContent = '⬆️ Zu Strava'; toast('Strava: ' + e.message, 6000); }
   };
-  if (ride.stravaId) { $('#eStrava', el).textContent = 'Auf Strava ansehen'; }
-  else if (isNew && stravaConnected() && strava.cfg.auto) direct(false);
+  if (!ride.stravaId && isNew && stravaConnected() && strava.cfg.auto) direct(false);
   $('#eStrava', el).onclick = async () => {
     if (ride.stravaId) { window.open(activityUrl(ride.stravaId), '_blank', 'noopener'); return; }
     if (stravaConnected()) return direct(true);
@@ -194,12 +193,7 @@ export async function render(el, [id], query) {
     window.open('https://www.strava.com/upload/select', '_blank', 'noopener');
   };
   $('#eShare', el).onclick = () => shareDialog(ride, shots);
-  el.querySelectorAll('[data-top]').forEach(b => b.onclick = () => $('#' + b.dataset.top, el)?.click());
   $('#eIcu', el).onclick = async () => (await import('../intervals.js')).upload(ride);
-  // Garmin Connect: Die offizielle Garmin-Schnittstelle gibt es nur für freigeschaltete Firmen. Deshalb FIT speichern
-  // und die Import-Seite öffnen; dort die Datei hineinziehen. Garmin synchronisiert sie danach z. B. zu Strava weiter.
-  $('#eGarmin', el).onclick = () => { download(fileBase(ride) + '.fit', new Blob([toFit(ride)], { type: 'application/vnd.ant.fit' }));
-    window.open('https://connect.garmin.com/modern/import-data', '_blank', 'noopener'); toast('FIT-Datei gespeichert – in Garmin Connect auf „Datei importieren“ ziehen', 6000); };
   // Gefühlte Anstrengung: steuert zusammen mit den Messwerten die Anpassung des Plans
   el.querySelector('#rpeCard')?.addEventListener('click', async e => {
     const b = e.target.closest('[data-rpe]'); if (!b) return; const v = +b.dataset.rpe;

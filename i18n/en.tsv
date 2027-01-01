@@ -37,8 +37,6 @@ Verbinden	Connect
 Trennen	Disconnect
 Herzfrequenz	Heart rate
 Trittfrequenz	Cadence
-Click-Controller	Click controller
-Zum Aufwecken eine Taste drücken · Nicht verbunden	Press a button to wake it · Not connected
 Bekannte Geräte suchen	Search known devices
 Demo-Geräte	Demo devices
 Demo-Kadenz	Demo cadence
@@ -88,7 +86,6 @@ Virtuelle Gänge	Virtual gears
 Steigung	Gradient
 ERG fix	Fixed ERG
 Puls-Ziel	Heart rate target
-Wie draußen schalten: Trittfrequenz, Gang, Steigung und Gewicht bestimmen die Leistung, der Trainer stellt sie im ERG-Modus ein. Ideal mit Trainern ohne Schaltung und einem Click-Controller.	Shift like outdoors: cadence, gear, gradient and weight determine the power, and the trainer sets it in ERG mode. Ideal for trainers without gears and with a click controller.
 Zielpuls (bpm)	Target heart rate (bpm)
 Schrittmacher	Pacer
 Aus	Off
@@ -110,12 +107,12 @@ Workouts und mehrwöchige Pläne passen sich an deine FTP, Kadenz und deinen Pul
 Spielen	Play
 Mitfahrer, Sprints und Gipfel, Zieltore, ein Geist deiner Bestfahrt, XP, Missionen, Abzeichen.	Other riders, sprints and summits, goal gates, a ghost of your best ride, XP, missions, badges.
 Deine Daten	Your data
-bleiben im Browser, auf Wunsch auch auf deinem NAS oder in OneDrive, Google Drive oder Dropbox, Fahrten gehen auf Wunsch zu Strava.	stays in your browser, optionally also on your NAS or in OneDrive, Google Drive or Dropbox; rides can go to Strava if you like.
+bleiben im Browser, auf Wunsch auch in deinem Konto, auf deinem NAS oder in OneDrive, Google Drive oder Dropbox. Fahrten gehen auf Wunsch zu Strava.	stays in your browser, optionally also in your account, on your NAS or in OneDrive, Google Drive or Dropbox. Rides can go to Strava if you like.
 Die Einrichtung dauert etwa zwei Minuten. Alles lässt sich später unter Einstellungen ändern.	Setup takes about two minutes. You can change everything later in Settings.
 Überspringen	Skip
 Weiter	Next
 Geräte und Status	Devices and status
-Vollbild	Fullscreen
+Vollbild	Full screen
 Vollbild umschalten	Toggle fullscreen
 Nachrichten	Messages
 Anmelden oder registrieren	Sign in or register
@@ -131,7 +128,6 @@ Max. Puls	Max heart rate
 Max. Trainerleistung (W)	Max trainer power (W)
 FTP unbekannt? Schätzung: etwa # W/kg für Einsteiger, # W/kg für regelmäßig Fahrende. Ein FTP-Test liegt unter Workouts bereit.	FTP unknown? Estimate: about # W/kg for beginners, # W/kg for regular riders. An FTP test is ready under Workouts.
 Geräte verbinden	Connect devices
-Smart-Trainer, Pulsgurt, Trittfrequenz-Sensor und Click-Controller. Ohne Geräte einfach Demo-Geräte einschalten und alles ausprobieren.	Smart trainer, heart rate strap, cadence sensor and click controller. No devices? Just switch on demo devices and try everything.
 Trainingspläne	Training plans
 Neues Workout	New workout
 Workouts oder Pläne importieren	Import workouts or plans
@@ -489,7 +485,6 @@ Pokale	Trophies
 Erreiche Stufe # für den Saison-Pokal und den Gold-Lack.	Reach tier # for the season trophy and the gold paint.
 Titel	Titles
 Titel gibt es auf den Stufen #, #, # und #.	Titles are available at tiers #, #, # and #.
-Click v# funktioniert direkt. Ein Click v# muss laut Nutzerberichten etwa alle # Stunden einmal in der App des Herstellers verbunden werden, sonst bleibt er gesperrt. Falls + und − vertauscht sind oder nichts passiert: Taste anlernen.	Click v# works right away. According to user reports, a Click v# must be connected in the manufacturer's app about every # hours, otherwise it stays locked. If + and − are swapped or nothing happens: learn the button.
 anlernen	learn
 Zurücksetzen	Reset
 Hochschalten: #:#, #:#, #:#, #:# · Runterschalten: #:#, #:#, #:#, #:#	Shift up: #:#, #:#, #:#, #:# · Shift down: #:#, #:#, #:#, #:#
@@ -498,15 +493,11 @@ Prüft, ob der Trainer Befehle annimmt. Vorher treten.	Checks whether the traine
 Steigung #	Gradient #
 So klappt die Verbindung	How to get connected
 Andere Trainings-Apps schließen. Der D# nimmt nur eine Verbindung an.	Close other training apps. The D# accepts only one connection.
-Den HRM-Dual anfeuchten und anlegen, sonst sendet er nicht.	Moisten the HRM-Dual and put it on, otherwise it won't send.
-Den Kadenzsensor kurz drehen, damit er aufwacht.	Spin the cadence sensor briefly to wake it up.
 Auf Android braucht Chrome die Berechtigung „Geräte in der Nähe“.	On Android, Chrome needs the “Nearby devices” permission.
 Weitere Sensoren	More sensors
 Sensor hinzufügen	Add sensor
-Powermeter, Geschwindigkeitssensor, zweiter Puls- oder Kadenzsensor, Temperatursensor oder ein ganz unbekanntes Gerät. Bekannte Standards werden automatisch gelesen. Bei unbekannten Geräten siehst du alle Messwerte als Rohdaten und ordnest ihnen selbst eine Bedeutung zu.	Power meter, speed sensor, second heart rate or cadence sensor, temperature sensor or a completely unknown device. Known standards are read automatically. For unknown devices you see all readings as raw data and assign them a meaning yourself.
 Leistung kommt von	Power comes from
 Powermeter (falls verbunden)	Power meter (if connected)
-Zusätzliche Dienst-UUIDs (optional)	Additional service UUIDs (optional)
 Der Browser zeigt nur Dienste, die vorher genannt wurden. Alle Standard-Dienste und bekannte Herstellerdienste sind schon dabei. Fehlt etwas, die UUID aus der Herstellerdoku oder einer App wie nRF Connect hier eintragen (mehrere mit Komma).	The browser only shows services that were named beforehand. All standard services and known vendor services are already included. If something is missing, enter the UUID from the vendor docs or an app like nRF Connect here (several separated by commas).
 Noch keine weiteren Sensoren.	No other sensors yet.
 Protokoll	Log
@@ -532,7 +523,6 @@ Fahrten, Einstellungen und Fortschritt auf allen Geräten, ohne Konflikte zusamm
 Live mit anderen auf derselben Strecke fahren	Ride live with others on the same route
 Bestenlisten je Strecke	Leaderboards for every route
 Du bestimmst, was hochgeladen wird (z. B. ohne Puls)	You decide what is uploaded (e.g. without heart rate)
-Ohne Konto bleibt alles wie bisher lokal in diesem Browser.	Without an account everything stays local in this browser as before.
 Hinweis zu Datenschutz und Nutzung	Note on privacy and use
 Experimentelles Hobbyprojekt.	Experimental hobby project.
 IndooRado Online befindet sich im Aufbau und wird privat und ohne Gewinnabsicht betrieben. Die Nutzung erfolgt freiwillig und auf eigene Verantwortung, ohne Gewähr für Verfügbarkeit, Fehlerfreiheit oder dauerhaften Erhalt der Daten. Funktionen können sich jederzeit ändern oder eingestellt werden.	IndooRado Online is under construction and run privately and non-commercially. Use is voluntary and at your own risk, with no guarantee of availability, correctness or permanent retention of data. Features may change or be discontinued at any time.
@@ -540,10 +530,9 @@ Welche Daten?	What data?
 Für das Konto: E-Mail-Adresse, Passwort (nur als verschlüsselter Hash), Anzeigename, Zeitpunkt der letzten Anmeldung. Nur wenn du den Abgleich nutzt: deine App-Daten (Einstellungen, Fahrten, Trainingspläne). Welche Fahrtwerte (z. B. Herzfrequenz, Leistung, GPS-Spur) hochgeladen werden, legst du im Konto selbst fest. Fotos der Fahrten werden nie im Konto gespeichert. Herzfrequenz ist ein Gesundheitswert: lade sie nur hoch, wenn du das möchtest.	For the account: email address, password (only as an encrypted hash), display name, time of last sign-in. Only if you use sync: your app data (settings, rides, training plans). You decide in your account which ride values (e.g. heart rate, power, GPS track) are uploaded. Ride photos are never stored in the account. Heart rate is health data: only upload it if you want to.
 Bei Supabase (Datenbank und Login) im Rechenzentrum der Projektregion; die Website liegt bei GitHub Pages. Deine Abgleichsdaten sind privat, auch der Betreiber sieht sie in der App nicht. Andere sehen nur deinen Anzeigenamen, bei Live-Fahrten Position, Tempo, W/kg und Avatar, in Bestenlisten Strecke und Zeit (abschaltbar).	At Supabase (database and login) in the data centre of the project region; the website is hosted on GitHub Pages. Your sync data is private; even the operator can't see it in the app. Others only see your display name, during live rides your position, speed, W/kg and avatar, and in leaderboards route and time (can be switched off).
 Deine Rechte.	Your rights.
-Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App › Sicherung herunterladen).	You can decide at any time what is uploaded, delete your online data and delete your account completely (at the bottom of the account page). Also back up important data yourself (Settings › App › Download backup).
+Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App & Daten › Sicherung herunterladen).	You can decide at any time what is uploaded, delete your online data and delete your account completely (at the bottom of the account page). Also back up important data yourself (Settings › App & data › Download backup).
 Passwort anzeigen	Show password
 Profil	Profile
-Fahrt & Ton	Ride & sound
 App & Daten	App & data
 Hilfe	Help
 Familienprofile	Family profiles
@@ -627,7 +616,6 @@ ab Level #	from level #
 Im Himalaya über # m fahren	Ride above # m in the Himalaya
 geheim	secret
 Eigene Farbe	Custom colour
-Alles, was du während der Fahrt siehst und wie sie sich anfühlt. Änderungen gelten sofort und auch für die nächste Fahrt. Einzelne Anzeigen verschiebst und vergrößerst du in der Fahrt mit „Anordnen“.	Everything you see during the ride and how it feels. Changes apply immediately and also to the next ride. Move and resize individual displays during the ride with “Arrange”.
 Anzeige	Display
 Stil der Anzeige	Display style
 Dunkel	Dark
@@ -710,9 +698,6 @@ Adaptive Workouts	Adaptive workouts
 Widerstand senken bei Kadenzeinbruch, Intensität senken bei Puls am Anschlag	Lower resistance when cadence drops, lower intensity when heart rate maxes out
 Sanfter ERG-Einstieg	Soft ERG start
 Große Wattsprünge über # Sekunden hochfahren	Ramp up big power jumps over # seconds
-Click-Controller: dreimal schnell = Intervall vor/zurück	Click controller: three quick presses = interval forward/back
-Live-Fahrt an die Companion-Ansicht senden	Send live ride to the companion view
-Über den NAS-Ordner alle # Sekunden, so siehst du die Fahrt auf dem Handy	Via the NAS folder every # seconds, so you can see the ride on your phone
 Fahrgefühl	Ride feel
 Steigung an den Trainer	Gradient to the trainer
 ERG, feste Wattzahl	ERG, fixed watts
@@ -744,9 +729,7 @@ Automatische Fotos	Automatic photos
 Foto alle	Photo every
 Grafik	Graphics
 Grafikqualität, App-Thema und Datensicherung findest du unter	Graphics quality, app theme and data backup can be found under
-Lautstärken und Musik unter	Volume and music under
 Ton	Sound
-Lautstärken, Musik und jedes einzelne Geräusch. In der Fahrt schaltet Taste M den Ton stumm.	Volume, music and every single sound. During the ride the M key mutes the sound.
 Ton an	Sound on
 In der Fahrt auch mit Taste M	During the ride also with the M key
 Gesamtlautstärke	Master volume
@@ -826,8 +809,6 @@ Thema	Theme
 Wie das Gerät	Same as device
 Gilt für Menüs und Seiten. Die Anzeige während der Fahrt hat einen eigenen Stil unter	Applies to menus and pages. The display during the ride has its own style under
 Erinnerungen	Reminders
-Training des Tages, Serie in Gefahr (#:#) und wenn ein Freund losfährt – als Benachrichtigung, solange IndooRado geöffnet ist (auch im Hintergrund).	Today's workout, streak in danger (#:#) and when a friend starts riding – as a notification while IndooRado is open (also in the background).
-Uhrzeit für die Trainings-Erinnerung	Time for the training reminder
 IndooRado als App installieren	Install IndooRado as an app
 Mapillary-Schlüssel für Straßenbilder	Mapillary key for street images
 Öffentlicher Client-Schlüssel von mapillary.com › Developers (kostenlos). Ohne Eintrag gilt der Schlüssel des Betreibers, falls vorhanden.	Public client key from mapillary.com › Developers (free). Without an entry, the operator's key is used if there is one.
@@ -875,7 +856,6 @@ App zurücksetzen	Reset app
 Löscht alle Daten der App auf diesem Gerät (Werkseinstellungen). Was in deinem Konto online gespeichert ist, bleibt erhalten.	Deletes all app data on this device (factory reset). What is stored online in your account is kept.
 Einwilligungen	Consents
 Funktionen, die Daten an einen fremden Dienst schicken, fragen vor der ersten Nutzung. Hier kannst du die Zustimmung widerrufen; beim nächsten Mal wird wieder gefragt.	Features that send data to a third-party service ask before first use. Here you can withdraw your consent; you will be asked again next time.
-Keine Einwilligungen erteilt.	No consents given.
 Technik	Technical
 Fahrten mit Demo-Geräten speichern	Save rides with demo devices
 Zum Testen, z. B. des Strava-Uploads. Solche Fahrten zählen dann wie echte Fahrten (XP, Rekorde, Trainingsplan) und sind in der Zusammenfassung als Demo markiert. Danach am besten wieder ausschalten.	For testing, e.g. the Strava upload. Such rides then count like real rides (XP, records, training plan) and are marked as demo in the summary. Best switch it off again afterwards.
@@ -905,13 +885,8 @@ Fotos der Fahrten	ride photos
 Ein neu verbundenes Gerät holt zuerst den Stand aus dem Speicher und überschreibt dort nichts. Danach gewinnt bei jeder Einstellung die zuletzt geänderte Seite; Fahrten, Fotos und eigene Pläne werden nur ergänzt, gelöschte Fahrten, Workouts, Strecken und Pläne verschwinden überall.	A newly connected device first fetches the state from the storage and overwrites nothing there. After that, for each setting the most recently changed side wins; rides, photos and your own plans are only added, deleted rides, workouts, routes and plans disappear everywhere.
 Beim NAS anmelden	Sign in to NAS
 Nicht eingerichtet	Not set up
-Erstellen. Quelle: HTTPS, z. B.	Create. Source: HTTPS, e.g.
 Port #. Ziel: HTTPS	Port #. Destination: HTTPS
 (für WebDAV: #).	(for WebDAV: #).
-Als NAS-Adresse dann	Then enter as NAS address
-eintragen. Als Ordner z. B.	. As folder e.g.
-NAS hinter einem eigenen Server (VPS, Tunnel)	NAS behind your own server (VPS, tunnel)
-Weiterleiten muss der Proxy dabei mindestens den Pfad	The proxy must forward at least the path
 Farbe #b#cf#	Colour #b#cf#
 Zwischengespeicherte App-Dateien verwerfen und neu laden, Daten bleiben erhalten	Discard cached app files and reload; data is kept
 Übersicht	Overview
@@ -993,14 +968,12 @@ Neuer Stand von	New state from
 Fahrten und Daten bleiben auf dem Gerät, Online-Funktionen pausieren	Rides and data stay on the device, online features pause
 wird neu aufgebaut …	being rebuilt …
 Van Rysel D# und andere FTMS-Trainer	Van Rysel D# and other FTMS trainers
-Zum Aufwecken eine Taste drücken	Press a button to wake it
 Diese Adresse (#) gilt nicht als sicher, deshalb sperrt der Browser Bluetooth. Öffne die App über https:// oder über http://localhost bzw. http://#.#.	This address (#) is not considered secure, so the browser blocks Bluetooth. Open the app via https:// or via http://localhost or http://#.#.
 Fehler bei	Error with
 Zeitüberschreitung	Timeout
 bekannte Geräte werden gesucht …	searching for known devices …
 Click-Merkmale nicht gefunden	Click characteristics not found
 Click ist gesperrt. Ein Click v# muss etwa alle # h einmal in der App des Herstellers verbunden werden.	Click is locked. A Click v# must be connected in the manufacturer's app about every # h.
-Click antwortet mit RideOn.	Click answers with RideOn.
 Noch ein bisschen, du schaffst das!	Just a bit more, you can do it!
 Gleichmäßig treten, gleich wird’s leichter.	Pedal evenly, it gets easier soon.
 Schön rund treten!	Nice and smooth pedalling!
@@ -1084,7 +1057,6 @@ Die Erkennung macht dein Browser.	Your browser does the recognition.
 Chrome und Edge schicken den Ton dafür an Google bzw. Microsoft	Chrome and Edge send the audio to Google or Microsoft
 Safari je nach Gerät an Apple. IndooRado speichert nichts. Abschalten mit demselben Knopf.	, Safari to Apple depending on the device. IndooRado stores nothing. Turn it off with the same button.
 Mikrofon nicht erlaubt	Microphone not allowed
-Keine bekannten Geräte gespeichert oder der Browser unterstützt das nicht.	No known devices saved, or the browser doesn't support this.
 Fahrt löschen?	Delete ride?
 Fahrt und Fotos werden entfernt, auch auf deinen anderen Geräten beim nächsten Abgleich. Erfahrungspunkte und Abzeichen bleiben erhalten.	Ride and photos are removed, also on your other devices at the next sync. Experience points and badges are kept.
 Fahrt gelöscht	Ride deleted
@@ -1119,7 +1091,7 @@ Die Fahrt ist zu kurz für einen Geist	The ride is too short for a ghost
 Freunde fahren gegen deine Fahrt auf	Friends race against your ride on
 (# km in #): Du erscheinst bei ihnen als durchsichtiger Fahrer mit deinem Namen und Trikot.	(# km in #): you appear to them as a transparent rider with your name and jersey.
 Enthalten sind nur Strecke, Name, Aussehen, Tag und deine Position alle # Sekunden – kein Puls, keine Watt.	Only route, name, look, day and your position every # seconds are included – no heart rate, no watts.
-Fahr gegen mich auf #! Datei in IndooRado unter Aktivitäten › Importieren › Geist öffnen.	Race against me on #! Open the file in IndooRado under Activities › Import › Ghost.
+Fahr gegen mich auf #! Datei in IndooRado unter Fahrten › Importieren › Geist öffnen.	Race against me on #! Open the file in IndooRado under Rides › Import › Ghost.
 Geister fahren automatisch mit, wenn du ihre Strecke wählst (bis zu fünf gleichzeitig). Du erhältst sie als Datei (.vvghost) oder Code von Freunden.	Ghosts ride along automatically when you pick their route (up to five at once). You get them as a file (.vvghost) or code from friends.
 Datei öffnen	Open file
 oder Code einfügen	or paste code
@@ -1169,7 +1141,6 @@ Ride On von	Ride On from
 noch # m	# m to go
 Hole # ein	Catch #
 Anzeige, Ton und Hinweise	Display, sound and hints
-Automatisch nach Uhrzeit und Tag	Automatic by time and day
 In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	During the ride “Arrange” lets you move, resize, hide or add any display. Templates: #.
 Ziel und Plan	Goal and plan
 Möchtest du gleich mit einem Trainingsplan starten?	Would you like to start with a training plan right away?
@@ -1272,8 +1243,8 @@ Avatar für andere	Avatar for others
 Zufällig zusammengestellt (neu je Sitzung)	Randomly assembled (new each session)
 Abgleich zwischen Geräten	Sync between devices
 Solange du angemeldet bist, gleicht die App automatisch über dein Konto ab#. Einstellungen: die neuere Änderung gewinnt. Fahrten: werden nur ergänzt. Gelöschtes verschwindet überall.	While you're signed in, the app syncs automatically via your account#. Settings: the newer change wins. Rides: only added. Deleted items disappear everywhere.
-Anmeldung dort nötig (Einstellungen › App &amp; Daten)	Sign-in needed there (Settings › App &amp; data)
-bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › App &amp; Daten ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	stay on this device only. They are never stored in the account. Connect a NAS, OneDrive, Google Drive or Dropbox under Settings › App &amp; data so they appear on your other devices.
+Anmeldung dort nötig (Einstellungen › Verbindungen)	Sign-in needed there (Settings › Connections)
+bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	stay on this device only. They are never stored in the account. Connect a NAS, OneDrive, Google Drive or Dropbox under Settings › Connections so they appear on your other devices.
 Gerät entfernen und dort abmelden	Remove device and sign it out
 Alles aus dem Konto übernehmen	Take over everything from the account
 Tresor-Verschlüsselung	Vault encryption
@@ -1628,21 +1599,18 @@ Die gewählte Datei (#) ist nicht die gespeicherte (#). Trotzdem verwenden?	The 
 Video lässt sich nicht abspielen	Video can't be played
 Müde	Tired
 Wie fühlst du dich heute?	How do you feel today?
-„#“ (# min) passt sich an. Abschalten unter Einstellungen › Fahrt &amp; Ton.	“#” (# min) adapts. Turn off under Settings › Ride &amp; sound.
 kürzer fahren	ride shorter
 Rennen läuft!	Race is on!
 Plan angepasst: Intensität #	Plan adjusted: intensity #
 Auf „#“ läuft ebenfalls eine Fahrt mit deinem Konto. Bitte eine davon beenden.	A ride with your account is also running on “#”. Please end one of them.
 ist gerade nicht live auf der Strecke (Fahrt beendet?). Sobald die Fahrt weitergeht, springst du hinterher.	is not live on the route right now (ride ended?). As soon as the ride continues, you'll jump after them.
 Noch keine Live-Verbindung, es wird weiter versucht …	No live connection yet, still trying …
-Kadenz zu niedrig, Widerstand gesenkt	Cadence too low, resistance lowered
 Kadenz wieder gut, Ziel zurück	Cadence good again, target restored
 Puls sehr hoch, Intensität −#	Heart rate very high, intensity −#
 Puls sehr hoch: Intensität −#	Heart rate very high: intensity −#
-Trainer erreicht das Ziel nicht, Max-Leistung im Profil prüfen	Trainer doesn't reach the target, check max power in your profile
 Demo-Geräte: die Fahrt wird trotzdem gespeichert (App-Einstellungen)	Demo devices: the ride will be saved anyway (app settings)
 Demo-Modus: diese Fahrt wird nicht gespeichert	Demo mode: this ride won't be saved
-Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von # W (Profil › Gerät)	Virtual gears: limited to your max trainer power of # W (Profile › Device)
+Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von # W (Geräte › Trainer einstellen)	Virtual gears: limited to your max trainer power of # W (Devices › Trainer settings)
 Der Trainer erreicht # W gerade nicht (nur # W). Etwas höhere Trittfrequenz hilft vielen Trainern.	The trainer can't reach # W right now (only # W). A slightly higher cadence helps many trainers.
 XP Überholt	XP Overtaken
 Du hast # überholt!	You overtook #!
@@ -1837,7 +1805,7 @@ Durch Knöpfe und Felder springen	Jump through buttons and fields
 Knopf auslösen	Press button
 Dialog schließen	Close dialog
 Überall	Everywhere
-Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Tasten anlernen belegen.	You can assign the handlebar buttons of your trainer or a Bluetooth remote under Devices › Learn buttons.
+Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Lenkertasten belegen.	You can assign the handlebar buttons of your trainer or a Bluetooth remote under Devices › Handlebar buttons.
 Tour: Ergebnis nicht gespeichert	Tour: result not saved
 schema.sql neu ausführen	run schema.sql again
 Fünf Etappen in dieser Woche. Fahr jede Strecke einmal komplett (bzw. eine volle Runde) – die schnellste Zeit je Etappe zählt.	Five stages this week. Ride each route once completely (or one full lap) – the fastest time per stage counts.
@@ -1849,10 +1817,10 @@ Bitte bei Strava das Hochladen von Aktivitäten erlauben	Please allow uploading 
 Nicht mit Strava verbunden	Not connected to Strava
 Strava verarbeitet die Fahrt …	Strava is processing the ride …
 Strava braucht länger, die Aktivität erscheint gleich in deinem Profil	Strava is taking longer, the activity will appear in your profile shortly
-Strava erlaubt diesen Zugriff nicht. Unter Profil die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.	Strava doesn't allow this access. Disconnect Strava under Profile and reconnect so routes and activities may be read.
+Strava erlaubt diesen Zugriff nicht. Unter Einstellungen › Verbindungen die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.	Strava doesn't allow this access. Disconnect Strava under Settings › Connections and reconnect so routes and activities may be read.
 Für Fotos der echten Straße fragt IndooRado den Dienst	For photos of the real street IndooRado asks the service
 (Meta Platforms Ireland Ltd.) nach Bildern entlang deiner Strecke. Dabei werden Kartenausschnitte deiner Strecke und – technisch bedingt – deine IP-Adresse an Mapillary übertragen.	(Meta Platforms Ireland Ltd.) for images along your route. Map sections of your route and – for technical reasons – your IP address are transmitted to Mapillary.
-Die Bilder stammen von Freiwilligen und stehen unter CC BY-SA #. Abschalten jederzeit unter Einstellungen › Fahrt &amp; Ton; Widerruf unter App &amp; Daten › Einwilligungen.	The images come from volunteers and are licensed CC BY-SA #. Turn off at any time under Settings › Ride &amp; sound; withdraw under App &amp; data › Consents.
+Die Bilder stammen von Freiwilligen und stehen unter CC BY-SA #. Abschalten jederzeit unter Einstellungen › Erweiterte Einstellungen; Widerruf unter App &amp; Daten › Einwilligungen.	The images come from volunteers and are licensed CC BY-SA #. Turn off at any time under Settings › Advanced settings; withdraw under App &amp; data › Consents.
 Online-Daten sind verschlüsselt: bitte unter Konto › Tresor das Tresor-Passwort eingeben.	Online data is encrypted: please enter the vault password under Account › Vault.
 Nur mit IndooRado-Konto	Only with an IndooRado account
 Zum Ausschalten muss der Tresor auf diesem Gerät entsperrt sein	To turn it off, the vault must be unlocked on this device
@@ -1872,7 +1840,6 @@ nicht erreichbar	not reachable
 Hier siehst du deine Watt. Die Farbe zeigt die Trainingszone, der Ring füllt sich bis zu deiner FTP.	Here you see your watts. The colour shows the training zone, the ring fills up to your FTP.
 Tempo und Strecke	Speed and distance
 Geschwindigkeit, gefahrene Kilometer und Zeit. Bergauf wirst du langsamer, im Windschatten anderer schneller.	Speed, distance ridden and time. Uphill you get slower, in other riders' draft faster.
-Mit ↑/↓, den Tasten deines Click-Controllers oder hier antippen schaltest du. Schwerer Gang = mehr Widerstand.	Shift with ↑/↓, the buttons of your click controller or by tapping here. Harder gear = more resistance.
 Was vor dir liegt: Anstiege, Sprints und dein Standort. Gipfel und Sprints bringen XP und Bestzeiten.	What lies ahead: climbs, sprints and your position. Summits and sprints earn XP and best times.
 Die Übersicht. Antippen öffnet die große Karte – dort kannst du zoomen und an jede Stelle beamen.	The overview. Tapping opens the big map – there you can zoom and beam to any spot.
 Wer um dich herum fährt. Echte Spieler sind hervorgehoben, Bots kannst du mit N ein- und ausblenden.	Who's riding around you. Real players are highlighted; toggle bots with N.
@@ -2138,13 +2105,10 @@ Weiterleitung: Limit erreicht	Relay: limit reached
 Trainingsbericht	Training report
 Wochenbericht	Weekly report
 Monatsbericht	Monthly report
-Woche	Week
 Monat	Month
 Als PDF / Drucken	PDF / Print
-Teilen	Share
 IndooRado · Trainingsbericht	IndooRado · Training report
 Fahrzeit je Tag	Ride time per day
-Zeit in Leistungszonen	Time in power zones
 Bestwerte im Zeitraum	Bests in this period
 Allzeit-Bestwert	All-time best
 Bestwert # W	Best # W
@@ -2152,7 +2116,6 @@ Form am Ende	Form at the end
 Längste Fahrt	Longest ride
 Alle Fahrten	All rides
 Datum	Date
-Zeit	Time
 Workouts komplett	Workouts completed
 Vergleich mit dem Zeitraum davor	Compared with the previous period
 In diesem Zeitraum gibt es keine Fahrten.	No rides in this period.
@@ -2164,7 +2127,6 @@ zuletzt gesichert #	last saved #
 Die App wurde während der Fahrt geschlossen (Absturz, Akku, Tab zu). Du kannst an derselben Stelle weiterfahren oder die Fahrt so speichern.	The app was closed during a ride (crash, battery, tab closed). You can continue from the same spot or save the ride as it is.
 Weiterfahren	Continue riding
 So speichern	Save as is
-Verwerfen	Discard
 Fahrt wird fortgesetzt	Resuming ride
 tritt in die Pedale, dann geht es an derselben Stelle weiter.	start pedalling to continue from the same spot.
 Speichern ging nicht	Saving failed
@@ -2184,7 +2146,6 @@ Training des Tages	Today's workout
 zur eingestellten Uhrzeit, wenn du heute noch nicht gefahren bist	at the set time if you haven't ridden today
 Serie in Gefahr	Streak in danger
 um #:#, wenn deine Serie heute endet	at #:# if your streak ends today
-Wochenmissionen	Weekly missions
 Sonntag um #:#, wenn noch Missionen offen sind	Sunday at #:# if missions are still open
 Freund fährt gerade	Friend is riding
 wenn ein Freund eine Fahrt startet (nur angemeldet)	when a friend starts a ride (signed in only)
@@ -2196,7 +2157,6 @@ Test-Benachrichtigung	Test notification
 Uhrzeit für das Training des Tages	Time for today's workout
 Bild wird beim Fahrgerät angefragt … (tv3)	Requesting the picture from the riding device … (tv3)
 Auch bei geschlossener App (Push)	Also when the app is closed (push)
-(dieses Gerät)	(this device)
 Nachrichten und Anrufe kommen auch an, wenn IndooRado nicht läuft; tippen öffnet Chat bzw. Anruf. Braucht ein Konto. Die kurze Meldung (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts (Google, Apple, Mozilla). iPhone/iPad: nur als App vom Home-Bildschirm.	Messages and calls arrive even when IndooRado isn't running; tapping opens the chat or call. Needs an account. The short notice (without message content) goes encrypted via your device's push service (Google, Apple, Mozilla). iPhone/iPad: only as an app from the home screen.
 Push-Benachrichtigungen an	Push notifications on
 Push aus	Push off
@@ -2214,10 +2174,9 @@ ans	your
 und wenn deine	and when your
 in Gefahr ist	is in danger
 wenn ein Freund gerade fährt	when a friend is riding
-Jede Art lässt sich später einzeln abwählen: Einstellungen › App &amp; Daten › Benachrichtigungen. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	You can switch off each type later: Settings › App & data › Notifications. Messages and calls while the app is closed need an account; the notice (without message content) goes encrypted via your device's push service.
-Jede Art lässt sich später einzeln abwählen: Einstellungen › App & Daten › Benachrichtigungen. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	You can switch off each type later: Settings › App & data › Notifications. Messages and calls while the app is closed need an account; the notice (without message content) goes encrypted via your device's push service.
+Jede Art lässt sich später einzeln abwählen: Einstellungen › Mitteilungen &amp; Privatsphäre. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	You can switch off each type later: Settings › Alerts & privacy. Messages and calls while the app is closed need an account; the notice (without message content) goes encrypted via your device's push service.
+Jede Art lässt sich später einzeln abwählen: Einstellungen › Mitteilungen & Privatsphäre. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	You can switch off each type later: Settings › Alerts & privacy. Messages and calls while the app is closed need an account; the notice (without message content) goes encrypted via your device's push service.
 Aktivieren	Turn on
-Später	Later
 Benachrichtigungen an	Notifications on
 Einstellungen durchsuchen …	Search settings …
 Einstellungen durchsuchen	Search settings
@@ -2229,9 +2188,7 @@ Andere Trainings-Apps schließen – viele Trainer nehmen nur eine Verbindung gl
 Brustgurte senden oft erst, wenn sie leicht angefeuchtet anliegen.	Chest straps often only send when slightly moistened and worn.
 Sensoren an Kurbel oder Rad kurz bewegen, damit sie aufwachen.	Move sensors on the crank or wheel briefly to wake them up.
 Rolle mit Bluetooth-Steuerung (FTMS)	Trainer with Bluetooth control (FTMS)
-Brustgurt, Armband oder Uhr mit Pulsübertragung	Chest strap, armband or watch with HR broadcast
 Kurbel- oder Pedalsensor	Crank or pedal sensor
-Schalt-Controller – zum Aufwecken eine Taste drücken	Shift controller – press a button to wake it
 Was möchtest du verbinden? Die Auswahl zeigt dann nur passende Geräte. Standards werden automatisch gelesen; bei unbekannten Geräten ordnest du die Rohdaten selbst zu.	What would you like to connect? The selection then shows only matching devices. Standards are read automatically; for unknown devices you map the raw data yourself.
 Powermeter	Power meter
 Leistung, Trittfrequenz, Pedal-Balance	Power, cadence, pedal balance
@@ -2264,7 +2221,6 @@ Bitte zuerst die Zwei-Faktor-Anmeldung abschließen – danach geht der Anruf we
 Anruf: Anmeldung noch nicht abgeschlossen – bitte im Chat erneut beitreten	Call: sign-in not completed – please join again from the chat
 Anruf: Auf diesem Gerät ist niemand angemeldet	Call: nobody is signed in on this device
 Ausgehender Anruf	Outgoing call
-Eingehender Anruf	Incoming call
 abgelehnt	declined
 verpasst	missed
 nicht angenommen	not answered
@@ -2284,7 +2240,6 @@ Kamera, ohne Mikrofon	Camera, no microphone
 zuletzt	last
 Mikrofon und Kamera lassen sich im Gespräch jederzeit stummschalten. Verbindung direkt und Ende-zu-Ende-verschlüsselt.	Microphone and camera can be muted at any time during the call. Direct, end-to-end encrypted connection.
 Anrufen	Call
-Annehmen	Accept
 # anrufen	Call #
 Alle löschen	Clear all
 Alle Benachrichtigungen aus der Liste entfernen	Remove all notifications from the list
@@ -2302,12 +2257,10 @@ kürzer	shorter
 wie geplant	as planned
 # %, ohne Spitzen	# %, no peaks
 Nicht mehr fragen	Don't ask again
-(Einstellungen › Fahrt &amp; Ton)	(Settings › Ride & sound)
 Los geht’s	Let's go
 Zeit wählen	choose time
 auf # min gekürzt	shortened to # min
-Intensität #	Intensity #
-Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt & Ton	Daily form question off – turn it on again under Settings › Ride & sound
+Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt	Daily form question off – turn it on again under Settings › Ride
 Verpasster Anruf	Missed call
 Chat öffnen	Open chat
 # hat nicht abgenommen	# didn't answer
@@ -2315,14 +2268,12 @@ Lesen	Read
 Antworten	Reply
 Chat nicht gefunden	Chat not found
 Alle Freunde	All friends
-Nachrichten	Messages
 Verpasster Anruf von #	Missed call from #
 Freundschaftsanfragen	Friend requests
 wenn dir jemand eine Anfrage schickt (nur angemeldet)	when someone sends you a request (signed in only)
 Einladungen zu Gruppenfahrten	Group ride invitations
 wenn dich ein Freund zu einer Gruppenfahrt oder zum Mitfahren einlädt	when a friend invites you to a group ride or to ride along
 Hinweise	Notices
-Freunde	Friends
 # hat abgelehnt	# declined
 Anruf abgelehnt	Call declined
 Ihr seid jetzt Freunde	You're friends now
@@ -2333,17 +2284,12 @@ Einladen	Invite
 Chat-Filter	Chat filter
 Wortliste speichern	Save word list
 Chat-Filter gespeichert	Chat filter saved
-Links sind im Chat nicht erlaubt	Links aren't allowed in chat
-E-Mail-Adressen sind im Chat nicht erlaubt	Email addresses aren't allowed in chat
-Telefonnummern sind im Chat nicht erlaubt	Phone numbers aren't allowed in chat
 die Nachricht wurde nicht gesendet	the message wasn't sent
 Test-Push verschickt (# von # Gerät) – kommt in # Sekunden. Jetzt zum Startbildschirm wechseln, dann erscheint er als Pop-up.	Test push sent (# of # device) – arrives in # seconds. Switch to the home screen now, then it appears as a pop-up.
 Wechsle zum richtigen Konto …	Switching to the right account …
 Dieses Konto ist auf diesem Gerät nicht mehr angemeldet	This account is no longer signed in on this device
 Filter testen	Test filter
 Testen	Test
-Freunde dürfen mich anrufen	Friends may call me
-Ausgeschaltet kann dich niemand per Video- oder Sprachanruf erreichen. Du selbst kannst weiter anrufen. Standardmäßig an.	When off, nobody can reach you by video or voice call. You can still call others. On by default.
 Freunde dürfen mir Nachrichten schreiben	Friends may send me messages
 Ausgeschaltet kommen keine neuen Chat-Nachrichten mehr an; der bisherige Verlauf bleibt. Standardmäßig an.	When off, no new chat messages arrive; your existing history stays. On by default.
 Nicht gesendet (zu viele Nachrichten in kurzer Zeit, keine Freundschaft mehr oder dein Freund empfängt gerade keine Nachrichten)	Not sent (too many messages in a short time, no longer friends, or your friend is not receiving messages right now)
@@ -2356,27 +2302,24 @@ anderes Konto	other account
 Dieses Konto ist auch in dieser App angemeldet – Anrufen nicht möglich	This account is also signed in to this app – calling not possible
 Anrufe (Video und Sprache)	Calls (video and voice)
 Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. Nachrichten gehen weiter. Standardmäßig an.	When off, nobody can call you and you can't call anyone. Messages still work. On by default.
-📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Calls are turned off – turn them on under Settings › Notifications
-Anrufe sind in deinen Einstellungen ausgeschaltet (Einstellungen › Benachrichtigungen)	Calls are turned off in your settings (Settings › Notifications)
+📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre	📵 Calls are turned off – turn them on under Settings › Alerts & privacy
 👁 Fahransicht	👁 Ride view
 🔊 Ton	🔊 Sound
 Fahrt und Ton einstellen, ohne die Fahrt zu verlassen	Adjust ride and sound without leaving the ride
 Hier gibt es kein Straßenbild	No street image here
 Straßenbilder für diese Fahrt ausblenden	Hide street images for this ride
 Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Street images off for this ride · permanently in Advanced settings
-Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Calls are turned off in your settings – turn them on under Settings › Notifications
+Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre	Calls are turned off in your settings – turn them on under Settings › Alerts & privacy
 ☀️ Bildschirm an	☀️ Keep screen on
 ⛶ Vollbild	⛶ Full screen
 ✕ Vollbild beenden	✕ Exit full screen
 Fernbedienung bildschirmfüllend	Remote control full screen
-Das Display dieses Geräts geht nicht aus, solange die Fernbedienung offen ist	This device's display stays on while the remote control is open
 Dieser Browser kann das Display nicht anlassen – bitte in den Geräte-Einstellungen die Bildschirmzeit verlängern	This browser can't keep the display on – please extend the screen timeout in your device settings
 Fernbedienung schließen	Close remote control
 Fernbedienung schließen (Vollbild beenden, Bildschirm darf wieder ausgehen)	Close remote control (exit full screen, screen may turn off again)
 Vollbild schließen	Close full screen
 Vollbild schließen (Bildschirm darf wieder ausgehen)	Close full screen (screen may turn off again)
 Fernbedienung bildschirmfüllend, Bildschirm bleibt an	Remote control full screen, screen stays on
-Vollbild	Full screen
 Wie andere dich sehen	How others see you
 Freunde & Erreichbarkeit	Friends & reachability
 Wer dich finden, anrufen und dir schreiben darf und ob Freunde deine Fahrten sehen, stellst du bei den Freunden ein.	Who can find, call and message you, and whether friends see your rides, is set under Friends.
@@ -2394,7 +2337,6 @@ Kein Mikrofon gefunden	No microphone found
 Benachrichtigungen & Privatsphäre	Notifications & privacy
 🔔 Benachrichtigungen & Privatsphäre	🔔 Notifications & privacy
 Gilt für Freunde, Anrufe und Nachrichten und braucht ein IndooRado-Konto.	Applies to friends, calls and messages and needs an IndooRado account.
-Häufig	Frequent
 Weitere	More
 ✏️ Startseite anpassen	✏️ Customize home page
 Startseite anpassen	Customize home page
@@ -2418,7 +2360,6 @@ Hier siehst du den Stand, kannst Zustimmungen widerrufen oder abgelehnte nachtr�
 ✉️ Freunde zu IndooRado einladen	✉️ Invite friends to IndooRado
 Wer über deine Einladung kommt und sich registriert, schickt dir automatisch eine Freundschaftsanfrage.	Anyone who signs up through your invitation automatically sends you a friend request.
 E-Mail-Adresse	Email address
-Einladen	Invite
 Die Adresse geht nur an den Versanddienst für diese eine E-Mail; IndooRado speichert sie nicht (nur einen Prüfwert gegen doppelte Einladungen).	The address only goes to the mail service for this one email; IndooRado does not store it (only a check value against duplicate invitations).
 Oder Link teilen	Or share a link
 📤 Teilen …	📤 Share …
@@ -2451,8 +2392,6 @@ Diese Übersicht	This overview
 Echte Straßenbilder	Real street images
 Eigene Aufnahme	Own recording
 Einstellungen › App & Daten	Settings › App & data
-Einstellungen › Benachrichtigungen	Settings › Notifications
-Einstellungen › Fahrt & Ton	Settings › Ride & sound
 Einstellungen › Konto	Settings › Account
 Einstellungen › Profil	Settings › Profile
 Events und Teams	Events and teams
@@ -2502,7 +2441,6 @@ Nächste Kamera	Next camera
 Nächstes Musikstück	Next track
 Nächstes Musikstück (Taste T)	Next track (key T)
 Ohne Konto bleibt	Without an account
-Online › Events	Online › Events
 Online › Freunde	Online › Friends
 Online-Abgleich	Online sync
 Plan oder ZIP über eine Internetadresse laden	Load plan or ZIP from a web address
@@ -2576,7 +2514,6 @@ die Anzeigen	the displays
 die Daten an einen fremden Dienst schicken	that send data to a third-party service
 die UUID aus der Herstellerdoku oder einer App wie nRF Connect eintragen.	enter the UUID from the manufacturer's documentation or an app like nRF Connect.
 die vorher genannt wurden. Alle Standard-Dienste sind schon dabei. Fehlt etwas	that were named beforehand. All standard services are already included. If something is missing
-dreimal schnell = Intervall vor/zurück	three times quickly = interval forward/back
 eigene Workouts aus Bausteinen	own workouts from building blocks
 empfohlen	recommended
 fahr mit	ride along
@@ -2621,7 +2558,6 @@ wie du trittst	as you pedal
 z. B. GitHub	e.g. GitHub
 z. B. auf dem Handy	e.g. on your phone
 zoomen	zoom
-zum Aufwecken eine Taste drücken	press a button to wake it up
 Überholen	Overtaking
 überholen	overtake
 🎙️ Sprachsteuerung	🎙️ Voice control
@@ -2638,7 +2574,6 @@ Beginn	Start
 🔐 Tresor entsperren	🔐 Unlock vault
 Tresor-Passwort	Vault password
 Entsperren	Unlock
-Später	Later
 Passwort stimmt nicht, bitte noch einmal.	Wrong password, please try again.
 🔓 Tresor entsperrt – gleiche jetzt ab …	🔓 Vault unlocked – syncing now …
 Dein Speicher im Konto ist privat: nur du kommst an diese Daten, auch Admins nicht.	Your account storage is private: only you can access this data, not even admins.
@@ -2729,7 +2664,6 @@ Schwächer	Easier
 Power-up	Power-up
 Hochschalten/Runterschalten bedient die virtuellen Gänge (nur sichtbar, wenn sie aktiv sind), Stärker/Schwächer ändert die Workout-Intensität um # %.	Up/Down shifts the virtual gears (only shown when they are active), Harder/Easier changes the workout intensity by # %.
 Ultra: Städte mit Verkehr und Ampeln, Fußgänger, Tiere, Seen, detailreiche Fahrer (starke Geräte)	Ultra: towns with traffic and traffic lights, pedestrians, animals, lakes, detailed riders (powerful devices)
-Hoch: Schatten, weite Sicht (bisherige Grafik)	High: shadows, long view distance (previous graphics)
 Automatisch (ultra)	Automatic (ultra)
 Automatisch (mittel)	Automatic (medium)
 Automatisch (niedrig)	Automatic (low)
@@ -2737,13 +2671,9 @@ Automatisch (Grafik-Test)	Automatic (graphics test)
 Ultra (detailreich)	Ultra (detailed)
 Grafik-Test starten	Start graphics test
 Teste …	Testing …
-Noch nicht getestet	Not tested yet
 Ergebnis	Result
 # ms pro Bild	# ms per frame
-Für „Automatisch“ gilt jetzt	“Automatic” now means
 Grafik-Test	Graphics test
-Ändern unter Einstellungen › App	Change under Settings › App
-Städte, Verkehr, Tiere und Seen in voller Pracht	towns, traffic, animals and lakes in full detail
 Ultra	Ultra
 Niedrig	Low
 Fahrt gespeichert	Ride saved
@@ -2853,7 +2783,6 @@ Mittelalter: Ritterburg Falkenstein	Middle Ages: Falkenstein Castle
 # km auf Lehmwegen: eine Burg auf dem Hügel mit Mauern, Türmen und Fahnen, Fachwerkdorf mit Marktplatz, Windmühle, ein Turnierplatz mit Rittern – und Ritter, die neben dir reiten.	# km on dirt tracks: a hilltop castle with walls, towers and banners, a half-timbered village with a market square, a windmill, a jousting ground with knights – and knights riding alongside you.
 Grafikqualität und Grafik-Test findest du unter	Graphics quality and the graphics test can be found under
 App-Thema und Datensicherung findest du unter	App theme and data backup can be found under
-Ausgegraut = gilt erst ab der nächsten Fahrt.	Greyed out = applies from the next ride.
 Gilt ab der nächsten Fahrt – während der Fahrt nicht änderbar	Applies from the next ride – cannot be changed during a ride
 Gewitter	Thunderstorm
 Schnee	Snow
@@ -2867,7 +2796,7 @@ Spracheingabe	Voice input
 Dieser Browser kann keine Spracheingabe (Chrome, Edge oder Safari nehmen)	This browser has no voice input (use Chrome, Edge or Safari)
 Chat mit Freunden – auch während der Fahrt	Chat with friends – also while riding
 Chats	Chats
-Zum Chatten mit deinem IndooRado-Konto anmelden (Online › Konto)	Sign in with your IndooRado account to chat (Online › Account)
+Zum Chatten mit deinem IndooRado-Konto anmelden (Einstellungen › Konto)	Sign in with your IndooRado account to chat (Settings › Account)
 Freunde hinzufügen unter Online › Freunde.	Add friends under Online › Friends.
 💬 Nachricht an die Admins	💬 Message the admins
 Nachricht an die Admins …	Message to the admins …
@@ -2883,7 +2812,6 @@ Unter Konto lesen und antworten	Read and reply under Account
 🐒 Geschafft! Die Affen feiern mit dir	🐒 Done! The monkeys celebrate with you
 🛠️ Antwort der Admins – unter Konto lesen	🛠️ Reply from the admins – read it under Account
 Installierte App immer im Vollbild	Installed app always full screen
-Handy und Tablet: Vollbild schon beim ersten Antippen nach dem Öffnen, nicht erst bei der Fahrt. Neu laden durch Herunterziehen ganz oben	Phone and tablet: full screen from the first tap after opening, not only when riding. Pull down at the very top to reload
 Im Browser. Die installierte App bleibt mit der Einstellung darunter ohnehin im Vollbild	In the browser. With the setting below, the installed app stays full screen anyway
 🔄 Kadenz #–# U/min	🔄 Cadence #–# rpm
 🔄 Niedrige Kadenz #–# U/min	🔄 Low cadence #–# rpm
@@ -2901,13 +2829,11 @@ Spiele	Games
 Ruinen-Sprint	Ruin Sprint
 Stadt-Slalom	City Slalom
 Stadt-Labyrinth	City Maze
-Dein Avatar, deine Welt – mit kleinen Spielideen.	Your avatar, your world – with little game ideas.
 ⚡ Trainer verbunden: deine Watt bestimmen das Tempo.	⚡ Trainer connected: your watts set the pace.
 Ohne Trainer fährt das Rad automatisch; mit Trainer bestimmen deine Watt das Tempo.	Without a trainer the bike rides by itself; with a trainer your watts set the pace.
 Flucht durch den Dschungel: über Baumstämme springen, Felsbrocken ausweichen und an den Ruinen rechtzeitig abbiegen.	Escape through the jungle: jump over logs, dodge boulders and turn in time at the ruins.
 Drei Spuren voller Lieferwagen, Absperrungen und entgegenkommender Busse. Münzen sammeln, Turbo und Magnet nutzen.	Three lanes full of vans, barriers and oncoming buses. Collect coins, use turbo and magnet.
 Verwinkelte Altstadt mit vielen Kreuzungen und Sackgassen. Wenden, neuen Weg suchen und den Stadtausgang finden.	A winding old town with many junctions and dead ends. Turn around, find a new way and reach the city exit.
-Profi: ohne Kompass, größere Stadt	Pro: no compass, bigger city
 Welt wird gebaut …	Building the world …
 Geschafft!	Made it!
 Erwischt!	Crashed!
@@ -2996,7 +2922,6 @@ Erfolge, Bestwerte und XP werden berechnet …	Calculating achievements, bests a
 Trainer-Modell	Trainer model
 Automatisch erkennen	Detect automatically
 Anderes / unbekanntes Gerät	Other / unknown device
-⏸ Ausgegraute Einstellungen gelten erst ab der nächsten Fahrt. Wetter und Tageszeit änderst du während der Fahrt im Wetter-Menü (Taste W), den Widerstand über die Knopfleiste.	⏸ Greyed-out settings take effect from the next ride. Change weather and time of day during the ride in the weather menu (key W), resistance via the button bar.
 Takt-Tritt	Beat Pedal
 SPIEL DES TAGES	GAME OF THE DAY
 Heute für alle derselbe Kurs	Same course for everyone today
@@ -3037,7 +2962,6 @@ Weiter!	Go on!
 Rausch vorbei	Frenzy over
 Routenplaner	Route planner
 Route planen	Plan route
-Offizielle Radrouten	Official cycle routes
 Ort suchen …	Search place …
 Suchen	Search
 Touren	Touring
@@ -3054,13 +2978,11 @@ Wald, Wasser und Felder	Forest, water and fields
 Aus OpenStreetMap laden	Load from OpenStreetMap
 Im Kartenausschnitt suchen	Search in map view
 Nach Name suchen	Search by name
-In den Planer übernehmen	Open in planner
 Echte Karten (OpenStreetMap)	Real maps (OpenStreetMap)
 Karte (Minikarte und große Karte) bei echten Strecken	Map (mini map and large map) for real routes
 Gelände (gezeichnet, offline)	Terrain (drawn, offline)
 Radkarte (CyclOSM)	Cycle map (CyclOSM)
 Topografisch (OpenTopoMap)	Topographic (OpenTopoMap)
-Keine Radrouten gefunden.	No cycle routes found.
 Teil	Part
 Ende	End
 Karte bei der Fahrt (Minikarte und große Karte)	Map during the ride (mini map and large map)
@@ -3118,28 +3040,10 @@ Auswählen · Strecke ›	Select · Route ›
 Drohnenflug im Stand und am Ziel	Drone flight when stopped and at the finish
 Stehst du länger als ein paar Sekunden, kreist die Kamera langsam um dich und zeigt die Landschaft; beim Losfahren gleitet sie zurück. Auf der 3D-Ansicht kannst du die Kamera außerdem jederzeit mit Finger oder Maus drehen und zoomen	If you stand still for more than a few seconds, the camera slowly circles around you and shows the landscape; when you ride off it glides back. You can also rotate and zoom the camera on the 3D view at any time with your finger or mouse
 ✓ vorgemerkt	✓ planned
-FIT-Datei speichern und den Import von Garmin Connect öffnen	Save FIT file and open the Garmin Connect import
-FIT-Datei gespeichert – in Garmin Connect auf „Datei importieren“ ziehen	FIT file saved – drag it onto “Import Data” in Garmin Connect
-Garmin Connect verbinden	Connect Garmin Connect
-Mit Garmin verbinden	Connect with Garmin
 Schlüssel ändern / trennen	Change key / disconnect
-Heutige Werte anzeigen	Show today's values
 Fahrten übernehmen › Verlauf	Import rides › History
-Garmin-Werte in der Tagesform-Abfrage	Garmin values in the daily form check
-Gewicht aus Garmin übernehmen	Take weight from Garmin
-⌚ Aus Garmin übernehmen	⌚ Import from Garmin
-Fahrten aus Garmin übernehmen	Import rides from Garmin
-⌚ Garmin, letzte Nacht	⌚ Garmin, last night
-Garmin heute	Garmin today
-Ruhepuls	Resting heart rate
 Schlaf	Sleep
 Speichern und prüfen	Save and check
-✅ Garmin verbunden	✅ Garmin connected
-Garmin getrennt	Garmin disconnected
-Garmin ist nicht verbunden	Garmin is not connected
-Für Garmin bitte mit deinem IndooRado-Konto anmelden	Please sign in with your IndooRado account for Garmin
-Erst unter Einstellungen › Verbindungen mit Garmin verbinden	First connect Garmin under Settings › Connections
-Keine Rad-Aktivitäten in diesem Zeitraum gefunden	No cycling activities found in this period
 klarer Himmel	clear skies
 ein Gewitter zieht auf	a thunderstorm is coming
 es beginnt zu schneien	it's starting to snow
@@ -3162,7 +3066,6 @@ Tippen: dieses Intervall überspringen	Tap: skip this interval
 Tippen: dieses Intervall streichen	Tap: remove this interval
 Überspringen?	Skip?
 Streichen?	Remove?
-Intervall übersprungen	Interval skipped
 Intervall gestrichen	Interval removed
 Kino-Look	Cinematic look
 Leuchtende Lichter (Bloom), eigene Farbstimmung je Strecke, dunklere Bildränder und Tempolinien im Sprint. Nur auf Grafik „Hoch“ und „Ultra“; wirkt ab der nächsten Fahrt.	Glowing lights (bloom), a colour mood for each route, darker edges and speed lines when sprinting. Only on “High” and “Ultra” graphics; applies from the next ride.
@@ -4388,8 +4291,6 @@ je Training	per workout
 Pausentimer nach jedem Satz automatisch starten	Start rest timer automatically after each set
 Bildschirm während des Trainings anlassen	Keep screen on during workouts
 gefühlte Anstrengung #–#	perceived exertion #–#
-RPE-Spalte	RPE column
-RPE-Spalte (gefühlte Anstrengung #–#) anzeigen	Show RPE column (perceived exertion #–#)
 Gleich geht’s los	Get ready
 Pause vorbei – nächster Satz!	Rest over – next set!
 Pause vorbei	Rest over
@@ -5059,7 +4960,6 @@ Automatisch (beginnt hell, wechselt alle # bis # min mit weichem Übergang)	Auto
 📱 Eigene Fahrt läuft	📱 Your own ride is running
 Meldung auf deinen anderen Geräten (z. B. Handy), sobald du an einem Gerät losfährst – mit Fernbedienung	Notification on your other devices (e.g. phone) as soon as you start riding on one device – with remote control
 📱 Deine Fahrt auf einem anderen Gerät läuft	📱 Your ride is running on another device
-Fernbedienung unter Start › Fernbedienung	Remote control under Start › Remote
 🩺 Ersatzmodi ohne Wattmesser	🩺 Fallback modes without a power meter
 Für Fahrer ohne Leistungsmessung. Jeder Modus ist einzeln einschaltbar und greift nur, wenn keine echten Watt ankommen. Geschätzte Werte sind in der Fahrt mit „≈“ markiert und ungenauer als ein Wattmesser.	For riders without power measurement. Each mode can be switched on separately and only kicks in when no real watts arrive. Estimated values are marked with “≈” during the ride and are less accurate than a power meter.
 ❤️ Watt aus Puls schätzen	❤️ Estimate watts from heart rate
@@ -5490,7 +5390,6 @@ Einheiten im Detail	Sessions in detail
 Gefühl	Feeling
 Notiz:	Note:
 ℹ️ Nur Daten dieses Geräts	ℹ️ Only this device's data
-Unter Einstellungen › Verbindungen einen Cloud-Speicher verbinden (NAS, OneDrive, Google Drive, Dropbox), dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Connect cloud storage under Settings › Connections (NAS, OneDrive, Google Drive, Dropbox), then your phone shows your rides, plans and the ongoing ride from the PC.
 Die Auswahl gilt auf diesem Gerät.	The selection applies on this device.
 Die Auswahl wird über den Cloud-Speicher an IndooRado auf dem PC übertragen und ist dort beim nächsten Öffnen bereit.	The selection is transferred to IndooRado on the PC via cloud storage and is ready there the next time it opens.
 ↗ Öffnen	↗ Open
@@ -6200,7 +6099,6 @@ Legende	Legend
 Halsband	Collar
 Halstuch	Bandana
 Rennbrille	Racing glasses
-Goldkette	Gold chain
 Du bist dran! § übergibt dir den Stab	Your turn! § hands you the baton
 § lädt dich zu einem gemeinsamen Vorhaben ein	§ invites you to a shared project
 Staffel und gemeinsame Reisen	Relay and shared trips
@@ -6247,12 +6145,10 @@ in drei Stufen,	in three levels,
 (Online): gemeinsame Weltreise und	(Online): shared world tour and
 . Wer seine Etappe geschafft hat, übergibt den Stab automatisch, der Nächste bekommt eine Meldung.	. Whoever finishes their stage passes the baton automatically; the next person gets a notification.
 (Online): Fahrten, Rekorde und Abzeichen von Freunden mit Applaus und Kommentar. Du teilst nur, was du dort einschaltest.	(Online): friends' rides, records and badges with applause and comments. You only share what you switch on there.
-(Online › Events & Teams): Teams erobern jede Woche Felder, indem sie die Strecke dazu fahren.	(Online › Events & teams): teams capture fields every week by riding the matching route.
 in der Auswertung: ob dein Puls bei gleicher Leistung wegdriftet.	in the analysis: whether your heart rate drifts at the same power.
 (Fortschritt & Saison): Kette, Reifen und Bremsen nutzen sich ab. Auf Wunsch mit Erinnerungen für dein echtes Rad.	(Progress & season): chain, tyres and brakes wear out. With reminders for your real bike if you like.
 auf der Startseite und	on the home page and
 unter Fortschritt, als Bilder zum Teilen.	under Progress, as pictures to share.
-(Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Settings › Avatar) grows with your kilometres. Seasons, effort, tyre tracks and slow motion are set under Ride & sound.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	When you sign up for an event, we store that you are registered (others only see the number of sign-ups). For the territory battle, your team's kilometres per route are stored each week (only the team total is public); individual entries are deleted after # days, team totals after # weeks. In a team, the other members see your display name (“Private member” if your profile is private), your level and your kilometres of the last # days.
 Neuigkeiten (freiwillig)	News (optional)
 Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Only if you switch it on under Online › Friends › News do your confirmed friends see posts about your rides (route, workout, distance, duration, elevation gain), records, badges or places on the world tour, plus applause and comments. Heart rate and power are never included. If you switch a type off, its posts are deleted; otherwise after # days.
@@ -6451,7 +6347,6 @@ Wie verspielt soll die Fahrt sein?	How playful should the ride be?
 Nur Landschaft und Training: keine Portale, Actionszenen, Ereignisse oder Power-ups	Just scenery and training: no portals, action scenes, events or power-ups
 Alles dabei, in ruhigem Abstand	Everything included, at a relaxed pace
 Alles dabei und doppelt so oft: Portale, Actionszenen, Ereignisse und Tiere	Everything included and twice as often: portals, action scenes, events and animals
-Eigene Mischung aus den Schaltern unten	Your own mix from the switches below
 Bilder pro Sekunde	Frames per second
 Automatisch (etwa #, im Stand weniger)	Automatic (about #, fewer when stopped)
 #: spart Strom, Gerät bleibt kühler	#: saves power, device stays cooler
@@ -6505,7 +6400,6 @@ Demo-Geräte sind an	Demo devices are on
 Bekannte Geräte werden gesucht …	Searching for known devices …
 Der Browser hat sich noch keine Geräte gemerkt. Wähle sie einmal über „Verbinden“ aus.	The browser has not remembered any devices yet. Select them once via “Connect”.
 Trainer einstellen	Trainer settings
-Modell, Höchstleistung und Fahrgefühl	Model, maximum power and ride feel
 Wenn die Zielwatt nicht genau ankommen	If the target watts are not quite reached
 Nimmt er Befehle an?	Does it accept commands?
 Sensoren und Tasten	Sensors and buttons
@@ -6569,7 +6463,6 @@ Trainer, Puls, Lenkertasten	Trainer, heart rate, handlebar buttons
 Sprache, Aussehen, Schrift, Sicherung	Language, appearance, text size, backup
 Mitteilungen & Privatsphäre	Alerts & privacy
 Was dich erreicht und wer dich findet	What reaches you and who can find you
-Strava, Garmin, Cloud-Speicher	Strava, Garmin, cloud storage
 Erweiterte Einstellungen	Advanced settings
 Alle Feinheiten, nach Themen sortiert	All the fine details, sorted by topic
 Anleitung und Antworten	Guide and answers
@@ -6590,7 +6483,7 @@ Gänge und Lenkertasten	Gears and handlebar buttons
 Musik und Raumklang	Music and spatial sound
 Fahrer und Trainer genau	Rider and trainer details
 App und Bedienung	App and controls
-Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel in den erweiterten Einstellungen	Photos of the real road (Mapillary) next to the ride – only for uploaded GPX routes and routes from the planner. Needs an account and consent; key in the advanced settings
+Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; eigener Schlüssel möglich unter „Technik“	Photos of the real road (Mapillary) next to the ride – only for uploaded GPX routes and routes from the planner. Needs an account and consent; own key possible under “Technical”
 Eigene Mischung, einzeln einstellbar unter Erweitert	Your own mix, each item adjustable under Advanced
 Erweitert	Advanced
 Art der Fahrt	Type of ride
@@ -6668,3 +6561,15 @@ Wer seid ihr?	Who are you?
 z. B. Kurbelkumpels	e.g. Crank Crew
 # Runde	# lap
 Teilnehmen	Take part
+🏆 Etappe # geschafft: #:# – Wertung unter Online › Teams & Ziele	🏆 Stage # done: #:# – standings under Online › Teams & goals
+Trainer erreicht das Ziel nicht, Max. Trainerleistung unter Geräte prüfen	Trainer doesn't reach the target, check max trainer power under Devices
+Ohne Konto bleibt alles lokal in diesem Browser.	Without an account everything stays local in this browser.
+Laufende Fahrt auf anderen Geräten zeigen	Show the current ride on other devices
+Werte der Fahrt live auf dem Handy, über dein Konto oder deinen Cloud-Speicher	Ride data live on your phone, via your account or cloud storage
+Modell und Höchstleistung	Model and maximum power
+Melde dich unter Einstellungen › Konto an oder verbinde unter Einstellungen › Verbindungen einen Cloud-Speicher. Dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Sign in under Settings › Account or connect cloud storage under Settings › Connections. Then your phone shows your rides, plans and the ongoing ride from the PC.
+ein Konto anlegen	create an account
+(Abgleich zwischen deinen Geräten, gemeinsame Fahrten),	(syncing between your devices, riding together),
+Strava und Cloud-Speicher	Strava and cloud storage
+Steigungsgefühl und Widerstand stellst du unter	Set gradient feel and resistance under
+Einstellungen › Fahrt	Settings › Ride

@@ -2,8 +2,8 @@
 export default {
   nav: ['Where do I find what?', [
     `<b>Home</b>: greeting, recommendation for today, route, training plan, missions, devices, set up ride, week and recent rides. Use <b>✏️ Customize home page</b> (at the very bottom) to hide panels and change their order.`,
-    `<b>Training</b>: workouts and training plans.`,
-    `<b>Routes</b>: all routes, route builder, GPX and video rides.`,
+    `<b>Training</b>: workouts, training plans and routes (tabs at the top).`,
+    `<b>Routes</b> (Training › Routes): all routes, route builder, GPX and video rides.`,
     `<b>Rides</b>: history of all rides, progress &amp; season, weekly and monthly reports.`,
     `<b>Online</b>: Ride along (group rides, events, who is online), Friends (with chat and news), Teams &amp; goals. You need an account for this.`,
     `<b>Devices</b> and <b>Settings</b>: in the left-hand menu on a computer, under <b>⋯ More</b> on a phone. Settings: Profile · Avatar · Account · Ride · Sound · App &amp; data · Alerts &amp; privacy · Connections · <b>Advanced settings</b> · Help. There is a <b>search</b> at the top of every settings page.`,
@@ -14,7 +14,7 @@ export default {
     `Connect your <b>devices</b>: smart trainer, heart rate strap, cadence sensor, handlebar buttons. Without devices you can try everything with the <b>demo devices</b>.`,
     `Top right <b>⚡ Quick start</b> (last route, off you go), or choose a route and workout on the home page and tap “Ride”. The ride starts as soon as you pedal.`,
     `When you’re done, <b>End › Save</b>. Only saved rides count towards level, season, missions, plan and best times.`],
-    `Bluetooth is available in Chrome and Edge (Windows, macOS, Android, ChromeOS), not in Safari and not on the iPhone. On your first ride a short <b>introduction</b> explains the displays (available again later via More › Introduction).`],
+    `Bluetooth is available in Chrome and Edge (Windows, macOS, Android, ChromeOS), not in Safari and not on the iPhone. On your first ride a short <b>introduction</b> explains the displays (available again later via More › Settings, at the very bottom).`],
   geraete: ['Devices', [
     `<b>Smart trainer</b> (FTMS): delivers power and cadence and is controlled by the app – fixed watts (ERG), gradient or virtual gears.`,
     `<b>Heart rate strap</b>: heart rate display, heart rate zones, heart rate target mode, music by heart rate and adaptive workouts.`,
@@ -63,8 +63,8 @@ export default {
     `<b>How hard was it?</b> Give a quick rating after every workout ride – the plan adapts the next sessions. <b>🧬 Rider type</b> under Progress shows strengths and weaknesses. <b>🍌 Nutrition:</b> reminders on long rides, consumption in the ride analysis.`,
     `<b>Game extras in workouts</b> (power-ups, workshop parts, wind) are off by default so that speed and Strava data stay genuine. Switch them on under Advanced settings.`]],
   strecken: ['Routes and route builder', [
-    `Almost 30 built-in worlds, from rolling hills to outer space, the deep sea, a lava island, clouds and candy land. Every route has a preview picture.`,
-    `<b>🧱 Route builder</b> (Routes › Builder): tap building blocks – straights, bends, hairpins, switchbacks, climbs, walls, descents, roller coaster, corkscrew and more. Adjust the length, steepness and direction of every block, choose scenery and surface, close it into a loop, save and ride. Templates and 🎲 Random help you get started.`,
+    `More than 40 built-in routes, from rolling hills to outer space, the deep sea, a lava island, clouds and candy land. Every route has a preview picture.`,
+    `<b>🧱 Route builder</b> (Training › Routes › Builder): tap building blocks – straights, bends, hairpins, switchbacks, climbs, walls, descents, roller coaster, corkscrew and more. Adjust the length, steepness and direction of every block, choose scenery and surface, close it into a loop, save and ride. Templates and 🎲 Random help you get started.`,
     `<b>🏙️ Real buildings</b> (for imported real routes, when signed in): houses, churches and halls along the route from OpenStreetMap, in their real shape and height. Load them on the route’s page.`,
     `Import <b>GPX and Strava routes</b>; if you like with <b>real terrain</b> from a freely available elevation model.`,
     `Riding a complete route once earns you the <b>route badge</b> 🏅 (+100 XP).`,
@@ -98,7 +98,7 @@ export default {
     `The <kbd>?</kbd> key shows the overview anywhere in the app.`,
     `<b>Accessibility</b> (Settings › App &amp; data): font size up to 130 %, high contrast, less motion (no camera moves or animations). Everything can be operated by keyboard, dialogs close with Esc, and messages are read out to screen readers.`]],
   daten: ['Data, vault and Strava', [
-    `Without an account <b>everything stays in the browser</b> of this device; the app then sends nothing to the internet. Under Profile there is a backup file to download and restore.`,
+    `Without an account <b>everything stays in the browser</b> of this device; the app then sends nothing to the internet. Under Settings › App &amp; data there is a backup file to download and restore.`,
     `<b>Online sync</b>: with an account, settings and rides are synced between your devices (transferred encrypted via HTTPS). Ride photos never end up in the account, only on your connected NAS or cloud storage; the app shows ride and photos together.`,
     `<b>🔐 Vault</b> (Account › Vault, recommended): encrypts your online data in the browser with its own vault password (AES-256). Then not even the server operator can read it. Keep the password safe – without it, the online data cannot be recovered.`,
     `Alternatively, sync via <b>NAS</b>, OneDrive, Google Drive or Dropbox (Settings › Connections).`,

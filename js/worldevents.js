@@ -41,7 +41,6 @@ const E = {
 };
 const colored8 = i => { const a = i / 8 * 6.2832, m = new THREE.SphereGeometry(3.2, 4, 12, a, 6.2832 / 8).scale(1, 1.15, 1).translate(0, 6.9, 0), n = m.attributes.position.count, c = new THREE.Color(i % 2 ? '#ffffff' : '#e94b3c'), k = new Float32Array(n * 3); for (let j = 0; j < n; j++) k.set([c.r, c.g, c.b], j * 3); m.setAttribute('color', new THREE.BufferAttribute(k, 3)); return m; };
 const HAPPY_WILD = ['ufo', 'duck', 'flashmob', 'firework', 'bears', 'treasure', 'fish', 'snails', 'balloon']; // passt auch in Weltall, Tiefsee und Lava
-export const EVENTS = E;
 
 // Nächstes Ereignis bauen (seen: in dieser Fahrt schon gesehen); null, wenn an der Stelle kein Platz ist
 export function nextEvent(world, d, seen, month, only) {

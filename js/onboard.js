@@ -14,7 +14,7 @@ const steps = [
       <li><b>Fahren</b>: Strecke wählen, treten, die Fahrt startet von selbst. Virtuelle Gänge, Steigung, ERG oder Puls-Ziel.</li>
       <li><b>Trainieren</b>: Workouts und mehrwöchige Pläne passen sich an deine FTP, Kadenz und deinen Puls an.</li>
       <li><b>Spielen</b>: Mitfahrer, Sprints und Gipfel, Zieltore, ein Geist deiner Bestfahrt, XP, Missionen, Abzeichen.</li>
-      <li><b>Deine Daten</b>: bleiben im Browser, auf Wunsch auch auf deinem NAS oder in OneDrive, Google Drive oder Dropbox, Fahrten gehen auf Wunsch zu Strava.</li>
+      <li><b>Deine Daten</b>: bleiben im Browser, auf Wunsch auch in deinem Konto, auf deinem NAS oder in OneDrive, Google Drive oder Dropbox. Fahrten gehen auf Wunsch zu Strava.</li>
     </ul><p class="small muted">Die Einrichtung dauert etwa zwei Minuten. Alles lässt sich später unter Einstellungen ändern.</p>` },
   { t: 'Über dich', h: () => `
     <label class="f">Name<input class="inp" data-p="name" value="${esc(profile.name)}" maxlength="30"></label>
@@ -38,7 +38,7 @@ const steps = [
       <label class="f">Grafik<select class="inp" data-p="quality">${[['auto', 'Automatisch'], ['ultra', 'Ultra (detailreich)'], ['high', 'Hoch'], ['medium', 'Mittel'], ['low', 'Niedrig']].map(([v, l]) => `<option value="${v}" ${profile.quality === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="f">Stil der Anzeige<select class="inp" data-p="hudStyle">${Object.entries(STYLES).map(([v, l]) => `<option value="${v}" ${profile.hudStyle === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     </div>
-    <label class="f">Tageszeit und Wetter<select class="inp" data-s="time"><option value="auto">Automatisch nach Uhrzeit und Tag</option>${[['morning', 'Immer Morgen'], ['day', 'Immer Tag'], ['evening', 'Immer Abend'], ['night', 'Immer Nacht']].map(([v, l]) => `<option value="${v}" ${sel.time === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f">Tageszeit<select class="inp" data-s="time">${[['auto', 'Automatisch (beginnt hell, wechselt alle 4 bis 7 min mit weichem Übergang)'], ['morning', 'Morgen'], ['day', 'Tag'], ['evening', 'Abend'], ['night', 'Nacht']].map(([v, l]) => `<option value="${v}" ${(sel.time || 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <div class="form">
       ${SW('p:soundOn', profile.soundOn !== false, 'Ton (Fahrgeräusche, Umgebung, Countdown, Fanfaren)')}
       ${SW('p:tips', profile.tips !== false, 'Trainer-Tipps zu Kadenz und Fahrweise')}
@@ -51,8 +51,8 @@ const steps = [
     <div class="obplans"><label class="obplan"><input type="radio" name="obp" value="" ${plan.active ? '' : 'checked'}><span><b>Erst mal frei fahren</b><small>Plan später unter „Pläne“ wählen</small></span></label>
     ${PLANS.map(p => `<label class="obplan" style="--pc:${p.color}"><input type="radio" name="obp" value="${p.id}" ${plan.active?.id === p.id ? 'checked' : ''}><span><b>${esc(p.name)}</b><small>${esc(p.level)} · ${p.weeks.length} Wochen · ${p.perWeek}× pro Woche</small></span></label>`).join('')}</div>` },
   { t: 'Daten und Verbindungen', h: () => `
-    <p>Alles wird in diesem Browser gespeichert. Zusätzlich kannst du unter <b>Profil</b>:</p>
-    <ul class="tips"><li>dich bei deinem <b>NAS</b> anmelden (mit 2FA), dann liegen alle Daten auch dort,</li><li><b>Strava</b> verbinden, dann gehen Fahrten automatisch hoch,</li><li>jederzeit eine <b>Sicherungsdatei</b> herunterladen.</li></ul>
+    <p>Alles wird in diesem Browser gespeichert. Zusätzlich kannst du unter <b>Einstellungen</b>:</p>
+    <ul class="tips"><li><b>ein Konto anlegen</b> (Abgleich zwischen deinen Geräten, gemeinsame Fahrten),</li><li>dich bei deinem <b>NAS</b> anmelden (mit 2FA), dann liegen alle Daten auch dort,</li><li><b>Strava</b> verbinden, dann gehen Fahrten automatisch hoch,</li><li>jederzeit eine <b>Sicherungsdatei</b> herunterladen.</li></ul>
     <p class="small muted">Die <a href="#/help">Anleitung</a> erklärt alle Funktionen und Tasten.</p>` },
 ];
 

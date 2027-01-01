@@ -68,4 +68,3 @@ export function ttTick(S, flash) {
     flash(`🏁 Zeitfahren: ${fmtT(S.t)}${pr ? ' · neue Bestzeit! +100 XP' : ' · Bestzeit ' + fmtT(T.best.time)}`, 5000);
   }
 }
-export const ttLive = S => { const T = S.tt; if (!T?.best || T.done) return null; const k = T.splits.findIndex((_, i) => !T.got[i]); if (k <= 0) return null; return clamp(T.got[k - 1] - T.best.splits[k - 1], -3600, 3600); };

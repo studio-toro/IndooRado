@@ -1,6 +1,6 @@
 // Versionsanzeige: build.json entsteht beim Veröffentlichen (GitHub Actions) mit Commit, Datum und Build-Nummer.
 // Wird vom eigenen Server geladen (keine externe Verbindung). Lokal ohne build.json: nur die App-Version.
-export const APP_VERSION = '2026.11';
+export const APP_VERSION = '2027.01';
 let info = null;
 export async function buildInfo() {
   if (info) return info;

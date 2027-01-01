@@ -81,7 +81,3 @@ export async function importData(text, { askPass } = {}) {
 }
 function blobToDataUrl(b) { return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); }); }
 
-/* ---------- Adapter ---------- */
-// Datei: herunterladen / einlesen. Weitere Adapter (Cloud-Speicher, Server) registrieren sich hier.
-export const adapters = new Map();
-export function registerAdapter(a) { adapters.set(a.id, a); }

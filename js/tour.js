@@ -1,5 +1,5 @@
 // Interaktive Einführung in der ersten Fahrt: hebt nacheinander die wichtigsten Anzeigen hervor und erklärt sie.
-// Weiter mit Tippen/Enter, Überspringen mit Esc. Später erneut über „Mehr › Einstellungen › Einführung“.
+// Weiter mit Tippen/Enter, Überspringen mit Esc. Später erneut über „Mehr › Einstellungen“ (ganz unten).
 import { profile, saveProfile } from './state.js';
 const STEPS = [
   { s: '#hPw', t: 'Deine Leistung', x: 'Hier siehst du deine Watt. Die Farbe zeigt die Trainingszone, der Ring füllt sich bis zu deiner FTP.' },
@@ -39,7 +39,6 @@ export function startTour(root = document, { onEnd, steps: list = STEPS, flag = 
   document.addEventListener('keydown', key, true); addEventListener('resize', show); addEventListener('hashchange', end);
   active = box; show();
 }
-export const tourWanted = () => !profile.tourDone;
 
 // Rundgang durch das App-Menü (einmal nach der Einrichtung, später über Hilfe oder Einstellungen wiederholbar)
 const APP_STEPS = [

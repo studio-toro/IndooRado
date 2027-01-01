@@ -17,7 +17,7 @@ export async function render(el) {
   <section class="card devmain"><div id="devs"></div></section>
   <h3 class="dgh">Trainer</h3>
   <div class="devgroup">
-    <section class="card">${hd('⚙️', 'Trainer einstellen', 'Modell, Höchstleistung und Fahrgefühl')}<div class="form" id="devSet"></div></section>
+    <section class="card">${hd('⚙️', 'Trainer einstellen', 'Modell und Höchstleistung')}<div class="form" id="devSet"></div></section>
     <section class="card">${hd('🎚️', 'Rolle trimmen', 'Wenn die Zielwatt nicht genau ankommen')}<div id="calCard"></div></section>
     <section class="card">${hd('🧪', 'Trainer testen', 'Nimmt er Befehle an?')}<div>
       <p class="small muted">Prüft, ob der Trainer Befehle annimmt. Vorher treten.</p>
@@ -74,18 +74,11 @@ export async function render(el) {
       </div>
       <div class="grid2 tight">
         <label class="f">Radumfang (mm)<input class="inp" id="dsCirc" type="number" min="1200" max="2500" inputmode="numeric" value="${profile.circ}"><small class="muted">700×25c: 2105 · 700×28c: 2136 · 29": 2290</small></label>
-        <label class="f">Leistung kommt von<select class="inp" id="dsSrc"><option value="trainer" ${profile.powerSource !== 'meter' ? 'selected' : ''}>Trainer</option><option value="meter" ${profile.powerSource === 'meter' ? 'selected' : ''}>Powermeter (Pedale/Kurbel)</option></select></label>
       </div>
-      <div class="grid2 tight">
-        <label class="f">Steigungsgefühl im Steigungsmodus (%)<input class="inp" id="dsSim" type="number" min="0" max="100" step="5" value="${profile.simDiff ?? 50}"></label>
-        <label class="f">Steigungsgefühl virtuelle Gänge (%)<input class="inp" id="dsGear" type="number" min="10" max="150" step="5" value="${profile.gearDiff ?? 100}"></label>
-      </div>
-      <label class="switch"><input type="checkbox" id="dsSoft" ${profile.ergSoft !== false ? 'checked' : ''}><span></span> <div class="swt">Sanfter ERG-Einstieg<small class="muted">Große Wattsprünge über 5 Sekunden hochfahren</small></div></label>
+      <p class="small muted">Steigungsgefühl und Widerstand stellst du unter <a href="#/ridesettings">Einstellungen › Fahrt</a> ein.</p>
       ${cur ? `<p class="small muted">✅ ${esc(cur.name)}: Voreinstellungen übernommen.${cur.type ? ' ' + DB.TYPE_L[cur.type] + ': ' + DB.TYPE_TIPS[cur.type] : ' Tipp: gelegentlich die Kalibrierung (Spindown) in der Hersteller-App machen; schafft die Rolle die Watt nicht ganz, unten „Rolle trimmen“.'} Pulsgurte, Trittfrequenz- und Leistungssensoren nutzen Bluetooth-Standards und funktionieren ohne weitere Einstellung.</p>` : `<p class="small muted">Unbekanntes Gerät? Max. Leistung aus dem Datenblatt eintragen (im Zweifel eher niedriger) und unten mit „Rolle trimmen“ kalibrieren. Pulsgurte, Trittfrequenz- und Leistungssensoren nutzen Bluetooth-Standards und funktionieren ohne weitere Einstellung.</p>`}`;
     const num = (id, k, lo, hi) => $(id, box).onchange = e => { const v = Math.round(+e.target.value); if (!isFinite(v) || v < lo || v > hi) { toast(`Bitte ${lo}–${hi} eingeben`); e.target.value = profile[k]; return; } profile[k] = v; if (k === 'maxW') profile.maxWManual = true; saveProfile(); toast('Gespeichert', 900); if (k === 'maxW') devSet(); };
-    num('#dsMaxW', 'maxW', 150, 3000); num('#dsCirc', 'circ', 1200, 2500); num('#dsSim', 'simDiff', 0, 100); num('#dsGear', 'gearDiff', 10, 150);
-    $('#dsSrc', box).onchange = e => { profile.powerSource = e.target.value; saveProfile(); toast('Gespeichert', 900); };
-    $('#dsSoft', box).onchange = e => { profile.ergSoft = e.target.checked; saveProfile(); };
+    num('#dsMaxW', 'maxW', 150, 3000); num('#dsCirc', 'circ', 1200, 2500);
     $('#dsModel', box).onchange = e => { profile.trainerModel = e.target.value; const t = DB.byId(e.target.value === 'auto' ? profile.trainerDetected : e.target.value); if (t && !profile.maxWManual) profile.maxW = t.maxW; saveProfile(); toast(t ? `${t.name}: max. ${profile.maxW} W` : 'Gespeichert', 1500); devSet(); };
     $('#dsMaxAuto', box)?.addEventListener('click', e => { e.preventDefault(); profile.maxWManual = false; const t = DB.byId(profile.trainerModel && profile.trainerModel !== 'auto' ? profile.trainerModel : profile.trainerDetected); profile.maxW = t?.maxW || (TR.powRange?.max >= 300 ? Math.min(2500, TR.powRange.max) : 600); saveProfile(); devSet(); });
   };

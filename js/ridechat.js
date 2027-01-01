@@ -7,7 +7,7 @@ import * as O from './online/client.js';
 const ago = t => { const s = (Date.now() - new Date(t)) / 1000; return s < 60 ? 'gerade' : s < 3600 ? Math.floor(s / 60) + ' min' : s < 86400 ? Math.floor(s / 3600) + ' h' : Math.floor(s / 86400) + ' T'; };
 
 export async function openChatPicker() {
-  if (!O.configured?.() || !O.loggedIn()) { toast('Zum Chatten mit deinem IndooRado-Konto anmelden (Online › Konto)', 3500); return; }
+  if (!O.configured?.() || !O.loggedIn()) { toast('Zum Chatten mit deinem IndooRado-Konto anmelden (Einstellungen › Konto)', 3500); return; }
   const ex = document.querySelector('.chatpick'); if (ex) { ex.closest('.modal')?.remove(); return; } // zweites Antippen schließt
   document.querySelector('.frdlg')?.closest('.modal')?.remove();
   const w = document.createElement('div'); w.className = 'modal on ridechat';

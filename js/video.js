@@ -21,7 +21,6 @@ export async function pickVideo() {
   });
 }
 export async function rememberHandle(routeId, handle) { if (!handle) return; const m = await kv.get(KEY, {}); m[routeId] = handle; await kv.set(KEY, m); }
-export async function forgetHandle(routeId) { const m = await kv.get(KEY, {}); delete m[routeId]; await kv.set(KEY, m); }
 // Gemerkte Datei öffnen (muss aus einem Klick heraus aufgerufen werden, wegen der Berechtigungsabfrage)
 export async function openRemembered(routeId) {
   const h = (await kv.get(KEY, {}))[routeId]; if (!h) return null;

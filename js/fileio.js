@@ -132,7 +132,6 @@ export function toZwo(w) {
   return `<workout_file>\n  <author>IndooRado</author>\n  <name>${x(w.name)}</name>\n  <description>${x(w.desc || '')}</description>\n  <sportType>bike</sportType>\n  <workout>\n    ${segs.join('\n    ')}\n  </workout>\n</workout_file>\n`;
 }
 export const planToJson = p => JSON.stringify({ indoorado: 'plan', version: 1, name: p.name, perWeek: p.perWeek, weeksLayout: p.weeks?.map(w => w.length), wos: p.all.map(w => ({ name: w.name, desc: w.desc, segs: w.segs })) }, null, 1);
-export const workoutToJson = w => JSON.stringify({ indoorado: 'workout', version: 1, name: w.name, cat: w.cat, desc: w.desc, segs: w.segs }, null, 1);
 
 /* ---------- Plan aus eingefügtem Text (z. B. kopierte Wochenübersicht einer Workout-Sammlung) ---------- */
 // Erkennt Wochen ("Week 3", "Week 0 Prep"), Workouts (Titel, dann Schritte bis "View %FTP"), Schritte wie

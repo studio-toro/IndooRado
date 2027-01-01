@@ -2,7 +2,7 @@
 const GROUPS = [
   ['Ich', [['profile', '👤', 'Profil', 'Name, FTP, Gewicht, Puls, Familie'], ['avatar', '🎨', 'Avatar', 'Trikot, Helm, Rad und Begleittier'], ['account', '🔐', 'Konto', 'Anmeldung, Abgleich, Sicherheit']]],
   ['Fahren', [['ridesettings', '🚴', 'Fahrt', 'Widerstand, Bild, Spielwelt, Mitfahrer, Workouts'], ['sound', '🔊', 'Ton', 'Lautstärke, Musik, Sprachansagen'], ['devices', '🔌', 'Geräte', 'Trainer, Puls, Lenkertasten']]],
-  ['App', [['appsettings', '💾', 'App & Daten', 'Sprache, Aussehen, Schrift, Sicherung'], ['notify', '🔔', 'Mitteilungen & Privatsphäre', 'Was dich erreicht und wer dich findet'], ['connect', '🔗', 'Verbindungen', 'Strava, Garmin, Cloud-Speicher']]],
+  ['App', [['appsettings', '💾', 'App & Daten', 'Sprache, Aussehen, Schrift, Sicherung'], ['notify', '🔔', 'Mitteilungen & Privatsphäre', 'Was dich erreicht und wer dich findet'], ['connect', '🔗', 'Verbindungen', 'Strava und Cloud-Speicher']]],
   ['Mehr', [['advanced', '⚙️', 'Erweiterte Einstellungen', 'Alle Feinheiten, nach Themen sortiert'], ['help', '❓', 'Hilfe', 'Anleitung und Antworten']]],
 ];
 export async function render(el) {

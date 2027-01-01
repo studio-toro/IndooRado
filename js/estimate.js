@@ -44,4 +44,3 @@ function tick() {
   if (mode !== lastMode) { lastMode = mode; bus.emit('estimate', mode); }
 }
 export function startEstimates() { if (timer) return; timer = setInterval(() => { try { if (anyOn() || live.est || live.cadEst) tick(); } catch (e) { } }, 250); }
-export const EST_L = { hr: 'Watt aus Puls geschätzt', cad: 'Watt aus Trittfrequenz geschätzt', pw: 'Trittfrequenz aus Watt geschätzt' };

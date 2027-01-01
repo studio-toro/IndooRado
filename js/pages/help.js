@@ -5,8 +5,8 @@ const KEYS = `<table class="tbl keys"><tr><th>Taste</th><th>In der Fahrt</th></t
 const DE = [
   ['nav', '🧭', 'Wo finde ich was?', `<ul class="tips">
     <li><b>Start</b>: Begrüßung, Empfehlung für heute, Strecke, Trainingsplan, Missionen, Geräte, Fahrt einrichten, Woche und letzte Fahrten. Mit <b>✏️ Startseite anpassen</b> (ganz unten) blendest du Felder aus und änderst die Reihenfolge.</li>
-    <li><b>Training</b>: Workouts und Trainingspläne.</li>
-    <li><b>Strecken</b>: alle Strecken, Baukasten, GPX- und Videofahrten.</li>
+    <li><b>Training</b>: Workouts, Trainingspläne und Strecken (Reiter oben).</li>
+    <li><b>Strecken</b> (Training › Strecken): alle Strecken, Baukasten, GPX- und Videofahrten.</li>
     <li><b>Fahrten</b>: Verlauf aller Fahrten, Fortschritt &amp; Saison, Wochen- und Monatsberichte.</li>
     <li><b>Online</b>: Mitfahren (Gruppenfahrten, Events, wer online ist), Freunde (mit Chat und Neuigkeiten), Teams &amp; Ziele. Dafür brauchst du ein Konto.</li>
     <li><b>Geräte</b> und <b>Einstellungen</b>: am Computer links im Menü, am Handy unter <b>⋯ Mehr</b>. Einstellungen: Profil · Avatar · Konto · Fahrt · Ton · App &amp; Daten · Mitteilungen &amp; Privatsphäre · Verbindungen · <b>Erweiterte Einstellungen</b> · Hilfe. Oben auf jeder Einstellungsseite gibt es eine <b>Suche</b>.</li>
@@ -17,12 +17,12 @@ const DE = [
     <li><b>Geräte</b> verbinden: Smart-Trainer, Pulsgurt, Trittfrequenz-Sensor, Lenkertasten. Ohne Geräte probierst du alles mit den <b>Demo-Geräten</b> aus.</li>
     <li>Oben rechts <b>⚡ Schnellstart</b> (letzte Strecke, sofort los) oder auf der Startseite Strecke und Workout wählen und „Fahren“. Die Fahrt startet, sobald du trittst.</li>
     <li>Am Ende <b>Beenden › Speichern</b>. Nur gespeicherte Fahrten zählen für Level, Saison, Missionen, Plan und Bestzeiten.</li>
-  </ol><p class="small muted">Bluetooth gibt es in Chrome und Edge (Windows, macOS, Android, ChromeOS), nicht in Safari und nicht auf dem iPhone. Bei der ersten Fahrt erklärt eine kurze <b>Einführung</b> die Anzeigen (später wieder über Mehr › Einführung).</p>`],
+  </ol><p class="small muted">Bluetooth gibt es in Chrome und Edge (Windows, macOS, Android, ChromeOS), nicht in Safari und nicht auf dem iPhone. Bei der ersten Fahrt erklärt eine kurze <b>Einführung</b> die Anzeigen (später wieder über Mehr › Einstellungen, ganz unten).</p>`],
   ['geraete', '📡', 'Geräte', `<ul class="tips">
     <li><b>Smart-Trainer</b> (FTMS): liefert Leistung und Kadenz und wird gesteuert – feste Watt (ERG), Steigung oder virtuelle Gänge.</li>
     <li><b>Pulsgurt</b>: Pulsanzeige, Pulszonen, Puls-Ziel-Modus, Musik nach Puls und adaptive Workouts.</li>
     <li><b>Lenkertasten</b> und Fernbedienungen: Tasten unter Geräte anlernen. Einmal klicken schaltet, dreimal schnell Plus springt im Workout vor, dreimal Minus zurück. Manche Modelle (z. B. Zwift Click v2) bestehen aus zwei Hälften: beide einzeln verbinden, jede Taste ist unter Geräte › Lenkertasten frei belegbar.</li>
-    <li>Bekannte Geräte verbindet die App beim Start selbst. <b>Demo-Geräte</b> lassen sich auch während der Fahrt über Mehr › Demo an- und ausschalten; solche Fahrten werden nur gespeichert, wenn du das unter Einstellungen › App erlaubst.</li>
+    <li>Bekannte Geräte verbindet die App beim Start selbst. <b>Demo-Geräte</b> lassen sich auch während der Fahrt über Mehr › Demo an- und ausschalten; solche Fahrten werden nur gespeichert, wenn du das unter Einstellungen › Erweiterte Einstellungen erlaubst.</li>
     <li><b>Demo-Modus als Minispiel</b>: Mit Demo-Geräten erscheint links in der Fahrt eine Steuerung – Trittfrequenz und Watt mit − / + (gedrückt halten zählt schnell), 🛑 Bremse halten, 🚀 Sprint, Spur ⬅ ➡. Tastatur: Bild ↑/↓ = Watt, Pos1/Ende = Trittfrequenz.</li></ul>`],
   ['fahren', '🚴', 'Fahren', `<ul class="tips">
     <li><b>Widerstand</b>: virtuelle Gänge (Gang × Kadenz × Steigung ergibt die Leistung, Schaltbereich unter den erweiterten Einstellungen), Steigung, ERG fix oder Puls-Ziel. Umschalten über den Modus-Knopf.</li>
@@ -61,13 +61,13 @@ const DE = [
     <li><b>Empfehlung für heute</b> nach deiner Frische (TSB) und dem Plan.</li>    <li><b>Tagesform</b>: Vor einem Workout fragt die App „Wie fühlst du dich heute?“ – Müde oder Beine schwer senkt die Intensität, Wenig Zeit kürzt das Workout auf 20–60 Minuten (abschaltbar unter Fahrt).</li>
     <li><b>Export für den Radcomputer</b>: Workout › Export › .fit (Garmin, Wahoo, Hammerhead; Leistung in % FTP). Ganze Pläne als ZIP mit einer FIT-Datei je Einheit.</li>
     <li><b>⏱️ Nach Zeit suchen</b>: Unter Training › Workouts oben deine verfügbare Zeit wählen (20 bis 120 min oder frei). Passende Workouts stehen vorn, andere werden angepasst: ganze Intervall-Wiederholungen fallen weg oder kommen dazu, Ein- und Ausfahren bleiben. Mit „💾 Behalten“ wird die angepasste Fassung ein eigenes Workout.</li>
-    <li><b>🎯 Plan für mein Ziel</b> (Training › Pläne): Ziel, Datum, Stunden pro Woche und Schwerpunkt angeben – die App baut den Plan rückwärts mit Grundlage, Aufbau, Spitze, Erholungswochen und lockerer Woche vor dem Ziel.</li>
+    <li><b>🎯 Plan für mein Ziel</b> (Training › Trainingspläne): Ziel, Datum, Stunden pro Woche und Schwerpunkt angeben – die App baut den Plan rückwärts mit Grundlage, Aufbau, Spitze, Erholungswochen und lockerer Woche vor dem Ziel.</li>
     <li><b>Wie hart war's?</b> Nach jeder Workout-Fahrt kurz einschätzen – der Plan passt die nächsten Einheiten an. <b>🧬 Fahrertyp</b> unter Fortschritt zeigt Stärken und Schwächen. <b>🍌 Ernährung:</b> Erinnerungen bei langen Fahrten, Verbrauch in der Auswertung.</li>
     <li><b>Spiel-Extras bei Workouts</b> (Power-ups, Werkstatt-Teile, Wind) sind standardmäßig aus, damit Tempo und Strava-Daten echt bleiben. Einschalten unter „Erweiterte Einstellungen“.</li>
 </ul>`],
   ['strecken', '🗺️', 'Strecken und Baukasten', `<ul class="tips">
-    <li>Fast 30 eingebaute Welten von Hügelland bis Weltall, Tiefsee, Lava-Insel, Wolken und Zuckerland. Jede Strecke zeigt ein Vorschaubild.</li>
-    <li><b>🧱 Strecken-Baukasten</b> (Strecken › Baukasten): Bausteine antippen – Geraden, Kurven, Spitzkehren, Serpentinen, Anstiege, Steilwände, Abfahrten, Achterbahn, Korkenzieher und mehr. Jeden Baustein in Länge, Steilheit und Richtung anpassen, Landschaft und Belag wählen, als Rundkurs schließen, speichern und fahren. Vorlagen und 🎲 Zufall helfen beim Start.</li>
+    <li>Über 40 eingebaute Strecken von Hügelland bis Weltall, Tiefsee, Lava-Insel, Wolken und Zuckerland. Jede Strecke zeigt ein Vorschaubild.</li>
+    <li><b>🧱 Strecken-Baukasten</b> (Training › Strecken › Baukasten): Bausteine antippen – Geraden, Kurven, Spitzkehren, Serpentinen, Anstiege, Steilwände, Abfahrten, Achterbahn, Korkenzieher und mehr. Jeden Baustein in Länge, Steilheit und Richtung anpassen, Landschaft und Belag wählen, als Rundkurs schließen, speichern und fahren. Vorlagen und 🎲 Zufall helfen beim Start.</li>
     <li><b>🏙️ Echte Gebäude</b> (bei importierten echten Strecken, mit Anmeldung): Häuser, Kirchen und Hallen entlang der Strecke aus OpenStreetMap, in echter Form und Höhe. Laden auf der Seite der Strecke.</li>
     <li><b>GPX und Strava-Routen</b> importieren; auf Wunsch mit <b>echtem Gelände</b> aus einem frei verfügbaren Höhenmodell.</li>
     <li>Einmal die ganze Strecke fahren bringt das <b>Routen-Abzeichen</b> 🏅 (+100 XP).</li>    <li><b>🎬 Videofahrt</b>: Eigene Aufnahme (GoPro, Handy) plus GPX der Ausfahrt laden. Das Video läuft so schnell, wie du trittst, der Widerstand folgt dem Anstieg. Das Video bleibt auf deinem Gerät. Taste V wechselt zwischen Video und 3D-Welt.</li>
@@ -101,7 +101,7 @@ const DE = [
     <ul class="tips"><li>Die Taste <kbd>?</kbd> zeigt die Übersicht überall in der App.</li>
     <li><b>Barrierefreiheit</b> (Einstellungen › App & Daten): Schriftgröße bis 130 %, hoher Kontrast, weniger Bewegung (keine Kamerafahrten und Animationen). Alles ist per Tastatur bedienbar, Dialoge schließen mit Esc, Meldungen werden Bildschirmlesern vorgelesen.</li></ul>`],
   ['daten', '🔒', 'Daten, Tresor und Strava', `<ul class="tips">
-    <li>Ohne Konto bleibt <b>alles im Browser</b> dieses Geräts; die App sendet dann nichts ins Internet. Unter Profil gibt es eine Sicherungsdatei zum Herunterladen und Einspielen.</li>
+    <li>Ohne Konto bleibt <b>alles im Browser</b> dieses Geräts; die App sendet dann nichts ins Internet. Unter Einstellungen › App &amp; Daten gibt es eine Sicherungsdatei zum Herunterladen und Einspielen.</li>
     <li><b>Online-Abgleich</b>: Mit Konto werden Einstellungen und Fahrten zwischen deinen Geräten abgeglichen (verschlüsselt übertragen über HTTPS). Fotos der Fahrten landen nie im Konto, nur in deinem verbundenen NAS oder Cloud-Speicher; die App zeigt Fahrt und Fotos zusammen an.</li>
     <li><b>🔐 Tresor</b> (Konto › Tresor, empfohlen): verschlüsselt deine Online-Daten schon im Browser mit einem eigenen Tresor-Passwort (AES-256). Dann kann sie auch der Server-Betreiber nicht lesen. Passwort gut aufheben – ohne es sind die Online-Daten nicht wiederherstellbar.</li>
     <li>Alternativ Abgleich über <b>NAS</b>, OneDrive, Google Drive oder Dropbox (Einstellungen › Verbindungen).</li>

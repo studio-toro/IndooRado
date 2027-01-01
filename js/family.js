@@ -8,7 +8,6 @@ const KEY = 'vvFamily', CUR = 'vvFamCur', SEED = 'vvFamSeed';
 export function family() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
 const save = l => localStorage.setItem(KEY, JSON.stringify(l.slice(0, 8)));
 export const currentId = () => localStorage.getItem(CUR) || 'main';
-export const isKid = () => !!profile.kid;
 const rid = () => Math.random().toString(36).slice(2, 10);
 
 export function addMember(name, kid) {
@@ -18,7 +17,6 @@ export function addMember(name, kid) {
   return m;
 }
 export function removeMember(id) { save(family().filter(m => m.id !== id)); try { indexedDB.deleteDatabase('trittwerk-fam-' + id); } catch (e) { } }
-export function renameMember(id, name) { save(family().map(m => m.id === id ? { ...m, name: String(name).trim().slice(0, 30) || m.name } : m)); }
 
 // Wechseln: laufende Anmeldung merken (wie beim Kontowechsel) und für das Familienprofil abmelden, dann neu laden
 export async function switchTo(id) {

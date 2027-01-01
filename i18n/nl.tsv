@@ -30,7 +30,6 @@ Smart-Trainer	Slimme trainer
 Trennen	Verbreken
 Herzfrequenz	Hartslag
 Trittfrequenz	Cadans
-Click-Controller	Click-controller
 Bekannte Geräte suchen	Bekende apparaten zoeken
 Demo-Geräte	Demo-apparaten
 Demo-Kadenz	Demo-cadans
@@ -386,12 +385,10 @@ anlernen	aanleren
 Zurücksetzen	Resetten
 Steigung #	Helling #
 So klappt die Verbindung	Zo lukt de verbinding
-Den Kadenzsensor kurz drehen, damit er aufwacht.	Draai de cadanssensor even om hem te wekken.
 Weitere Sensoren	Meer sensoren
 Sensor hinzufügen	Sensor toevoegen
 Leistung kommt von	Vermogen komt van
 Powermeter (falls verbunden)	Vermogensmeter (indien verbonden)
-Zusätzliche Dienst-UUIDs (optional)	Extra service-UUID's (optioneel)
 Noch keine weiteren Sensoren.	Nog geen andere sensoren.
 Protokoll	Logboek
 Freunde	Vrienden
@@ -416,7 +413,6 @@ Welche Daten?	Welke gegevens?
 Deine Rechte.	Jouw rechten.
 Passwort anzeigen	Wachtwoord tonen
 Profil	Profiel
-Fahrt & Ton	Rit & geluid
 App & Daten	App & gegevens
 Hilfe	Help
 Familienprofile	Gezinsprofielen
@@ -560,7 +556,6 @@ Trainer-Tipps zu Kadenz und Fahrweise	Coachtips over cadans en rijstijl
 Adaptive Workouts	Adaptieve workouts
 Sanfter ERG-Einstieg	Zachte ERG-start
 Große Wattsprünge über # Sekunden hochfahren	Grote wattsprongen over # seconden opbouwen
-Live-Fahrt an die Companion-Ansicht senden	Live-rit naar de companion-weergave sturen
 Fahrgefühl	Rijgevoel
 Steigung an den Trainer	Helling naar de trainer
 ERG, feste Wattzahl	ERG, vaste watts
@@ -585,7 +580,6 @@ Erinnerung alle	Herinnering elke
 Automatische Fotos	Automatische foto's
 Foto alle	Foto elke
 Grafik	Graphics
-Lautstärken und Musik unter	Volume en muziek onder
 Ton	Geluid
 Ton an	Geluid aan
 In der Fahrt auch mit Taste M	Tijdens de rit ook met de M-toets
@@ -653,7 +647,6 @@ Probehören	Beluisteren
 Erscheinungsbild	Uiterlijk
 Wie das Gerät	Zoals het apparaat
 Erinnerungen	Herinneringen
-Uhrzeit für die Trainings-Erinnerung	Tijd voor de trainingsherinnering
 IndooRado als App installieren	IndooRado als app installeren
 Mapillary-Schlüssel für Straßenbilder	Mapillary-sleutel voor straatbeelden
 (optional)	(optioneel)
@@ -686,7 +679,6 @@ Sicherung herunterladen	Back-up downloaden
 Sicherung einspielen	Back-up terugzetten
 App zurücksetzen	App resetten
 Einwilligungen	Toestemmingen
-Keine Einwilligungen erteilt.	Geen toestemmingen gegeven.
 Technik	Techniek
 Fahrten mit Demo-Geräten speichern	Ritten met demo-apparaten opslaan
 Version # · lokaler Stand	Versie # · lokale stand
@@ -701,13 +693,9 @@ Cloud-Speicher	Cloudopslag
 Fotos der Fahrten	foto's van de ritten
 Beim NAS anmelden	Inloggen op NAS
 Nicht eingerichtet	Niet ingesteld
-Erstellen. Quelle: HTTPS, z. B.	Aanmaken. Bron: HTTPS, bijv.
 Port #. Ziel: HTTPS	Poort #. Doel: HTTPS
 Port	Poort
 (für WebDAV: #).	(voor WebDAV: #).
-Als NAS-Adresse dann	Vul dan als NAS-adres in
-eintragen. Als Ordner z. B.	. Als map bijv.
-NAS hinter einem eigenen Server (VPS, Tunnel)	NAS achter je eigen server (VPS, tunnel)
 Übersicht	Overzicht
 Level # · Neuling · FTP # W	Level # · Beginner · FTP # W
 Abgleichen	Synchroniseren
@@ -941,7 +929,6 @@ Acht kurze Sprints mit voller Erholung. Im Sprint frei fahren.	Acht korte sprint
 Adaptiv	Adaptief
 Alle # km einsammeln, mit U oder Antippen einsetzen: Feder, Aero, Windschatten-Magnet	Verzamel elke # km, gebruik met U of een tik: veer, aero, slipstreammagneet
 Alle Knöpfe sind per Tastatur erreichbar (Tab, Enter). Mit	Alle knoppen zijn met het toetsenbord bereikbaar (Tab, Enter). Met
-Alles, was du während der Fahrt siehst und wie sie sich anfühlt. Änderungen gelten sofort und auch für die nächste Fahrt. Einzelne Anzeigen verschiebst und vergrößerst du in der Fahrt mit „Anordnen“.	Alles wat je tijdens de rit ziet en hoe die aanvoelt. Wijzigingen gelden meteen en ook voor de volgende rit. Verplaats en vergroot afzonderlijke weergaven tijdens de rit met „Indelen”.
 Als Datei speichern: .fit für Garmin/Wahoo oder .zwo	Opslaan als bestand: .fit voor Garmin/Wahoo of .zwo
 Als PDF / Drucken	PDF / Afdrukken
 Am Ende	Aan het eind
@@ -984,7 +971,7 @@ Diese Übersicht	Dit overzicht
 Dieser Browser bietet kein Web Bluetooth. Nutze Chrome oder Edge auf Android, Windows, macOS oder ChromeOS. Samsung Internet, Firefox und Safari können es nicht.	Deze browser heeft geen Web Bluetooth. Gebruik Chrome of Edge op Android, Windows, macOS of ChromeOS. Samsung Internet, Firefox en Safari kunnen dat niet.
 Drei Blöcke im Tempobereich, gut für die Grundlagenausdauer mit Biss.	Drie blokken in de tempozone, goed voor uithoudingsvermogen met wat pit.
 Du bestimmst, was hochgeladen wird (z. B. ohne Puls)	Jij bepaalt wat er wordt geüpload (bijv. zonder hartslag)
-Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App › Sicherung herunterladen).	Je kunt altijd bepalen wat er wordt geüpload, je online gegevens wissen en je account volledig verwijderen (onderaan de accountpagina). Maak ook zelf back-ups van belangrijke gegevens (Instellingen › App › Back-up downloaden).
+Du kannst jederzeit festlegen, was hochgeladen wird, deine Online-Daten löschen und das Konto vollständig löschen (unten im Konto). Sichere wichtige Daten zusätzlich selbst (Einstellungen › App & Daten › Sicherung herunterladen).	Je kunt altijd bepalen wat er wordt geüpload, je online gegevens wissen en je account volledig verwijderen (onderaan de accountpagina). Maak ook zelf back-ups van belangrijke gegevens (Instellingen › App & gegevens › Back-up downloaden).
 Echte Gebäude	Echte gebouwen
 Echte Straßenbilder	Echte straatbeelden
 Echte Straßenbilder (Mapillary)	Echte straatbeelden (Mapillary)
@@ -998,8 +985,6 @@ Einladungen zu Gruppenfahrten	Uitnodigingen voor groepsritten
 Einstellungen durchsuchen	Instellingen doorzoeken
 Einstellungen durchsuchen …	Instellingen doorzoeken …
 Einstellungen › App & Daten	Instellingen › App en gegevens
-Einstellungen › Benachrichtigungen	Instellingen › Meldingen
-Einstellungen › Fahrt & Ton	Instellingen › Rit en geluid
 Einstellungen › Konto	Instellingen › Account
 Einstellungen › Profil	Instellingen › Profiel
 Erinnerungen und Hinweise des Geräts, solange IndooRado geöffnet ist (auch im Hintergrund). Was genau, wählst du darunter.	Herinneringen en apparaatmeldingen terwijl IndooRado open is (ook op de achtergrond). Kies hieronder wat precies.
@@ -1054,7 +1039,6 @@ Hier siehst du deine Watt. Die Farbe zeigt die Trainingszone, der Ring füllt si
 Hochschalten	Opschakelen
 Hochschalten (schwerer)	Opschakelen (zwaarder)
 Häkchen: anzeigen. Pfeile: Reihenfolge. Begrüßung und wichtige Hinweise bleiben immer oben.	Vinkje: tonen. Pijlen: volgorde. Begroeting en belangrijke meldingen blijven altijd bovenaan.
-Häufig	Vaak
 Häuser	Huizen
 In der Fahrt	Tijdens de rit
 In der Zusammenfassung lädt „Zu Strava“ die FIT-Datei und die Bilder herunter, kopiert Titel und Beschreibung und öffnet die Upload-Seite von Strava. Die direkte Verbindung braucht eine eigene Strava-API-App; Strava bietet das inzwischen nur noch mit Abo an.	In het overzicht downloadt „Naar Strava” het FIT-bestand en de afbeeldingen, kopieert titel en beschrijving en opent de uploadpagina van Strava. Een directe koppeling vereist een eigen Strava-API-app; Strava biedt die nu alleen met abonnement.
@@ -1084,7 +1068,6 @@ Konto-Menü	Accountmenu
 Kraft am Berg: niedrige Kadenz, lange Anstiege bei Sweet Spot und Über-Unter-Wechsel wie bei Attacken.	Kracht bij het klimmen: lage cadans, lange beklimmingen op sweet spot en over-under-wissels als aanvallen.
 Kräftigere Schrift, deutlichere Ränder und Fokusrahmen	Vetter lettertype, duidelijkere randen en focuskaders
 Körpertemperatur	Lichaamstemperatuur
-Lautstärken, Musik und jedes einzelne Geräusch. In der Fahrt schaltet Taste M den Ton stumm.	Volume, muziek en elk afzonderlijk geluid. Tijdens de rit zet toets M het geluid uit.
 Leertaste	Spatiebalk
 Leistung, Trittfrequenz, Pedal-Balance	Vermogen, cadans, trapbalans
 Lenkertasten	Stuurknoppen
@@ -1122,9 +1105,7 @@ Nächstes Stück	Volgend nummer
 Ohne Cloud-Abgleich siehst du hier nur die Daten dieses Geräts. Unter Einstellungen › Verbindungen einen Cloud-Speicher verbinden (NAS, OneDrive, Google Drive, Dropbox), dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Zonder cloudsynchronisatie zie je hier alleen de gegevens van dit apparaat. Koppel een opslag onder Instellingen › Verbindingen (NAS, OneDrive, Google Drive, Dropbox), dan toont de telefoon je ritten, plannen en de lopende rit van de pc.
 Ohne Geräte kannst du alles im Demo-Modus ausprobieren.	Zonder apparaten kun je alles in de demomodus uitproberen.
 Ohne Konto bleibt	Zonder account
-Ohne Konto bleibt alles wie bisher lokal in diesem Browser.	Zonder account blijft alles zoals voorheen lokaal in deze browser.
 Ohne Passwort: Du bekommst einen #-stelligen Code, den du hier eingibst. Das klappt auch, wenn du die Mail auf dem Handy liest.	Zonder wachtwoord: je krijgt een #-cijferige code die je hier invult. Werkt ook als je de e-mail op je telefoon leest.
-Online › Events	Online › Evenementen
 Online › Freunde	Online › Vrienden
 Online-Abgleich	Online synchronisatie
 Power-up benutzen	Power-up gebruiken
@@ -1206,7 +1187,6 @@ Was möchtest du verbinden? Die Auswahl zeigt dann nur passende Geräte. Standar
 Wechsel zwischen # und # % FTP. Lehrt, Laktat abzubauen.	Afwisselend tussen # en # % FTP. Leert je lactaat af te breken.
 Weitere	Overige
 Weitere Räder und Tiere gibt es mit höherem Level, ein paar nur für Entdecker.	Meer fietsen en dieren ontgrendel je op hogere niveaus, een paar alleen als ontdekkingsreiziger.
-Weiterleiten muss der Proxy dabei mindestens den Pfad	De proxy moet minstens het pad doorsturen
 Welliger Rundkurs durch Wiesen, Wälder und Dörfer.	Golvend rondje door weiden, bossen en dorpen.
 Welt wird aufgebaut …	Wereld wordt gebouwd …
 Werkstatt-Teile	Werkplaatsonderdelen
@@ -1244,14 +1224,13 @@ auch während der Fahrt	ook tijdens de rit
 aus	uit
 aus.	uit.
 beamen	teleporteren
-bleiben im Browser, auf Wunsch auch auf deinem NAS oder in OneDrive, Google Drive oder Dropbox, Fahrten gehen auf Wunsch zu Strava.	blijft in je browser, optioneel ook op je NAS of in OneDrive, Google Drive of Dropbox; ritten kunnen desgewenst naar Strava.
+bleiben im Browser, auf Wunsch auch in deinem Konto, auf deinem NAS oder in OneDrive, Google Drive oder Dropbox. Fahrten gehen auf Wunsch zu Strava.	blijven in je browser en, als je wilt, ook in je account, op je NAS of in OneDrive, Google Drive of Dropbox. Ritten kunnen desgewenst naar Strava.
 chatten	chatten
 dein	je
 dem Puls	hartslag
 dem Tempo	snelheid
 der Trainer stellt sie im ERG-Modus ein. Ideal mit Trainern ohne Schaltung und Lenkertasten.	de trainer stelt die in de ERG-modus in. Ideaal voor trainers zonder schakeling en stuurknoppen.
 die Anzeigen	de weergaven
-dreimal schnell = Intervall vor/zurück	drie keer snel = interval vooruit/terug
 eigene Workouts aus Bausteinen	eigen workouts uit bouwstenen
 eine App anlegen (Name z. B. „IndooRado“, Website beliebig).	maak een app aan (naam bijv. „IndooRado”, willekeurige website).
 einen Cloud-Speicher ein (NAS, OneDrive, Google Drive, Dropbox).	(NAS, OneDrive, Google Drive, Dropbox).
@@ -1309,11 +1288,9 @@ wird bei der Nutzung gefragt	wordt bij gebruik gevraagd
 z. B. #fff#-#-#-#-#f#b#fb	bijv. #fff#-#-#-#-#f#b#fb
 z. B. auf dem Handy	bijv. op je telefoon
 zoomen	zoomen
-zum Aufwecken eine Taste drücken	druk op een knop om hem te wekken
 zur eingestellten Uhrzeit, wenn du heute noch nicht gefahren bist	op het ingestelde tijdstip als je vandaag nog niet hebt gereden
 Öffentlicher Client-Schlüssel von mapillary.com › Developers (kostenlos). Ohne Eintrag gilt der Schlüssel des Betreibers, falls vorhanden.	Openbare clientsleutel van mapillary.com › Developers (gratis). Zonder invoer wordt de sleutel van de beheerder gebruikt, als die er is.
 Ø Leistung, NP, kJ, kcal und XP unter den Hauptwerten	Gem. vermogen, NP, kJ, kcal en XP onder de hoofdwaarden
-Über den NAS-Ordner alle # Sekunden, so siehst du die Fahrt auf dem Handy	Via de NAS-map elke # seconden, zodat je de rit op je telefoon ziet
 Überholen	Inhalen
 Überholen ab und zu, manchmal ziemlich knapp. Nur auf asphaltierten Strecken.	Halen af en toe in, soms vrij krap. Alleen op verharde routes.
 Übernommene Fahrten zählen für Fitness, Form, Leistungskurve und Summen, bringen aber keine XP.	Geïmporteerde ritten tellen mee voor fitheid, vorm, vermogenscurve en totalen, maar leveren geen XP op.
@@ -1542,7 +1519,6 @@ Schwächer	Lichter
 Power-up	Power-up
 Hochschalten/Runterschalten bedient die virtuellen Gänge (nur sichtbar, wenn sie aktiv sind), Stärker/Schwächer ändert die Workout-Intensität um # %.	Op/Neer schakelt de virtuele versnellingen (alleen zichtbaar als ze actief zijn), Zwaarder/Lichter verandert de workoutintensiteit met # %.
 Ultra: Städte mit Verkehr und Ampeln, Fußgänger, Tiere, Seen, detailreiche Fahrer (starke Geräte)	Ultra: steden met verkeer en verkeerslichten, voetgangers, dieren, meren, gedetailleerde rijders (krachtige apparaten)
-Hoch: Schatten, weite Sicht (bisherige Grafik)	Hoog: schaduwen, ver zicht (vorige graphics)
 Automatisch (ultra)	Automatisch (ultra)
 Automatisch (mittel)	Automatisch (gemiddeld)
 Automatisch (niedrig)	Automatisch (laag)
@@ -1550,13 +1526,9 @@ Automatisch (Grafik-Test)	Automatisch (grafische test)
 Ultra (detailreich)	Ultra (gedetailleerd)
 Grafik-Test starten	Grafische test starten
 Teste …	Bezig met testen …
-Noch nicht getestet	Nog niet getest
 Ergebnis	Resultaat
 # ms pro Bild	# ms per beeld
-Für „Automatisch“ gilt jetzt	„Automatisch” betekent nu
 Grafik-Test	Grafische test
-Ändern unter Einstellungen › App	Wijzigen onder Instellingen › App
-Städte, Verkehr, Tiere und Seen in voller Pracht	steden, verkeer, dieren en meren in vol detail
 Ultra	Ultra
 Niedrig	Laag
 Fahrt gespeichert	Rit opgeslagen
@@ -1666,7 +1638,6 @@ Mittelalter: Ritterburg Falkenstein	Middeleeuwen: burcht Falkenstein
 # km auf Lehmwegen: eine Burg auf dem Hügel mit Mauern, Türmen und Fahnen, Fachwerkdorf mit Marktplatz, Windmühle, ein Turnierplatz mit Rittern – und Ritter, die neben dir reiten.	# km over zandpaden: een burcht op de heuvel met muren, torens en vaandels, een vakwerkdorp met marktplein, een windmolen, een toernooiveld met ridders – en ridders die naast je rijden.
 Grafikqualität und Grafik-Test findest du unter	Grafische kwaliteit en de grafische test vind je onder
 App-Thema und Datensicherung findest du unter	App-thema en gegevensback-up vind je onder
-Ausgegraut = gilt erst ab der nächsten Fahrt.	Grijs = geldt vanaf de volgende rit.
 Gilt ab der nächsten Fahrt – während der Fahrt nicht änderbar	Geldt vanaf de volgende rit – niet te wijzigen tijdens de rit
 Gewitter	Onweer
 Schnee	Sneeuw
@@ -1681,7 +1652,7 @@ Mikrofon nicht erlaubt	Microfoon niet toegestaan
 Dieser Browser kann keine Spracheingabe (Chrome, Edge oder Safari nehmen)	Deze browser heeft geen spraakinvoer (gebruik Chrome, Edge of Safari)
 Chat mit Freunden – auch während der Fahrt	Chatten met vrienden – ook tijdens het rijden
 Chats	Chats
-Zum Chatten mit deinem IndooRado-Konto anmelden (Online › Konto)	Log in met je IndooRado-account om te chatten (Online › Account)
+Zum Chatten mit deinem IndooRado-Konto anmelden (Einstellungen › Konto)	Log in met je IndooRado-account om te chatten (Instellingen › Account)
 Noch keine Freunde	Nog geen vrienden
 Freunde hinzufügen unter Online › Freunde.	Voeg vrienden toe onder Online › Vrienden.
 Noch keine Nachrichten	Nog geen berichten
@@ -1700,7 +1671,6 @@ Unter Konto lesen und antworten	Lezen en antwoorden onder Account
 🐒 Geschafft! Die Affen feiern mit dir	🐒 Gelukt! De apen vieren met je mee
 🛠️ Antwort der Admins – unter Konto lesen	🛠️ Antwoord van de admins – lees het onder Account
 Installierte App immer im Vollbild	Geïnstalleerde app altijd schermvullend
-Handy und Tablet: Vollbild schon beim ersten Antippen nach dem Öffnen, nicht erst bei der Fahrt. Neu laden durch Herunterziehen ganz oben	Telefoon en tablet: schermvullend vanaf de eerste tik na het openen, niet pas tijdens de rit. Helemaal bovenaan omlaag trekken om te herladen
 Im Browser. Die installierte App bleibt mit der Einstellung darunter ohnehin im Vollbild	In de browser. Met de instelling hieronder blijft de geïnstalleerde app sowieso schermvullend
 🔄 Kadenz #–# U/min	🔄 Cadans #–# rpm
 🔄 Niedrige Kadenz #–# U/min	🔄 Lage cadans #–# rpm
@@ -1718,13 +1688,11 @@ Spiele	Spellen
 Ruinen-Sprint	Ruïnesprint
 Stadt-Slalom	Stadsslalom
 Stadt-Labyrinth	Stadsdoolhof
-Dein Avatar, deine Welt – mit kleinen Spielideen.	Jouw avatar, jouw wereld – met kleine spelletjes.
 ⚡ Trainer verbunden: deine Watt bestimmen das Tempo.	⚡ Trainer verbonden: jouw watt bepalen het tempo.
 Ohne Trainer fährt das Rad automatisch; mit Trainer bestimmen deine Watt das Tempo.	Zonder trainer rijdt de fiets vanzelf; met trainer bepalen jouw watt het tempo.
 Flucht durch den Dschungel: über Baumstämme springen, Felsbrocken ausweichen und an den Ruinen rechtzeitig abbiegen.	Vlucht door de jungle: spring over boomstammen, ontwijk rotsblokken en sla op tijd af bij de ruïnes.
 Drei Spuren voller Lieferwagen, Absperrungen und entgegenkommender Busse. Münzen sammeln, Turbo und Magnet nutzen.	Drie rijstroken vol bestelbussen, hekken en tegemoetkomende bussen. Verzamel munten, gebruik turbo en magneet.
 Verwinkelte Altstadt mit vielen Kreuzungen und Sackgassen. Wenden, neuen Weg suchen und den Stadtausgang finden.	Kronkelende oude stad met veel kruispunten en doodlopende straten. Keer om, zoek een nieuwe weg en vind de uitgang.
-Profi: ohne Kompass, größere Stadt	Pro: zonder kompas, grotere stad
 Welt wird gebaut …	Wereld wordt gebouwd …
 Geschafft!	Gelukt!
 Erwischt!	Gebotst!
@@ -1816,7 +1784,6 @@ Erfolge, Bestwerte und XP werden berechnet …	Prestaties, records en XP worden 
 Trainer-Modell	Trainermodel
 Automatisch erkennen	Automatisch herkennen
 Anderes / unbekanntes Gerät	Ander / onbekend apparaat
-⏸ Ausgegraute Einstellungen gelten erst ab der nächsten Fahrt. Wetter und Tageszeit änderst du während der Fahrt im Wetter-Menü (Taste W), den Widerstand über die Knopfleiste.	⏸ Grijze instellingen gelden vanaf de volgende rit. Weer en tijdstip wijzig je tijdens de rit in het weermenu (toets W), de weerstand via de knoppenbalk.
 Gilt ab der nächsten Fahrt	Geldt vanaf de volgende rit
 Takt-Tritt	Trap op de maat
 SPIEL DES TAGES	SPEL VAN DE DAG
@@ -1859,7 +1826,6 @@ Weiter!	Verder!
 Rausch vorbei	Roes voorbij
 Routenplaner	Routeplanner
 Route planen	Route plannen
-Offizielle Radrouten	Officiële fietsroutes
 Ort suchen …	Plaats zoeken …
 Suchen	Zoeken
 Touren	Toeren
@@ -1876,13 +1842,11 @@ Wald, Wasser und Felder	Bos, water en velden
 Aus OpenStreetMap laden	Laden uit OpenStreetMap
 Im Kartenausschnitt suchen	Zoeken in kaartbeeld
 Nach Name suchen	Zoeken op naam
-In den Planer übernehmen	In planner openen
 Echte Karten (OpenStreetMap)	Echte kaarten (OpenStreetMap)
 Karte (Minikarte und große Karte) bei echten Strecken	Kaart (minikaart en grote kaart) bij echte routes
 Gelände (gezeichnet, offline)	Terrein (getekend, offline)
 Radkarte (CyclOSM)	Fietskaart (CyclOSM)
 Topografisch (OpenTopoMap)	Topografisch (OpenTopoMap)
-Keine Radrouten gefunden.	Geen fietsroutes gevonden.
 Nichts gefunden	Niets gevonden
 Teil	Deel
 Ende	Einde
@@ -1941,27 +1905,10 @@ Auswählen · Strecke ›	Kiezen · Route ›
 Drohnenflug im Stand und am Ziel	Droneflight bij stilstand en aan de finish
 Stehst du länger als ein paar Sekunden, kreist die Kamera langsam um dich und zeigt die Landschaft; beim Losfahren gleitet sie zurück. Auf der 3D-Ansicht kannst du die Kamera außerdem jederzeit mit Finger oder Maus drehen und zoomen	Sta je langer dan een paar seconden stil, dan cirkelt de camera langzaam om je heen en toont het landschap; zodra je weer rijdt glijdt hij terug. Je kunt de camera in de 3D-weergave ook altijd met je vinger of muis draaien en zoomen
 ✓ vorgemerkt	✓ gepland
-FIT-Datei speichern und den Import von Garmin Connect öffnen	FIT-bestand opslaan en de Garmin Connect-import openen
-FIT-Datei gespeichert – in Garmin Connect auf „Datei importieren“ ziehen	FIT-bestand opgeslagen – sleep het naar „Gegevens importeren” in Garmin Connect
-Garmin Connect verbinden	Garmin Connect koppelen
-Mit Garmin verbinden	Koppelen met Garmin
 Schlüssel ändern / trennen	Sleutel wijzigen / ontkoppelen
-Heutige Werte anzeigen	Waarden van vandaag tonen
 Fahrten übernehmen › Verlauf	Ritten overnemen › Geschiedenis
-Garmin-Werte in der Tagesform-Abfrage	Garmin-waarden bij de dagvorm-vraag
-Gewicht aus Garmin übernehmen	Gewicht van Garmin overnemen
-⌚ Aus Garmin übernehmen	⌚ Overnemen uit Garmin
-Fahrten aus Garmin übernehmen	Ritten uit Garmin overnemen
-⌚ Garmin, letzte Nacht	⌚ Garmin, afgelopen nacht
-Garmin heute	Garmin vandaag
 Schlaf	Slaap
 Speichern und prüfen	Opslaan en controleren
-✅ Garmin verbunden	✅ Garmin gekoppeld
-Garmin getrennt	Garmin ontkoppeld
-Garmin ist nicht verbunden	Garmin is niet gekoppeld
-Für Garmin bitte mit deinem IndooRado-Konto anmelden	Log voor Garmin in met je IndooRado-account
-Erst unter Einstellungen › Verbindungen mit Garmin verbinden	Koppel eerst Garmin onder Instellingen › Verbindingen
-Keine Rad-Aktivitäten in diesem Zeitraum gefunden	Geen fietsactiviteiten in deze periode gevonden
 klarer Himmel	heldere lucht
 ein Gewitter zieht auf	er komt onweer aan
 es beginnt zu schneien	het begint te sneeuwen
@@ -2735,8 +2682,6 @@ je Training	per training
 Pausentimer nach jedem Satz automatisch starten	Rusttimer automatisch starten na elke set
 Bildschirm während des Trainings anlassen	Scherm aan laten tijdens de training
 gefühlte Anstrengung #–#	ervaren inspanning #–#
-RPE-Spalte	RPE-kolom
-RPE-Spalte (gefühlte Anstrengung #–#) anzeigen	RPE-kolom tonen (ervaren inspanning #–#)
 Gleich geht’s los	Bijna beginnen
 Pause vorbei – nächster Satz!	Rust voorbij – volgende set!
 Pause vorbei	Rust voorbij
@@ -3344,7 +3289,6 @@ Körperwerte	Lichaamswaarden
 Einheiten im Detail	Sessies in detail
 Gefühl	Gevoel
 Notiz:	Notitie:
-Unter Einstellungen › Verbindungen einen Cloud-Speicher verbinden (NAS, OneDrive, Google Drive, Dropbox), dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Verbind onder Instellingen › Verbindingen een cloudopslag (NAS, OneDrive, Google Drive, Dropbox), dan toont je telefoon je ritten, plannen en de lopende rit van de pc.
 Die Auswahl gilt auf diesem Gerät.	De keuze geldt op dit apparaat.
 Die Auswahl wird über den Cloud-Speicher an IndooRado auf dem PC übertragen und ist dort beim nächsten Öffnen bereit.	De keuze wordt via de cloudopslag naar IndooRado op de pc gestuurd en staat daar klaar bij de volgende keer openen.
 Kopieren nicht möglich	Kopiëren niet mogelijk
@@ -4061,7 +4005,6 @@ Legende	Legende
 Halsband	Halsband
 Halstuch	Halsdoek
 Rennbrille	Racebril
-Goldkette	Gouden ketting
 Du bist dran! § übergibt dir den Stab	Jouw beurt! § geeft je het stokje
 § lädt dich zu einem gemeinsamen Vorhaben ein	§ nodigt je uit voor een gezamenlijk plan
 Staffel und gemeinsame Reisen	Estafette en gezamenlijke reizen
@@ -4108,12 +4051,10 @@ in drei Stufen,	in drie niveaus,
 (Online): gemeinsame Weltreise und	(Online): samen op wereldreis en
 . Wer seine Etappe geschafft hat, übergibt den Stab automatisch, der Nächste bekommt eine Meldung.	. Wie de etappe heeft gehaald, geeft het stokje automatisch door; de volgende krijgt een melding.
 (Online): Fahrten, Rekorde und Abzeichen von Freunden mit Applaus und Kommentar. Du teilst nur, was du dort einschaltest.	(Online): ritten, records en badges van vrienden, met applaus en reacties. Je deelt alleen wat je daar inschakelt.
-(Online › Events & Teams): Teams erobern jede Woche Felder, indem sie die Strecke dazu fahren.	(Online › Events & teams): teams veroveren elke week velden door de bijbehorende route te rijden.
 in der Auswertung: ob dein Puls bei gleicher Leistung wegdriftet.	in de analyse: of je hartslag wegdrijft bij hetzelfde vermogen.
 (Fortschritt & Saison): Kette, Reifen und Bremsen nutzen sich ab. Auf Wunsch mit Erinnerungen für dein echtes Rad.	(Voortgang & seizoen): ketting, banden en remmen slijten. Desgewenst met herinneringen voor je echte fiets.
 auf der Startseite und	op de startpagina en
 unter Fortschritt, als Bilder zum Teilen.	onder Voortgang, als afbeeldingen om te delen.
-(Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt & Ton ein.	(Instellingen › Avatar) groeit met jullie kilometers. Seizoenen, inspanning, bandensporen en slow motion stel je in onder Rit & geluid.
 Bei Event-Anmeldungen wird gespeichert, dass du angemeldet bist (andere sehen nur die Zahl der Anmeldungen). Beim Gebietskampf werden je Woche die Kilometer deines Teams je Strecke gespeichert (öffentlich ist nur die Teamsumme); einzelne Einträge werden nach # Tagen, Teamsummen nach # Wochen gelöscht. In einem Team sehen die anderen Mitglieder deinen Anzeigenamen (bei privatem Profil „Privates Mitglied“), dein Level und deine Kilometer der letzten # Tage.	Bij aanmelding voor een event wordt opgeslagen dat je bent aangemeld (anderen zien alleen het aantal aanmeldingen). Bij de gebiedenstrijd worden per week de kilometers van je team per route opgeslagen (alleen het teamtotaal is openbaar); losse gegevens worden na # dagen verwijderd, teamtotalen na # weken. In een team zien de andere leden je weergavenaam (‘Privélid’ bij een privéprofiel), je level en je kilometers van de laatste # dagen.
 Neuigkeiten (freiwillig)	Nieuws (vrijwillig)
 Nur wenn du es unter Online › Freunde › Neuigkeiten einschaltest, sehen deine bestätigten Freunde Einträge zu deinen Fahrten (Strecke, Workout, Distanz, Dauer, Höhenmeter), Rekorden, Abzeichen oder Orten der Weltreise, dazu Applaus und Kommentare. Puls und Leistung sind nie dabei. Schaltest du eine Art aus, werden die Einträge dazu gelöscht, sonst nach # Tagen.	Alleen als je het onder Online › Vrienden › Nieuws inschakelt, zien je bevestigde vrienden berichten over je ritten (route, workout, afstand, duur, hoogtemeters), records, badges of plaatsen van de wereldreis, plus applaus en reacties. Hartslag en vermogen staan er nooit in. Zet je een soort uit, dan worden die berichten verwijderd, anders na # dagen.
@@ -4312,7 +4253,6 @@ Wie verspielt soll die Fahrt sein?	Hoe speels moet de rit zijn?
 Nur Landschaft und Training: keine Portale, Actionszenen, Ereignisse oder Power-ups	Alleen landschap en training: geen portalen, actiescènes, gebeurtenissen of power-ups
 Alles dabei, in ruhigem Abstand	Alles erbij, rustig verdeeld
 Alles dabei und doppelt so oft: Portale, Actionszenen, Ereignisse und Tiere	Alles erbij en twee keer zo vaak: portalen, actiescènes, gebeurtenissen en dieren
-Eigene Mischung aus den Schaltern unten	Eigen mix met de schakelaars hieronder
 Bilder pro Sekunde	Beelden per seconde
 Automatisch (etwa #, im Stand weniger)	Automatisch (ongeveer #, minder bij stilstand)
 #: spart Strom, Gerät bleibt kühler	#: bespaart stroom, apparaat blijft koeler
@@ -4369,7 +4309,6 @@ Demo-Geräte sind an	Demoapparaten staan aan
 Bekannte Geräte werden gesucht …	Bekende apparaten worden gezocht …
 Der Browser hat sich noch keine Geräte gemerkt. Wähle sie einmal über „Verbinden“ aus.	De browser heeft nog geen apparaten onthouden. Kies ze één keer via ‘Verbinden’.
 Trainer einstellen	Trainer instellen
-Modell, Höchstleistung und Fahrgefühl	Model, maximaal vermogen en rijgevoel
 Wenn die Zielwatt nicht genau ankommen	Als het doelvermogen niet precies klopt
 Nimmt er Befehle an?	Neemt hij opdrachten aan?
 Sensoren und Tasten	Sensoren en knoppen
@@ -4608,8 +4547,8 @@ Die Fahrt ist zu kurz für einen Geist	De rit is te kort voor een geest
 Freunde fahren gegen deine Fahrt auf	Vrienden rijden tegen jouw rit op
 (# km in #): Du erscheinst bei ihnen als durchsichtiger Fahrer mit deinem Namen und Trikot.	(# km in #): je verschijnt bij hen als doorzichtige renner met je naam en shirt.
 Enthalten sind nur Strecke, Name, Aussehen, Tag und deine Position alle # Sekunden – kein Puls, keine Watt.	Het bevat alleen route, naam, uiterlijk, dag en je positie elke # seconden – geen hartslag, geen watts.
-Fahr gegen mich auf #! Datei in IndooRado unter Aktivitäten › Importieren › Geist öffnen.	Rijd tegen mij op #! Open het bestand in IndooRado via Activiteiten › Importeren › Geest.
-Fahr gegen mich auf §! Datei in IndooRado unter Aktivitäten › Importieren › Geist öffnen.	Rijd tegen mij op §! Open het bestand in IndooRado via Activiteiten › Importeren › Geest.
+Fahr gegen mich auf #! Datei in IndooRado unter Fahrten › Importieren › Geist öffnen.	Rijd tegen mij op #! Open het bestand in IndooRado via Ritten › Importeren › Geest.
+Fahr gegen mich auf §! Datei in IndooRado unter Fahrten › Importieren › Geist öffnen.	Rijd tegen mij op §! Open het bestand in IndooRado via Ritten › Importeren › Geest.
 Geister fahren automatisch mit, wenn du ihre Strecke wählst (bis zu fünf gleichzeitig). Du erhältst sie als Datei (.vvghost) oder Code von Freunden.	Geesten rijden automatisch mee als je hun route kiest (tot vijf tegelijk). Je krijgt ze als bestand (.vvghost) of code van vrienden.
 Datei öffnen	Bestand openen
 oder Code einfügen	of code plakken
@@ -4659,7 +4598,6 @@ Ride On von	Ride On van
 Hole # ein	Haal # in
 Hole § ein	Haal § in
 Anzeige, Ton und Hinweise	Weergave, geluid en meldingen
-Automatisch nach Uhrzeit und Tag	Automatisch op tijd en dag
 In der Fahrt lässt sich mit „Anordnen“ jede Anzeige verschieben, vergrößern, ausblenden oder ergänzen. Vorlagen: #.	Tijdens de rit kun je met „Indelen” elke weergave verplaatsen, vergroten, verbergen of toevoegen. Sjablonen: #.
 Ziel und Plan	Doel en schema
 Möchtest du gleich mit einem Trainingsplan starten?	Wil je meteen met een trainingsschema beginnen?
@@ -5126,9 +5064,8 @@ Puls sehr hoch, Intensität −#	Hartslag erg hoog, intensiteit −#
 Puls sehr hoch, Intensität −	Hartslag erg hoog, intensiteit −
 Puls sehr hoch: Intensität −#	Hartslag erg hoog: intensiteit −#
 Puls sehr hoch: Intensität −	Hartslag erg hoog: intensiteit −
-Trainer erreicht das Ziel nicht, Max-Leistung im Profil prüfen	Trainer haalt het doel niet, controleer het max. vermogen in je profiel
 Demo-Geräte: die Fahrt wird trotzdem gespeichert (App-Einstellungen)	Demo-apparaten: de rit wordt toch opgeslagen (app-instellingen)
-Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von # W (Profil › Gerät)	Virtuele versnellingen: begrensd op je max. trainervermogen van # W (profiel › apparaat)
+Virtuelle Gänge: begrenzt auf deine Max. Trainerleistung von # W (Geräte › Trainer einstellen)	Virtuele versnellingen: begrensd op je max. trainervermogen van # W (Apparaten › Trainer instellen)
 XP Überholt	XP Ingehaald
 Du hast # überholt!	Je hebt # ingehaald!
 Du hast § überholt!	Je hebt § ingehaald!
@@ -5326,7 +5263,7 @@ Durch Knöpfe und Felder springen	Door knoppen en velden springen
 Knopf auslösen	Knop activeren
 Dialog schließen	Venster sluiten
 Überall	Overal
-Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Tasten anlernen belegen.	Stuurknoppen van je trainer of een Bluetooth-afstandsbediening kun je instellen via Apparaten › Knoppen aanleren.
+Lenkertasten deiner Rolle oder einer Bluetooth-Fernbedienung kannst du unter Geräte › Lenkertasten belegen.	Stuurknoppen van je trainer of een Bluetooth-afstandsbediening kun je instellen via Apparaten › Stuurknoppen.
 Tour: Ergebnis nicht gespeichert	Tour: resultaat niet opgeslagen
 schema.sql neu ausführen	schema.sql opnieuw uitvoeren
 Fünf Etappen in dieser Woche. Fahr jede Strecke einmal komplett (bzw. eine volle Runde) – die schnellste Zeit je Etappe zählt.	Vijf etappes deze week. Rijd elke route één keer helemaal (of één volle ronde) – de snelste tijd per etappe telt.
@@ -5338,7 +5275,7 @@ Bitte bei Strava das Hochladen von Aktivitäten erlauben	Sta bij Strava het uplo
 Nicht mit Strava verbunden	Niet verbonden met Strava
 Strava verarbeitet die Fahrt …	Strava verwerkt de rit …
 Strava braucht länger, die Aktivität erscheint gleich in deinem Profil	Strava heeft meer tijd nodig, de activiteit verschijnt zo in je profiel
-Strava erlaubt diesen Zugriff nicht. Unter Profil die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.	Strava staat deze toegang niet toe. Verbreek onder Profiel de Strava-verbinding en verbind opnieuw, zodat routes en activiteiten gelezen mogen worden.
+Strava erlaubt diesen Zugriff nicht. Unter Einstellungen › Verbindungen die Strava-Verbindung trennen und neu verbinden, damit Routen und Aktivitäten gelesen werden dürfen.	Strava staat deze toegang niet toe. Verbreek onder Instellingen › Verbindingen de Strava-verbinding en verbind opnieuw, zodat routes en activiteiten gelezen mogen worden.
 Für Fotos der echten Straße fragt IndooRado den Dienst	Voor foto’s van de echte straat vraagt IndooRado de dienst
 (Meta Platforms Ireland Ltd.) nach Bildern entlang deiner Strecke. Dabei werden Kartenausschnitte deiner Strecke und – technisch bedingt – deine IP-Adresse an Mapillary übertragen.	(Meta Platforms Ireland Ltd.) om beelden langs je route. Daarbij gaan kaartdelen van je route en – technisch nodig – je IP-adres naar Mapillary.
 Online-Daten sind verschlüsselt: bitte unter Konto › Tresor das Tresor-Passwort eingeben.	Onlinegegevens zijn versleuteld: voer onder Account › Kluis het kluiswachtwoord in.
@@ -5453,7 +5390,7 @@ ans	aan
 und wenn deine	en als je
 in Gefahr ist	in gevaar is
 wenn ein Freund gerade fährt	als een vriend aan het rijden is
-Jede Art lässt sich später einzeln abwählen: Einstellungen › App & Daten › Benachrichtigungen. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	Elke soort kun je later apart uitzetten: Instellingen › App & gegevens › Meldingen. Berichten en oproepen bij gesloten app vereisen een account; de melding (zonder inhoud) gaat versleuteld via de pushdienst van je apparaat.
+Jede Art lässt sich später einzeln abwählen: Einstellungen › Mitteilungen & Privatsphäre. Nachrichten und Anrufe bei geschlossener App brauchen ein Konto; der Hinweis (ohne Nachrichteninhalt) läuft verschlüsselt über den Push-Dienst deines Geräts.	Elke soort kun je later apart uitzetten: Instellingen › Meldingen & privacy. Berichten en oproepen bij gesloten app vereisen een account; de melding (zonder inhoud) gaat versleuteld via de pushdienst van je apparaat.
 Aktivieren	Inschakelen
 Benachrichtigungen an	Meldingen aan
 Wird vorbereitet …	Wordt voorbereid …
@@ -5508,7 +5445,7 @@ Nicht mehr fragen	Niet meer vragen
 Los geht’s	Daar gaan we
 Zeit wählen	Tijd kiezen
 auf # min gekürzt	ingekort tot # min
-Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt & Ton	Vraag naar dagvorm uit – weer inschakelen via Instellingen › Rit & geluid
+Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt	Vraag naar dagvorm uit – weer inschakelen via Instellingen › Rit
 Verpasster Anruf	Gemiste oproep
 Chat öffnen	Chat openen
 # hat nicht abgenommen	# heeft niet opgenomen
@@ -5550,11 +5487,11 @@ anderes Konto	ander account
 Dieses Konto ist auch in dieser App angemeldet – Anrufen nicht möglich	Dit account is ook in deze app ingelogd – bellen niet mogelijk
 Anrufe (Video und Sprache)	Oproepen (video en spraak)
 Ausgeschaltet kann dich niemand anrufen, und du rufst auch selbst niemanden an. Nachrichten gehen weiter. Standardmäßig an.	Uitgeschakeld kan niemand je bellen en bel jij ook niemand. Berichten blijven werken. Standaard aan.
-📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	📵 Oproepen staan uit – inschakelen via Instellingen › Meldingen
+📵 Anrufe sind ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre	📵 Oproepen staan uit – inschakelen via Instellingen › Meldingen & privacy
 Hier gibt es kein Straßenbild	Hier is geen straatfoto
 Straßenbilder für diese Fahrt ausblenden	Straatfoto’s voor deze rit verbergen
 Straßenbilder für diese Fahrt aus · dauerhaft unter Erweiterte Einstellungen	Straatfoto’s voor deze rit uit · permanent via Geavanceerde instellingen
-Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Benachrichtigungen	Oproepen staan uit in je instellingen – inschakelen via Instellingen › Meldingen
+Anrufe sind in deinen Einstellungen ausgeschaltet – einschalten unter Einstellungen › Mitteilungen & Privatsphäre	Oproepen staan uit in je instellingen – inschakelen via Instellingen › Meldingen & privacy
 ⛶ Vollbild	⛶ Volledig scherm
 Fernbedienung bildschirmfüllend	Afstandsbediening op volledig scherm
 Dieser Browser kann das Display nicht anlassen – bitte in den Geräte-Einstellungen die Bildschirmzeit verlängern	Deze browser kan het scherm niet aanhouden – verleng de schermtijd in de apparaatinstellingen
@@ -6727,22 +6664,12 @@ Schranke übersehen!	Slagboom over het hoofd gezien!
 Zusammenstoß!	Botsing!
 Handy neigen zum Lenken	Kantel je telefoon om te sturen
 ◀ ▶ halten oder wischen zum Lenken	Houd ◀ ▶ vast of veeg om te sturen
-Garmin-Weiterleitung nicht erreichbar	Garmin-doorstuurserver niet bereikbaar
 Die Garmin-Funktion ist auf dem Server noch nicht eingerichtet (Supabase › Edge Functions › „garmin“)	De Garmin-functie is nog niet ingesteld op de server (Supabase › Edge Functions › „garmin”)
-Garmin hat den Schlüssel abgelehnt – abgelaufen oder gelöscht? Unter Verbindungen neu eintragen	Garmin heeft de sleutel geweigerd – verlopen of verwijderd? Voer hem opnieuw in onder Verbindingen
-Garmin meldet zu viele Abfragen – bitte später noch einmal	Garmin meldt te veel verzoeken – probeer het later nog eens
-einen Schlüssel erstellen und hier einfügen. Garmin zeigt ihn nur einmal an.	een sleutel maken en hier plakken. Garmin toont hem maar één keer.
-Der Schlüssel bleibt nur auf diesem Gerät (nicht im Abgleich, nicht in Sicherungen). Abfragen laufen über die IndooRado-Funktion „garmin“ und brauchen ein angemeldetes IndooRado-Konto. Nur lesend: Fahrten, Tagesform-Werte und Gewicht.	De sleutel blijft alleen op dit apparaat (niet in synchronisatie of back-ups). Verzoeken lopen via de IndooRado-functie „garmin” en vereisen een ingelogd IndooRado-account. Alleen lezen: ritten, dagvormwaarden en gewicht.
 Der Schlüssel scheint unvollständig	De sleutel lijkt onvolledig
-§ Hochladen zu Garmin geht über diese Schnittstelle nicht – dafür in der Auswertung „Garmin Connect“ (FIT-Datei importieren).	§ Uploaden naar Garmin kan niet via deze koppeling – gebruik daarvoor „Garmin Connect” in de analyse (FIT-bestand importeren).
 Für heute liegen noch keine Werte vor.	Voor vandaag zijn er nog geen waarden.
 Ruhepuls erhöht	Rusthartslag verhoogd
 Ruhepuls leicht erhöht	Rusthartslag licht verhoogd
-Garmin: keine Wägung in den letzten # Tagen	Garmin: geen weging in de afgelopen # dagen
-⚖️ Gewicht aus Garmin: § kg	⚖️ Gewicht uit Garmin: § kg
-Lade Liste von Garmin …	Lijst van Garmin laden …
 Fahrt § von § …	Rit § van § …
-Garmin-Fahrt	Garmin-rit
 Geist löschen	Geest verwijderen
 👻 § auf § hinzugefügt	👻 § toegevoegd aan §
 Abstand zum Geist	Afstand tot de geest
@@ -6819,7 +6746,7 @@ Overpass (§) antwortet mit §	Overpass (§) antwoordt met §
 Overpass (§) antwortet nicht	Overpass (§) antwoordt niet
 OpenStreetMap-Server (Overpass) sind gerade ausgelastet. Bitte später erneut versuchen.	De OpenStreetMap-servers (Overpass) zijn nu overbelast. Probeer het later nog eens.
 Wir haben einen Anmeldecode an	We hebben een inlogcode gestuurd naar
-Anmeldung dort nötig (Einstellungen › App & Daten)	Daar inloggen nodig (Instellingen › App & gegevens)
+Anmeldung dort nötig (Einstellungen › Verbindungen)	Daar inloggen nodig (Instellingen › Verbindingen)
 Bei Abweichungen gewinnt der Stand im Konto	Bij verschillen wint de versie in het account
 #. QR-Code mit der Authenticator-App scannen.	#. Scan de QR-code met de authenticator-app.
 🔓 Tresor aus	🔓 Kluis uit
@@ -6842,7 +6769,6 @@ Keine lesbaren Messwerte gefunden.	Geen leesbare meetwaarden gevonden.
 Bitte mindestens einen Abschnitt anlegen	Maak minstens één blok aan
 Neuen Code erzeugen, der alte wird ungültig	Nieuwe code maken, de oude wordt ongeldig
 Wer dich finden, anrufen und anschreiben darf und ob Freunde deine Fahrten sehen:	Wie je mag vinden, bellen en schrijven en of vrienden je ritten zien:
-Einstellungen › Benachrichtigungen & Privatsphäre	Instellingen › Meldingen & privacy
 Chat löschen	Chat verwijderen
 § ist auch in dieser App als Konto angemeldet – Anrufe zwischen Konten in derselben App gehen nicht. Entfernen: Konto-Menü oben rechts, beim Konto auf ✕ tippen.	§ is ook in deze app als account ingelogd – bellen tussen accounts in dezelfde app kan niet. Verwijderen: accountmenu rechtsboven, tik bij het account op ✕.
 🔕 § empfängt gerade keine Nachrichten.	🔕 § ontvangt nu geen berichten.
@@ -6862,7 +6788,6 @@ Ausgang nach § gefunden	Uitgang gevonden na §
 § m · § Höhenmeter	§ m · § hoogtemeters
 Spiel konnte nicht gestartet werden:	Spel kon niet worden gestart:
 §. Eine Woche mit weniger Sätzen und leichterem Gewicht beugt Plateaus und Überlastung vor.	§. Een week met minder sets en lichter gewicht voorkomt plateaus en overbelasting.
-Rad-Aktivitäten mit Originaldatei, braucht Garmin-Schlüssel und Anmeldung	Fietsactiviteiten met origineel bestand, vereist Garmin-sleutel en inloggen
 § Fahrten aus Strava übernommen§	§ ritten uit Strava overgenomen§
 § Fahrten aus Strava übernommen	§ ritten uit Strava overgenomen
 Keine neuen Fahrten gefunden	Geen nieuwe ritten gevonden
@@ -7310,10 +7235,10 @@ Steigungsgefühl virtuelle Gänge	Hellingsgevoel virtuele versnellingen
 Noch kein Trainer verbunden.	Nog geen trainer verbonden.
 Standard bzw. was der Trainer meldet	Standaard of wat de trainer meldt
 Unbekanntes Gerät? Max. Leistung aus dem Datenblatt eintragen (im Zweifel eher niedriger) und unten mit „Rolle trimmen“ kalibrieren. Pulsgurte, Trittfrequenz- und Leistungssensoren nutzen Bluetooth-Standards und funktionieren ohne weitere Einstellung.	Onbekend apparaat? Vul het max. vermogen uit het gegevensblad in (bij twijfel iets lager) en kalibreer onderaan met „Trainer kalibreren”. Hartslagbanden, cadans- en vermogenssensoren gebruiken Bluetooth-standaarden en werken zonder verdere instelling.
-Der Trainer meldet keinen Widerstandsbereich (die App nimmt # … # an). Max. Trainerleistung im Profil:	De trainer meldt geen weerstandsbereik (de app neemt # … # aan). Max. trainervermogen in het profiel:
+Der Trainer meldet keinen Widerstandsbereich (die App nimmt # … # an). Eingestellte Max. Trainerleistung:	De trainer meldt geen weerstandsbereik (de app neemt # … # aan). Ingesteld max. trainervermogen:
 Der Trainer meldet einstellbaren Widerstand	De trainer meldt instelbare weerstand
 und regelbare Leistung	en regelbaar vermogen
-. Max. Trainerleistung im Profil:	. Max. trainervermogen in het profiel:
+. Eingestellte Max. Trainerleistung:	. Ingesteld max. trainervermogen:
 Die App schickt dem Trainer etwas mehr (oder weniger) als die Ziel-Watt, damit am Ende die Ziel-Watt ankommen.	De app stuurt de trainer iets meer (of minder) dan de doelwatts, zodat uiteindelijk de doelwatts aankomen.
 Die App stellt die Bremse selbst ein und regelt jede Sekunde nach, bis die Watt passen. Hilft, wenn der ERG-Modus des Trainers oben herum schwächelt.	De app stelt de rem zelf in en regelt elke seconde bij tot de watts kloppen. Helpt als de ERG-modus van de trainer bovenin zwak is.
 dein NAS oder deinen Cloud-Speicher (OneDrive, Google Drive, Dropbox, WebDAV). Dann liegen deine Workout-Sammlungen dort und nur dort.	je NAS of je cloudopslag (OneDrive, Google Drive, Dropbox, WebDAV). Dan staan je workoutverzamelingen daar en alleen daar.
@@ -7324,7 +7249,6 @@ Erweiterung für Spaß-Rennen: Geschenkboxen mit Bananenschale, Gewitterwolke, Z
 Echte Straßenbilder bei echten Strecken	Echte straatfoto’s bij echte routes
 Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel unter App & Daten	Foto’s van de echte straat (Mapillary) naast de rit – alleen bij geüploade GPX-routes en routes uit de routeplanner. Alleen met account en toestemming; sleutel onder App & gegevens
 Wird beim Verbinden erkannt (z. B. Van Rysel D#: # W), mehr unter Geräte	Wordt bij het verbinden herkend (bijv. Van Rysel D#: # W), meer onder Apparaten
-Mit deinem persönlichen Garmin-Schlüssel: Outdoor-Fahrten in den Verlauf übernehmen, HRV, Schlaf, Ruhepuls und Body Battery in der Tagesform-Abfrage anzeigen, Gewicht übernehmen.	Met je persoonlijke Garmin-sleutel: buitenritten in de geschiedenis overnemen, HRV, slaap, rusthartslag en Body Battery bij de dagvormvraag tonen, gewicht overnemen.
 m ü. NN	m boven zeeniveau
 Ab Schwelle aufwärts jagt dich etwas Passendes zur Strecke (T-Rex, Lavawelle, Piratenschiff, Felsbrocken …). Hältst du dein Ziel, entkommst du (+# XP), sonst holt es auf. Gilt auch, wenn Spiel-Extras im Workout aus sind	Vanaf de drempel word je opgejaagd door iets dat bij de route past (T-rex, lavagolf, piratenschip, rotsblok …). Houd je je doel vast, dan ontsnap je (+# XP), anders haalt het je in. Geldt ook als spelextra’s in de workout uit staan
 behält alle Fahrten von beiden Seiten; bei Einstellungen gewinnt jeweils der neuere Stand, online kann dabei überschrieben werden.	behoudt alle ritten van beide kanten; bij instellingen wint steeds de nieuwste versie, online kan daarbij worden overschreven.
@@ -7332,9 +7256,8 @@ behält alle Fahrten von beiden Seiten; bei Einstellungen gewinnt jeweils der ne
 „Dieses Gerät“ überschreibt den Online-Stand dieser Datenart; bei Fahrten werden dann online-only Fahrten gelöscht. „Beides“ führt zusammen.	„Dit apparaat” overschrijft de onlineversie van dit gegevenstype; bij ritten worden dan ritten die alleen online staan verwijderd. „Beide” voegt samen.
 Smartbikes sind ab Werk kalibriert; die Sitzposition kannst du am Gerät einstellen.	Smartbikes zijn af fabriek gekalibreerd; de zitpositie stel je op het apparaat in.
 Der Schlüssel wird auf diesem Gerät gelöscht; danach ist das Tresor-Passwort erneut nötig	De sleutel wordt van dit apparaat verwijderd; daarna is het kluiswachtwoord weer nodig
-Welchen Zeitraum? Übernommen werden Rad-Aktivitäten (draußen und drinnen) mit der Originaldatei von Garmin; schon vorhandene werden übersprungen.	Welke periode? Fietsactiviteiten (buiten en binnen) worden met het originele Garmin-bestand overgenomen; bestaande worden overgeslagen.
 von OpenStreetMap ab (Server der FOSSGIS e.V., Deutschland; bei Überlastung die öffentlichen Spiegelserver overpass.private.coffee und overpass.kumi.systems). Dabei werden der	van OpenStreetMap op (servers van FOSSGIS e.V., Duitsland; bij overbelasting de openbare spiegelservers overpass.private.coffee en overpass.kumi.systems). Daarbij worden de
-Die Bilder stammen von Freiwilligen und stehen unter CC BY-SA #. Abschalten jederzeit unter Einstellungen › Fahrt & Ton; Widerruf unter App & Daten › Einwilligungen.	De foto’s komen van vrijwilligers en vallen onder CC BY-SA #. Uitschakelen kan altijd via Instellingen › Rit & geluid; intrekken via App & gegevens › Toestemmingen.
+Die Bilder stammen von Freiwilligen und stehen unter CC BY-SA #. Abschalten jederzeit unter Einstellungen › Erweiterte Einstellungen; Widerruf unter App & Daten › Einwilligungen.	De foto’s komen van vrijwilligers en vallen onder CC BY-SA #. Uitschakelen kan altijd via Instellingen › Geavanceerde instellingen; intrekken via App & gegevens › Toestemmingen.
 Drei #-Minuten-Blöcke; jede dritte Minute beginnt mit # Sekunden bei # %.	Drie blokken van # minuten; elke derde minuut begint met # seconden op # %.
 Der Verlauf dieser Strecke	Het verloop van deze route
 für alle gleich, morgen neu	voor iedereen gelijk, morgen nieuw
@@ -7390,7 +7313,6 @@ Carbon	Carbon
 Wo?	Waar?
 ab km	vanaf km
 Zuschauen	Meekijken
-Mit deinem persönlichen Garmin-Schlüssel: Outdoor-Fahrten in den Verlauf übernehmen, HRV, Schlaf, Ruhepuls und Body Battery in der Tagesform-Abfrage anzeigen, Gewicht übernehmen. Hochladen zu Garmin geht über diese Schnittstelle nicht – dafür in der Auswertung „Garmin Connect“ (FIT-Datei importieren).	Met je persoonlijke Garmin-sleutel: buitenritten in de geschiedenis overnemen, HRV, slaap, rusthartslag en Body Battery bij de dagvormvraag tonen, gewicht overnemen. Uploaden naar Garmin kan niet via deze koppeling – gebruik daarvoor „Garmin Connect” in de analyse (FIT-bestand importeren).
 Ganz locker, Kadenz frei	Heel rustig, cadans vrij
 Kadenz #, ohne Druck	Cadans #, zonder druk
 Kurz antreten	Kort versnellen
@@ -7497,7 +7419,6 @@ Trainer, Puls, Lenkertasten	Trainer, hartslag, stuurknoppen
 Sprache, Aussehen, Schrift, Sicherung	Taal, uiterlijk, tekst, back-up
 Mitteilungen & Privatsphäre	Meldingen & privacy
 Was dich erreicht und wer dich findet	Wat je bereikt en wie je vindt
-Strava, Garmin, Cloud-Speicher	Strava, Garmin, cloudopslag
 Erweiterte Einstellungen	Geavanceerde instellingen
 Alle Feinheiten, nach Themen sortiert	Alle details, op onderwerp
 Anleitung und Antworten	Handleiding en antwoorden
@@ -7518,7 +7439,7 @@ Gänge und Lenkertasten	Versnellingen en stuurknoppen
 Musik und Raumklang	Muziek en ruimtelijk geluid
 Fahrer und Trainer genau	Fietser en trainer in detail
 App und Bedienung	App en bediening
-Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; Schlüssel in den erweiterten Einstellungen	Foto’s van de echte weg (Mapillary) naast de rit – alleen bij geüploade GPX-routes en routes uit de planner. Account en toestemming nodig; sleutel in de geavanceerde instellingen
+Fotos der echten Straße (Mapillary) neben der Fahrt – nur bei hochgeladenen GPX-Strecken und Strecken aus dem Routenplaner. Nur mit Konto und Einwilligung; eigener Schlüssel möglich unter „Technik“	Foto’s van de echte weg (Mapillary) naast de rit – alleen bij geüploade GPX-routes en routes uit de planner. Account en toestemming nodig; eigen sleutel mogelijk onder ‘Techniek’
 Eigene Mischung, einzeln einstellbar unter Erweitert	Je eigen mix, apart in te stellen onder Geavanceerd
 Erweitert	Geavanceerd
 Art der Fahrt	Soort rit
@@ -7590,3 +7511,16 @@ Wer seid ihr?	Wie zijn jullie?
 z. B. Kurbelkumpels	bijv. Trapmaatjes
 # Runde	# ronde
 Teilnehmen	Meedoen
+🏆 Etappe # geschafft: #:# – Wertung unter Online › Teams & Ziele	🏆 Etappe # gehaald: #:# – stand onder Online › Teams & doelen
+Trainer erreicht das Ziel nicht, Max. Trainerleistung unter Geräte prüfen	Trainer haalt het doel niet, controleer het max. vermogen onder Apparaten
+Ohne Konto bleibt alles lokal in diesem Browser.	Zonder account blijft alles lokaal in deze browser.
+Laufende Fahrt auf anderen Geräten zeigen	Lopende rit op andere apparaten tonen
+Werte der Fahrt live auf dem Handy, über dein Konto oder deinen Cloud-Speicher	Ritgegevens live op je telefoon, via je account of cloudopslag
+Modell und Höchstleistung	Model en maximaal vermogen
+Melde dich unter Einstellungen › Konto an oder verbinde unter Einstellungen › Verbindungen einen Cloud-Speicher. Dann zeigt das Handy deine Fahrten, Pläne und die laufende Fahrt vom PC.	Log in via Instellingen › Account of koppel cloudopslag via Instellingen › Verbindingen. Dan toont je telefoon je ritten, schema’s en de lopende rit van de pc.
+ein Konto anlegen	een account aanmaken
+(Abgleich zwischen deinen Geräten, gemeinsame Fahrten),	(synchronisatie tussen je apparaten, samen fietsen),
+Strava und Cloud-Speicher	Strava en cloudopslag
+bleiben nur auf diesem Gerät. Sie werden nie im Konto gespeichert. Verbinde unter Einstellungen › Verbindungen ein NAS, OneDrive, Google Drive oder Dropbox, damit sie auf deinen anderen Geräten erscheinen.	blijven alleen op dit apparaat. Ze worden nooit in het account opgeslagen. Koppel een NAS, OneDrive, Google Drive of Dropbox via Instellingen › Verbindingen om ze op je andere apparaten te zien.
+Steigungsgefühl und Widerstand stellst du unter	Stel hellingsgevoel en weerstand in onder
+Einstellungen › Fahrt	Instellingen › Rit

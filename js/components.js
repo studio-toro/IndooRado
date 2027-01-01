@@ -5,9 +5,6 @@ import { live, levelOf, progress } from './state.js';
 import { titleOf } from './game.js';
 
 // Karte der Wochenmissionen
-export function missionCard(ms) {
-  return `<div class="missions">${ms.map(m => `<div class="mission ${m.done ? 'done' : ''}"><span class="mi">${m.done ? '✅' : m.icon}</span><div style="flex:1"><div class="row between small"><b>${esc(m.text)}</b><span class="muted num">+${m.xp} XP</span></div><div class="bar"><i style="width:${(m.frac * 100).toFixed(1)}%"></i></div><div class="small muted num">${Math.floor(Math.min(m.v, m.goal))} / ${m.goal}</div></div></div>`).join('')}</div>`;
-}
 
 export const ICON = {
   gym: '<svg viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',

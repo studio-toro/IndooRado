@@ -12,11 +12,11 @@ IndooRado ist eine rein statische Web-App (HTML, CSS, JavaScript-Module). Es gib
 
 - **Geräte:** Smart-Trainer (FTMS, ERG und Steigungssimulation), Pulsgurt, Trittfrequenzsensor, Bluetooth-Schaltknöpfe (Click-Controller) und weitere Sensoren. Ohne Geräte lässt sich alles mit Demo-Geräten ausprobieren.
 - **Fahren:** 3D-Welt mit Tageszeiten und Wetter, virtuelle Gänge, Windschatten, Computer-Mitfahrer, Power-ups, Bot-Rennen, Zeitfahren, Tagesherausforderung und Fotomodus. Die Anzeigen lassen sich frei anordnen.
-- **Strecken:** über 20 eingebaute Strecken, von Alpenpässen und Küsten über Schotter und Singletrails bis zu Fantasiewelten wie Mond, Weltall, Tiefsee, Dinosaurier-Tal und Zuckerland. Eigene Strecken per GPX oder aus Strava, auf Wunsch mit echtem Gelände.
+- **Strecken:** über 40 eingebaute Strecken, von Alpenpässen und Küsten über Schotter und Singletrails bis zu Fantasiewelten wie Mond, Weltall, Tiefsee, Dinosaurier-Tal und Zuckerland. Eigene Strecken per GPX oder aus Strava, auf Wunsch mit echtem Gelände.
 - **Training:** Workout-Bibliothek, eigener Workout-Editor, Import von .zwo, .erg und .mrc, Trainingspläne mit Anpassung an die Form sowie FTP- und Rampentest.
 - **Fortschritt:** Level und XP, Abzeichen, Wochenmissionen, Leistungskurve, Fitness und Form (CTL, ATL, TSB) und Bestzeiten je Strecke und Anstieg.
 - **Daten:** Speicherung lokal im Browser (IndexedDB), Sicherung als Datei und optionaler Abgleich über NAS (WebDAV oder Synology), OneDrive, Google Drive oder Dropbox. Upload zu Strava ist möglich.
-- **Online (optional, mit Konto):** Lobby für Gruppenfahrten mit gemeinsamem Workout, „Wer ist online“ und live mit anderen fahren und Mitfahren. Dazu kommen Duelle, Gruppenziele, Ride Ons, Ankündigungen, ein Admin-Bereich und Zwei-Faktor-Anmeldung. Das Backend ist Supabase.
+- **Online (optional, mit Konto):** Gruppenfahrten und geplante Events, „Wer ist online“, live mit anderen fahren, Freunde mit Chat, Videoanruf und Neuigkeiten, Teams, gemeinsame Reisen und Wochenliga. Dazu kommen Ride Ons, Ankündigungen, ein Admin-Bereich und Zwei-Faktor-Anmeldung. Das Backend ist Supabase.
 
 ## Starten
 
@@ -58,7 +58,7 @@ Sicherheitslücke gefunden? Bitte vertraulich an info@indoorado.de melden statt 
 Bei jedem Push laufen auf GitHub automatisch zwei Prüfungen (`.github/workflows/tests.yml`):
 
 - **Syntax**: alle JavaScript-Module (`tests/syntax.sh`)
-- **Browser**: alle Seiten auf Desktop- und Handygröße, eine Demo-Fahrt, Baukasten, Saison und Geister (`tests/smoke.mjs`)
+- **Browser**: alle Seiten auf Desktop- und Handygröße, eine Demo-Fahrt, Baukasten, Saison und Geister (`tests/smoke.mjs`), dazu eigene Tests für Menüs, Online-Seiten, Bluetooth, Level und Gym
 
 Lokal: `python3 -m http.server 8765` im Projektordner, dann `node tests/smoke.mjs` (Playwright nötig).
 

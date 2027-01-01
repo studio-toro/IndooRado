@@ -2,8 +2,8 @@
 export default {
   nav: ['Dove trovo cosa?', [
     `<b>Home</b>: saluto, consiglio per oggi, percorso, piano di allenamento, missioni, dispositivi, preparazione dell’uscita, settimana e ultime uscite. Con <b>✏️ Personalizza la home</b> (in fondo) nascondi i riquadri e ne cambi l’ordine.`,
-    `<b>Allenamento</b>: allenamenti e piani di allenamento.`,
-    `<b>Percorsi</b>: tutti i percorsi, costruttore, uscite GPX e video.`,
+    `<b>Allenamento</b>: allenamenti, piani e percorsi (schede in alto).`,
+    `<b>Percorsi</b> (Allenamento › Percorsi): tutti i percorsi, costruttore, uscite GPX e video.`,
     `<b>Uscite</b>: cronologia di tutte le uscite, progressi e stagione, resoconti settimanali e mensili.`,
     `<b>Online</b>: Pedala insieme (uscite di gruppo, eventi, chi è online), Amici (con chat e novità), Squadre e obiettivi. Serve un account.`,
     `<b>Dispositivi</b> e <b>Impostazioni</b>: nel menu a sinistra sul computer, sotto <b>⋯ Altro</b> sul telefono. Impostazioni: Profilo · Avatar · Account · Uscita · Audio · App e dati · Avvisi e privacy · Connessioni · <b>Impostazioni avanzate</b> · Aiuto. In alto in ogni pagina delle impostazioni c’è una <b>ricerca</b>.`,
@@ -14,7 +14,7 @@ export default {
     `Collega i tuoi <b>dispositivi</b>: rullo smart, fascia cardio, sensore di cadenza, pulsanti al manubrio. Senza dispositivi puoi provare tutto con i <b>dispositivi demo</b>.`,
     `In alto a destra <b>⚡ Avvio rapido</b> (ultimo percorso, si parte), oppure scegli percorso e allenamento nella home e premi «Pedala». L’uscita parte appena pedali.`,
     `Alla fine <b>Termina › Salva</b>. Solo le uscite salvate contano per livello, stagione, missioni, piano e migliori tempi.`],
-    `Il Bluetooth funziona in Chrome ed Edge (Windows, macOS, Android, ChromeOS), non in Safari e non su iPhone. Alla prima uscita una breve <b>introduzione</b> spiega gli indicatori (più tardi di nuovo da Altro › Introduzione).`],
+    `Il Bluetooth funziona in Chrome ed Edge (Windows, macOS, Android, ChromeOS), non in Safari e non su iPhone. Alla prima uscita una breve <b>introduzione</b> spiega gli indicatori (più tardi di nuovo da Altro › Impostazioni, in fondo).`],
   geraete: ['Dispositivi', [
     `<b>Rullo smart</b> (FTMS): fornisce potenza e cadenza e viene controllato dall’app: watt fissi (ERG), pendenza o marce virtuali.`,
     `<b>Fascia cardio</b>: indicatore FC, zone FC, modalità obiettivo FC, musica in base alla FC e allenamenti adattivi.`,
@@ -63,8 +63,8 @@ export default {
     `<b>Quanto è stata dura?</b> Dai un breve giudizio dopo ogni allenamento: il piano adatta le prossime sessioni. Il <b>🧬 tipo di ciclista</b> in Progressi mostra punti forti e deboli. <b>🍌 Alimentazione:</b> promemoria nelle uscite lunghe, consumo nell’analisi.`,
     `Gli <b>extra di gioco negli allenamenti</b> (power-up, pezzi dell’officina, vento) sono disattivati di norma, così velocità e dati Strava restano reali. Si attivano in Impostazioni avanzate.`]],
   strecken: ['Percorsi e costruttore', [
-    `Quasi 30 mondi inclusi, dalle colline allo spazio, agli abissi, all’isola di lava, alle nuvole e al paese dei dolci. Ogni percorso ha un’immagine di anteprima.`,
-    `<b>🧱 Costruttore di percorsi</b> (Percorsi › Costruttore): tocca i blocchi: rettilinei, curve, tornanti, serpentine, salite, muri, discese, montagne russe, cavatappi e altro. Regola lunghezza, pendenza e direzione di ogni blocco, scegli paesaggio e fondo, chiudi ad anello, salva e pedala. Modelli e 🎲 Casuale aiutano a iniziare.`,
+    `Oltre 40 percorsi integrati, dalle colline allo spazio, agli abissi, all’isola di lava, alle nuvole e al paese dei dolci. Ogni percorso ha un’immagine di anteprima.`,
+    `<b>🧱 Costruttore di percorsi</b> (Allenamento › Percorsi › Costruttore): tocca i blocchi: rettilinei, curve, tornanti, serpentine, salite, muri, discese, montagne russe, cavatappi e altro. Regola lunghezza, pendenza e direzione di ogni blocco, scegli paesaggio e fondo, chiudi ad anello, salva e pedala. Modelli e 🎲 Casuale aiutano a iniziare.`,
     `<b>🏙️ Edifici reali</b> (nei percorsi reali importati, con accesso effettuato): case, chiese e capannoni lungo il percorso da OpenStreetMap, con forma e altezza reali. Si caricano nella pagina del percorso.`,
     `Importa <b>percorsi GPX e Strava</b>; se vuoi con <b>terreno reale</b> da un modello altimetrico liberamente disponibile.`,
     `Percorrere una volta l’intero percorso vale il <b>badge del percorso</b> 🏅 (+100 XP).`,
@@ -98,7 +98,7 @@ export default {
     `Il tasto <kbd>?</kbd> mostra la panoramica ovunque nell’app.`,
     `<b>Accessibilità</b> (Impostazioni › App e dati): dimensione del testo fino al 130 %, contrasto elevato, meno movimento (niente movimenti di camera e animazioni). Tutto si usa da tastiera, le finestre si chiudono con Esc, i messaggi vengono letti dagli screen reader.`]],
   daten: ['Dati, cassaforte e Strava', [
-    `Senza account <b>tutto resta nel browser</b> di questo dispositivo; l’app non invia nulla in internet. In Profilo c’è un file di backup da scaricare e ripristinare.`,
+    `Senza account <b>tutto resta nel browser</b> di questo dispositivo; l’app non invia nulla in internet. In Impostazioni › App e dati c’è un file di backup da scaricare e ripristinare.`,
     `<b>Sincronizzazione online</b>: con un account, impostazioni e uscite si sincronizzano tra i tuoi dispositivi (trasferite cifrate via HTTPS). Le foto delle uscite non finiscono mai nell’account, solo sul tuo NAS o cloud collegato; l’app mostra uscita e foto insieme.`,
     `<b>🔐 Cassaforte</b> (Account › Cassaforte, consigliata): cifra i tuoi dati online già nel browser con una password propria (AES-256). Così nemmeno il gestore del server può leggerli. Conserva bene la password: senza, i dati online non sono recuperabili.`,
     `In alternativa sincronizza tramite <b>NAS</b>, OneDrive, Google Drive o Dropbox (Impostazioni › Connessioni).`,
