@@ -2,7 +2,7 @@
 // Übernommene Fahrten zählen für Fitness, Form, Leistungskurve und Summen, bringen aber keine XP.
 import { db } from './db.js';
 import { profile } from './state.js';
-import { summarize } from './analysis.js';
+import { summarize, intervals } from './analysis.js';
 import { unzip } from './fileio.js';
 
 // Gleichmäßige Sekundenwerte erzeugen (Lücken werden mit dem letzten Wert aufgefüllt)
@@ -24,6 +24,17 @@ function makeRide(id, start, title, source, samples) {
     mode: 'import', sum, samples, climbs: [], sprints: [], intervals: [], prs: [], laps: 0, test: null, routePr: null, overtakes: 0,
     xp: 0, xpParts: [], lvBefore: null, lvAfter: null, ftpUsed: profile.ftp, shots: 0, newBadges: [], missionsDone: [], imported: source,
   };
+}
+
+/* ---------- IndooRado GTA (js/gtalink.js) ---------- */
+// Fahrt aus GTA San Andreas: nur bekannte Felder, Zahlen geprüft, Zusammenfassung hier neu gerechnet. null = keine brauchbare Fahrt
+export function rideFromGta(x) {
+  const t = new Date(x?.start), str = (v, n) => typeof v === 'string' ? v.slice(0, n) : null, num = (v, a, b) => typeof v === 'number' && v >= a && v <= b ? v : null;
+  if (!/^gta-[a-z0-9]{1,24}$/.test(x?.id) || isNaN(t) || !Array.isArray(x.samples) || x.samples.length < 30 || x.samples.length > 86400) return null;
+  const samples = x.samples.map((s, i) => ({ ts: i, p: Math.round(num(s?.p, 0, 3000) || 0), hr: num(s?.hr, 20, 250), cad: num(s?.cad, 0, 250), v: num(s?.v, 0, 60) || 0, d: num(s?.d, 0, 2e6) || 0, e: num(s?.e, -1e4, 1e5) || 0, la: null, lo: null, g: null, tg: num(s?.tg, 0, 3000), wt: num(s?.wt, 0, 86400), gr: null, rd: null }));
+  const segs = Array.isArray(x.workout?.segs) && x.workout.segs.length <= 1000 ? x.workout.segs.map(g => ({ dur: num(g?.dur, 1, 86400) || 1, a: num(g?.a, 0, 20), b: num(g?.b, 0, 20), ...(num(g?.cad, 1, 250) ? { cad: g.cad } : {}), ...(str(g?.text, 200) ? { text: g.text.slice(0, 200) } : {}) })) : null;
+  const wo = segs?.length && str(x.workoutName, 120) ? { name: str(x.workoutName, 120), segs } : null, r = makeRide(x.id, t.toISOString(), 'GTA San Andreas' + (wo ? ' · ' + wo.name : ''), 'gta', samples);
+  return { ...r, routeName: 'GTA San Andreas', ftpUsed: num(x.ftpUsed, 40, 700) || r.ftpUsed, ...(wo ? { workoutId: str(x.workoutId, 64), workoutName: wo.name, workout: wo, workoutDone: x.workoutDone === true, planId: str(x.planId, 64), planWeek: num(x.planWeek, 1, 200), intervals: intervals(samples, wo) } : {}) };
 }
 
 /* ---------- Strava ---------- */

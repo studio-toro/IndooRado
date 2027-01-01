@@ -46,3 +46,5 @@ jobs:
         run: node tests/intro.mjs
       - name: Online-Seiten (nachgebautes Backend)
         run: node tests/online.mjs
+      - name: Freischaltung und Verbindung zu GTA (nachgebautes Backend)
+        run: node tests/gta.mjs

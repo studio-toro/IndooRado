@@ -275,5 +275,12 @@ export function markDone(woId, info) {
   const pr = planProgress();
   return { first, finished: pr.finished, plan: pr.p };
 }
+// Erledigte Einheiten aus IndooRado GTA übernehmen: nur für den laufenden Plan, nur vorhandene und noch offene Einheiten
+export function mergeDone(planId, done) {
+  const a = plan.active, p = a && a.id === planId && getPlan(a.id); if (!p || !done || typeof done !== 'object') return 0;
+  let n = 0;
+  for (const w of p.all) { const d = Object.hasOwn(done, w.id) ? done[w.id] : null; if (!d || a.done[w.id]) continue; const t = new Date(d.date); a.done[w.id] = { ...(d.skipped ? { skipped: true } : { rideId: String(d.rideId || '').slice(0, 64) }), date: (isNaN(t) ? new Date() : t).toISOString() }; n++; }
+  if (n) savePlan(); return n;
+}
 export function skip(woId) { if (plan.active) { plan.active.done[woId] = { skipped: true, date: new Date().toISOString() }; savePlan(); } }
 export function unskip(woId) { if (plan.active) { delete plan.active.done[woId]; savePlan(); } }

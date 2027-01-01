@@ -21,6 +21,7 @@ const PAGES = {
   live: () => import('./pages/live.js'), learn: () => import('./pages/learn.js'),
   report: () => import('./pages/report.js'),
   games: () => import('./pages/games.js'),
+  gta: () => import('./pages/gta.js'), // Verbindung zu GTA San Andreas
   gym: () => import('./pages/gym.js'),
   duo: () => import('./pages/duo.js'),
   gymex: () => import('./pages/gym.js').then(m => ({ ...m, render: (el, p) => m.render(el, ['ex', ...p]) })),
@@ -64,8 +65,16 @@ const NAV = [
   { k: 'gym', l: 'Gym', i: 'gym', tabs: [['gym', 'Heute'], ['gymex', 'Übungen'], ['gymplans', 'Pläne'], ['gymlog', 'Verlauf'], ['gymtools', 'Werkzeuge']] }, // Gym-Begleiter (Handy, Tablet und PC)
   { k: 'games', l: 'Spiele', i: 'game', sheet: true }, // nur am Handy, unter „Mehr“
   // Einstellungen: Übersicht mit Zeilen statt Reitern, jede Unterseite hat oben „‹ Einstellungen“
-  { k: 'settings', l: 'Einstellungen', i: 'gear', desk: true, also: ['profile', 'avatar', 'ridesettings', 'sound', 'notify', 'appsettings', 'connect', 'advanced', 'account', 'help', 'learn', 'legal'] },
+  { k: 'settings', l: 'Einstellungen', i: 'gear', desk: true, also: ['profile', 'avatar', 'ridesettings', 'sound', 'notify', 'appsettings', 'connect', 'gta', 'advanced', 'account', 'help', 'learn', 'legal'] },
 ];
+// Vom Admin je Konto freigeschaltete Bereiche: Profilfeld, Klasse an <html>, Merker und Hinweise
+const FEAT = {
+  gym: { cls: 'gymok', ls: 'vvGymOk', no: '🏋️ Der Gym-Begleiter ist noch nicht für dein Konto freigeschaltet', gone: '🏋️ Der Gym-Begleiter ist für dein Konto nicht mehr freigeschaltet' },
+  gta: { cls: 'gtaok', ls: 'vvGtaOk', no: '🎮 GTA ist noch nicht für dein Konto freigeschaltet', gone: '🎮 GTA ist für dein Konto nicht mehr freigeschaltet' },
+};
+// Von der GTA-Seite geöffnet (auch während der Anmeldung dafür): keine Einführung davor
+const fromGta = () => { try { return !!window.opener && (/^#\/gta\b/.test(location.hash) || sessionStorage.getItem('vvGtaNach') === '1'); } catch (e) { return false; } };
+const featOf = k => k === 'gta' ? 'gta' : groupOf(k)?.k === 'gym' ? 'gym' : null;
 const groupOf = k => NAV.find(g => g.k === k || g.tabs?.some(t => t[0] === k) || g.also?.includes(k)) || null;
 let current = null, currentKey = null;
 
@@ -119,20 +128,26 @@ function nav() {
       lb.innerHTML = `${avatarSvg(profile, 34)}${mfa ? '<i class="lbdot" title="2FA-Code fehlt"></i>' : ''}`;
     } else { lb.className = 'btn sm loginbtn'; lb.title = 'Anmelden oder registrieren'; lb.href = '#/account'; lb.removeAttribute('role'); lb.innerHTML = ICON.profile + '<span>Anmelden</span>'; }
   };
-  // Gym-Begleiter nur für Admins und vom Admin freigeschaltete Konten (Profilfeld „gym“)
-  // Merker „vvGymOk“: zuletzt sicher bestätigte Freischaltung – überbrückt Neuladen, langsames Netz und veraltete Profil-Kopien
-  const gymUpd = async () => {
+  // Gym-Begleiter und GTA nur für Admins und vom Admin freigeschaltete Konten (Profilfelder „gym“ und „gta“)
+  // Merker „vvGymOk“/„vvGtaOk“: zuletzt sicher bestätigte Freischaltung – überbrückt Neuladen, langsames Netz und veraltete Profil-Kopien
+  const featUpd = async () => {
     const O = await import('./online/client.js'); const p = O.loggedIn() ? O.online.profile : null, H = document.documentElement;
-    const ok = !!p && (p.role === 'admin' || p.gym === true);
-    if (ok) { H.classList.add('gymok'); try { localStorage.setItem('vvGymOk', '1'); } catch (e) { } return; }
-    // Abgemeldet: sicher aus. Angemeldet, aber Profil (noch) ohne Freischaltung: nur aus, wenn kein bestätigter Merker da ist
-    if (O.online.ready && !O.loggedIn() && !O.hasStoredSession()) { try { localStorage.removeItem('vvGymOk'); } catch (e) { } H.classList.remove('gymok'); return; }
-    if (p && O.online.profileFresh) { try { localStorage.removeItem('vvGymOk'); } catch (e) { } H.classList.remove('gymok'); if (groupOf((location.hash.slice(2).split(/[/?]/)[0]) || '')?.k === 'gym') { toast('🏋️ Der Gym-Begleiter ist für dein Konto nicht mehr freigeschaltet', 4000); location.hash = '#/'; } return; }
-    let m = null; try { m = localStorage.getItem('vvGymOk'); } catch (e) { }
-    H.classList.toggle('gymok', m === '1' && O.hasStoredSession());
+    for (const [f, F] of Object.entries(FEAT)) {
+      const mark = v => { try { if (v) localStorage.setItem(F.ls, '1'); else localStorage.removeItem(F.ls); } catch (e) { } }, was = H.classList.contains(F.cls), here = featOf(location.hash.slice(2).split(/[/?]/)[0] || '') === f;
+      if (p && (p.role === 'admin' || p[f] === true)) {
+        H.classList.add(F.cls); mark(1);
+        if (f === 'gta') { let back = null; try { back = sessionStorage.getItem('vvGtaNach'); sessionStorage.removeItem('vvGtaNach'); } catch (e) { } if (back) location.hash = '#/gta'; else if (!was && currentKey === 'settings') route(); }
+        continue;
+      }
+      // Abgemeldet: sicher aus. Angemeldet, aber Profil (noch) ohne Freischaltung: nur aus, wenn kein bestätigter Merker da ist
+      if (O.online.ready && !O.loggedIn() && !O.hasStoredSession()) { mark(0); H.classList.remove(F.cls); continue; }
+      if (p && O.online.profileFresh) { mark(0); H.classList.remove(F.cls); if (here && was) { toast(F.gone, 4000); location.hash = '#/'; } continue; }
+      let m = null; try { m = localStorage.getItem(F.ls); } catch (e) { }
+      H.classList.toggle(F.cls, m === '1' && O.hasStoredSession());
+    }
   };
-  window.__gymUpd = gymUpd;
-  bus.on('online', loginUpd); bus.on('profile', loginUpd); bus.on('online', gymUpd); bus.on('profile', gymUpd); window.__loginUpd = loginUpd;
+  window.__featUpd = featUpd;
+  bus.on('online', loginUpd); bus.on('profile', loginUpd); bus.on('online', featUpd); bus.on('profile', featUpd); window.__loginUpd = loginUpd;
   // Nachrichten: Knopf in der Kopfleiste (und auf der Startseite) mit Anzahl Neuer, öffnet das Nachrichtenfenster
   const mc = document.createElement('button'); mc.className = 'chip msgchip'; mc.dataset.inbox = ''; mc.hidden = true; mc.title = 'Nachrichten'; mc.setAttribute('aria-label', 'Nachrichten'); lb.before(mc);
   // Wie viele andere sind online? (nur angemeldet)
@@ -206,16 +221,24 @@ async function route() {
   let k = key in PAGES || key in ALIAS ? key : '', jump = 0;
   // Kinderprofil: kein Online-Bereich (siehe unten, nach den Aliasen)
   if (ALIAS[k]) { [k, jump] = ALIAS[k]; history.replaceState(null, '', '#/' + k); }
-  if (profile.kid && (groupOf(k)?.k === 'lobby' || ['admin', 'account', 'watch', 'tv'].includes(k))) { history.replaceState(null, '', '#/'); k = ''; }
-  // Gym: nur mit Freischaltung (beim Start erst auf das Profil warten)
-  if (groupOf(k)?.k === 'gym' && !document.documentElement.classList.contains('gymok')) {
+  if (profile.kid && (groupOf(k)?.k === 'lobby' || ['admin', 'account', 'watch', 'tv', 'gta'].includes(k))) { history.replaceState(null, '', '#/'); k = ''; }
+  // Gym und GTA: nur mit Freischaltung (beim Start erst auf das Profil warten)
+  const need = featOf(k), F = FEAT[need], has = () => document.documentElement.classList.contains(F.cls);
+  if (F && !has()) {
     const O = await import('./online/client.js');
     if (O.configured() && !O.online.ready && O.hasStoredSession()) await new Promise(r => { const o = bus.on('online', () => { o(); r(); }); setTimeout(() => { o(); r(); }, 10000); });
-    await window.__gymUpd?.();
+    await window.__featUpd?.();
     // Gespeichertes Profil sagt „nein“? Erst das frische Profil vom Server abwarten, bevor wir wegschicken
-    if (!document.documentElement.classList.contains('gymok') && O.loggedIn() && !O.online.profileFresh) { try { await O.withTimeout(O.refreshProfile(), 8000); } catch (e) { } await window.__gymUpd?.(); }
+    if (!has() && O.loggedIn() && !O.online.profileFresh) { try { await O.withTimeout(O.refreshProfile(), 8000); } catch (e) { } await window.__featUpd?.(); }
     if (stale()) return;
-    if (!document.documentElement.classList.contains('gymok')) { toast('🏋️ Der Gym-Begleiter ist noch nicht für dein Konto freigeschaltet', 4000); history.replaceState(null, '', '#/'); k = wantsPhoneView() ? 'companion' : ''; }
+    if (!has()) {
+      if (need === 'gta' && window.opener && !O.loggedIn()) { // von der GTA-Seite geöffnet: erst anmelden, danach geht es hier weiter
+        try { sessionStorage.setItem('vvGtaNach', '1'); } catch (e) { } toast('Melde dich an, dann geht es mit GTA weiter', 5000); history.replaceState(null, '', '#/account'); k = 'account';
+      } else {
+        if (need === 'gta') try { window.opener?.postMessage({ app: 'indoorado-gta', v: 1, type: 'gesperrt' }, 'http://localhost:47800'); } catch (e) { }
+        toast(F.no, 4000); history.replaceState(null, '', '#/'); k = wantsPhoneView() ? 'companion' : '';
+      }
+    }
   }
   // Handy-Ansicht: die Startseite ist dann die kompakte Ansicht (umschalten unter Einstellungen › App & Daten)
   if (k === '' && wantsPhoneView()) k = 'companion';
@@ -250,7 +273,7 @@ async function route() {
       const go = () => { if (stale()) return 0; el.querySelector(jump)?.scrollIntoView({ block: 'start' }); return window.scrollY; };
       requestAnimationFrame(() => { let y = go(); for (const t of [500, 1500]) setTimeout(() => { if (!stale() && Math.abs(window.scrollY - y) < 4) y = go(); }, t); });
     }
-    if (grp?.k === 'settings' && !['help', 'learn', 'legal', 'avatar', 'account'].includes(k)) import('./setsearch.js').then(m => m.attach(el, k, PAGES, mod)).catch(e => console.warn(e)); // Suche in den Einstellungen (nicht unter Geräte; Treffer dort findet sie trotzdem)
+    if (grp?.k === 'settings' && !['help', 'learn', 'legal', 'avatar', 'account', 'gta'].includes(k)) import('./setsearch.js').then(m => m.attach(el, k, PAGES, mod)).catch(e => console.warn(e)); // Suche in den Einstellungen (nicht unter Geräte; Treffer dort findet sie trotzdem)
     else if (k === 'devices' && sessionStorage.getItem('setFind')) import('./setsearch.js').then(m => { let f = null; try { f = JSON.parse(sessionStorage.getItem('setFind')); sessionStorage.removeItem('setFind'); } catch (e) { } if (f) setTimeout(() => m.highlight(el, f.t, f.nth), 250); }); // Suchtreffer auf der Geräteseite hervorheben
     msgUpd();
     sessionStorage.removeItem('vvReloaded');
@@ -524,7 +547,7 @@ async function init() {
   // Handy erkannt: beim App-Start gleich die Handy-Ansicht öffnen (Einstellung unter App)
   window.addEventListener('hashchange', route);
   await route();
-  if (!/^#\/(watch\/|tv\b)/.test(location.hash)) import('./onboard.js').then(m => m.onboarding()).catch(e => console.error(e)); // Zuschauer sehen keine Einführung
+  if (!/^#\/(watch\/|tv\b)/.test(location.hash) && !fromGta()) import('./onboard.js').then(m => m.onboarding()).catch(e => console.error(e)); // Zuschauer sehen keine Einführung
   import('./eggs.js').then(m => m.initEggs()).catch(e => console.error(e));
   setTimeout(() => import('./ridesnap.js').then(m => m.offerResume()).catch(e => console.warn(e)), 1200); // unterbrochene Fahrt?
   // Nach der Einrichtung einmal nach Benachrichtigungen fragen (wartet, bis kein anderes Fenster offen ist)
