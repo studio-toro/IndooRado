@@ -40,7 +40,7 @@ if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
 await p.evaluate(() => document.querySelector('#tSet').click()); await p.waitForSelector('.rsbody .rsdo', { state: 'attached' }); await p.waitForTimeout(300);
 check(await p.evaluate(() => /ride/.test(location.hash) && !document.querySelector('.rsbody [data-k="mode"], .rsbody [data-k="time"], .rsbody :disabled') && document.querySelectorAll('.rsdlg [data-sec]').length === 2), 'Einstellungen in der Fahrt zeigen nur, was sofort wirkt');
 if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT.replace('.png', '-set.png') });
-await p.evaluate(() => document.querySelector('.rsdlg [data-do=tKeys]').click()); await p.waitForTimeout(500);
+await p.evaluate(() => document.querySelector('.rsdlg [data-do=tKeys]').click()); await p.waitForSelector('table.keys', { state: 'attached', timeout: 20000 }).catch(() => { });
 check(await p.evaluate(() => !!document.querySelector('table.keys') && !document.querySelector('.rsdlg')), 'Tastenkürzel öffnen aus den Einstellungen');
 // Workout-Rahmen: Start oben Mitte, im Uhrzeigersinn, Ende oben Mitte
 const rim = await p.evaluate(async () => { const { makeRim } = await import('/js/worim.js'), d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:300px;height:200px;border-radius:14px'; document.body.append(d); const R = makeRim(d), v = d.querySelector('.val'), L = v.getTotalLength(), q = f => { const a = v.getPointAtLength(L * f); return [Math.round(a.x), Math.round(a.y)]; }; R.set(.25); const r = [q(0), q(.25), q(.5), q(.75), q(1), v.style.strokeDasharray]; d.remove(); return r; });
