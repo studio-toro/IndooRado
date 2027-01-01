@@ -22,7 +22,7 @@ export async function render(el, params = [], query = '') {
       <p class="small muted">Am einfachsten: Code weitergeben (Messenger, persönlich). Oder in der Lobby bei „Wer ist online“ auf „➕ Freund“ tippen.</p>
       <h3 class="sub">Nach Namen suchen</h3><input class="inp" id="frQ" type="search" placeholder="Name (mind. 3 Buchstaben)" maxlength="40" autocomplete="off"><div id="frRes" class="frlist"></div>
       <p class="small muted">Die Suche findet nur Spieler, die „In der Suche auffindbar“ eingeschaltet haben.</p>
-      <h3 class="sub">Privatsphäre</h3><p class="small muted">Wer dich finden, anrufen und anschreiben darf und ob Freunde deine Fahrten sehen: <a href="#/notify">Einstellungen › Benachrichtigungen & Privatsphäre</a>.</p>
+      <h3 class="sub">Privatsphäre</h3><p class="small muted">Wer dich finden, anrufen und anschreiben darf und ob Freunde deine Fahrten sehen: <a href="#/notify">Einstellungen › Mitteilungen & Privatsphäre</a>.</p>
     </div>
   </section>`;
   let list = [];

@@ -86,7 +86,7 @@ await run('Desktop', { viewport: { width: 1366, height: 860 } }, async (p, S, go
 
 await run('Handy', devices['Pixel 7'], async (p, S, go, clean) => {
   await S('Begleit-Startseite', async () => { await go('', 2000); if ((await p.textContent('#view')).trim().length < 20) throw new Error('leer'); });
-  await S('Mehr-Blatt öffnen und Seiten', async () => { const m = p.locator('#navMore'); if (await m.count()) { await m.click(); await p.waitForTimeout(400); const a = p.locator('.moresheet a[data-k="ridesettings"]'); if (await a.count()) await a.click(); await p.waitForTimeout(800); } });
+  await S('Mehr-Blatt öffnen und Seiten', async () => { const m = p.locator('#navMore'); if (await m.count()) { await m.click(); await p.waitForTimeout(400); const a = p.locator('.moresheet a[data-k="settings"]'); if (await a.count()) await a.click(); await p.waitForTimeout(800); } });
   await S('Alle Hauptseiten', async () => { for (const h of ['plans', 'workouts', 'routes', 'history', 'progress', 'devices', 'profile', 'avatar', 'appsettings', 'help']) await go(h, 900); });
   await S('Fahrt am Handy', async () => { await p.evaluate(async () => (await import('./js/ble.js')).setDemo(true)); await go('ride', 3000); for (let i = 0; i < 30; i++) { await clean(); const w = await p.textContent('#hPw').catch(() => ''); if (+w > 0 && i > 8) break; await p.waitForTimeout(500); } if (!(+(await p.textContent('#hPw')) > 0)) throw new Error('keine Leistung'); });
   await S('Fahrt am Handy: Minikarte antippen', async () => { await p.locator('#mini').tap().catch(() => { }); await p.waitForTimeout(1200); await p.keyboard.press('k'); });

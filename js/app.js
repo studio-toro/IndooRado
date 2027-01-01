@@ -31,10 +31,7 @@ const PAGES = {
   tv: () => import('./pages/watch.js').then(m => ({ ...m, render: el => m.renderCode(el) })), // Fernseher: Code eingeben
   events: () => import('./pages/community.js').then(m => ({ ...m, render: el => m.render(el, ['events']) })), clubs: () => import('./pages/community.js').then(m => ({ ...m, render: el => m.render(el, ['clubs']) })),
   lobby: () => import('./pages/online.js'), players: () => import('./pages/online.js').then(m => ({ ...m, render: el => m.render(el, ['players']) })), account: () => import('./pages/account.js'), admin: () => import('./pages/admin.js'),
-  sound: () => import('./pages/ridesettings.js').then(m => ({ ...m, render: el => m.render(el, ['sound']) })),
-  appsettings: () => import('./pages/profile.js').then(m => ({ ...m, render: el => m.render(el, ['app']) })),
   notify: () => import('./pages/profile.js').then(m => ({ ...m, render: el => m.render(el, ['notify']) })),
-  connect: () => import('./pages/profile.js').then(m => ({ ...m, render: el => m.render(el, ['connect']) })),
 };
 // Hauptmenü: sechs Bereiche, Unterseiten als Reiter oben auf der Seite
 // Zusammengelegte Seiten: mehrere Bereiche untereinander auf einer Seite (weniger Reiter)
@@ -47,15 +44,17 @@ const combo = (...parts) => async () => {
 };
 const P_RS = () => import('./pages/ridesettings.js'), P_PR = () => import('./pages/profile.js'), P_ON = () => import('./pages/online.js'), P_CO = () => import('./pages/community.js');
 Object.assign(PAGES, {
-  ridesettings: combo([P_RS, []], [P_RS, ['sound']]),
-  appsettings: combo([P_PR, ['app']], [P_PR, ['connect']]),
+  settings: () => import('./pages/settings.js'),
+  ridesettings: combo([P_RS, ['view']]), sound: combo([P_RS, ['sound']]),
+  appsettings: combo([P_PR, ['app']]), connect: combo([P_PR, ['connect']]),
+  advanced: combo([P_RS, ['adv']], [P_PR, ['adv']]), // alles Seltene an einem Ort
   friends: () => import('./pages/friends.js'),
   community: combo([P_CO, ['events']], [P_CO, ['clubs']], [() => import('./pages/turf.js'), []]),
   progress: combo([() => import('./pages/progress.js'), []], [() => import('./pages/season.js'), []]),
 });
 // Alte Adressen führen zum passenden Abschnitt der zusammengelegten Seite
-const ALIAS = { sound: ['ridesettings', 1], connect: ['appsettings', 1], players: ['lobby', 1], events: ['community', 0], clubs: ['community', 1], turf: ['community', 2], season: ['progress', 1] };
-// Hauptmenü: am Computer sechs Bereiche links, am Handy fünf unten (Geräte und Einstellungen stecken dort unter „Mehr“)
+const ALIAS = { players: ['lobby', 1], events: ['community', 0], clubs: ['community', 1], turf: ['community', 2], season: ['progress', 1] };
+// Hauptmenü: am Computer links, am Handy unten (Geräte, Spiele und Einstellungen stecken dort unter „Mehr“)
 const NAV = [
   { k: '', l: 'Start', i: 'home', also: ['companion', 'live'] },
   { k: 'workouts', l: 'Training', i: 'workout', tabs: [['workouts', 'Workouts'], ['plans', 'Trainingspläne'], ['routes', 'Strecken']], also: ['editor', 'planner', 'builder', 'osmplan'] },
@@ -63,19 +62,20 @@ const NAV = [
   { k: 'devices', l: 'Geräte', i: 'devices', desk: true, also: ['duo'] },
   { k: 'lobby', l: 'Online', i: 'online', tabs: [['lobby', 'Lobby'], ['friends', 'Freunde'], ['feed', 'Neuigkeiten'], ['quests', 'Zusammen'], ['community', 'Events & Teams'], ['admin', 'Admin']], also: ['players', 'events', 'clubs', 'turf'] },
   { k: 'gym', l: 'Gym', i: 'gym', tabs: [['gym', 'Heute'], ['gymex', 'Übungen'], ['gymplans', 'Pläne'], ['gymlog', 'Verlauf'], ['gymtools', 'Werkzeuge']] }, // Gym-Begleiter (Handy, Tablet und PC)
-  { k: 'games', l: 'Spiele', i: 'game', mob: true }, // nur am Handy
-  { k: 'profile', l: 'Einstellungen', i: 'profile', desk: true, tabs: [['profile', 'Profil'], ['avatar', 'Avatar'], ['ridesettings', 'Fahrt & Ton'], ['notify', 'Benachrichtigungen'], ['appsettings', 'App & Daten'], ['account', 'Konto'], ['help', 'Hilfe']], also: ['sound', 'connect', 'legal'] },
+  { k: 'games', l: 'Spiele', i: 'game', sheet: true }, // nur am Handy, unter „Mehr“
+  // Einstellungen: Übersicht mit Zeilen statt Reitern, jede Unterseite hat oben „‹ Einstellungen“
+  { k: 'settings', l: 'Einstellungen', i: 'gear', desk: true, also: ['profile', 'avatar', 'ridesettings', 'sound', 'notify', 'appsettings', 'connect', 'advanced', 'account', 'help', 'legal'] },
 ];
 const groupOf = k => NAV.find(g => g.k === k || g.tabs?.some(t => t[0] === k) || g.also?.includes(k)) || null;
 let current = null, currentKey = null;
 
 function nav() {
-  $('#nav').innerHTML = NAV.map(g => `<a href="#/${g.k}" data-k="${g.k}" title="${g.l}"${g.desk ? ' class="desk"' : g.mob ? ' class="mob"' : ''}>${ICON[g.i]}<span class="nl">${g.l}</span></a>`).join('')
+  $('#nav').innerHTML = NAV.filter(g => !g.sheet).map(g => `<a href="#/${g.k}" data-k="${g.k}" title="${g.l}"${g.desk ? ' class="desk"' : ''}>${ICON[g.i]}<span class="nl">${g.l}</span></a>`).join('')
     + `<button class="navmore" id="navMore" aria-haspopup="true" aria-expanded="false" title="Geräte, Einstellungen, Konto, Hilfe"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span class="nl">Mehr</span></button>`
     + `<div class="navfoot"><a href="#/legal/impressum">Impressum</a> · <a href="#/legal/datenschutz">Datenschutz</a><div class="navver" id="navVer"></div></div>`;
-  // Handy: „Mehr“ öffnet ein Blatt mit Geräte, allen Einstellungen, Konto und Hilfe
+  // Handy: „Mehr“ öffnet ein kleines Blatt, die einzelnen Einstellungen stehen in der Übersicht
   const sheet = document.createElement('div'); sheet.className = 'moresheet'; sheet.hidden = true; document.body.appendChild(sheet);
-  const items = [['devices', '🔌', 'Geräte'], ['profile', '👤', 'Profil'], ['ridesettings', '🚴', 'Fahrt & Ton'], ['notify', '🔔', 'Benachrichtigungen'], ['appsettings', '💾', 'App & Daten'], ['account', '🔐', 'Konto'], ['avatar', '🎨', 'Avatar'], ['help', '❓', 'Hilfe']];
+  const items = [['devices', '🔌', 'Geräte'], ['settings', '⚙️', 'Einstellungen'], ['account', '🔐', 'Konto'], ['avatar', '🎨', 'Avatar'], ['games', '🎮', 'Spiele'], ['help', '❓', 'Hilfe']];
   sheet.innerHTML = `<div class="mshead"><b>Mehr</b><button class="btn sm ghost" data-close aria-label="Schließen">✕</button></div><div class="msgrid">${items.map(([k, i, l]) => `<a href="#/${k}" data-k="${k}"><span class="msi">${i}</span><span>${l}</span></a>`).join('')}</div><div class="msfoot small"><a href="#/legal/impressum">Impressum</a> · <a href="#/legal/datenschutz">Datenschutz</a></div>`;
   const mb = $('#navMore'), setSheet = o => { sheet.hidden = !o; mb.setAttribute('aria-expanded', String(o)); mb.classList.toggle('open', o); };
   mb.onclick = e => { e.stopPropagation(); setSheet(sheet.hidden); };
@@ -227,11 +227,12 @@ async function route() {
   document.body.dataset.page = k || 'start';
   const grp = groupOf(k);
   for (const a of document.querySelectorAll('#nav a')) a.classList.toggle('on', a.dataset.k === grp?.k);
-  $('#navMore')?.classList.toggle('on', grp?.k === 'devices' || grp?.k === 'profile');
+  $('#navMore')?.classList.toggle('on', ['devices', 'settings', 'games'].includes(grp?.k));
   document.querySelectorAll('.moresheet a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
   const sub = $('#subnav');
-  sub.hidden = !grp?.tabs || k === 'ride';
-  sub.innerHTML = grp?.tabs ? grp.tabs.map(([t, l]) => `<a href="#/${t}" class="${t === k ? 'on' : ''}${t === 'admin' ? ' admintab' : ''}">${l}</a>`).join('') : '';
+  const back = grp?.k === 'settings' && k !== 'settings'; // Unterseite der Einstellungen: zurück zur Übersicht
+  sub.hidden = !(grp?.tabs || back) || k === 'ride'; sub.classList.toggle('back', back);
+  sub.innerHTML = back ? '<a href="#/settings" class="setback"><i aria-hidden="true">‹</i> <span>Einstellungen</span></a>' : grp?.tabs ? grp.tabs.map(([t, l]) => `<a href="#/${t}" class="${t === k ? 'on' : ''}${t === 'admin' ? ' admintab' : ''}">${l}</a>`).join('') : '';
   const el = $('#view'); el.innerHTML = '<div class="pageload"><div class="spinner"></div></div>';
   el.onclick = el.onchange = el.oninput = el.ondragover = el.ondrop = null;
   window.scrollTo(0, 0);
@@ -240,13 +241,13 @@ async function route() {
     current = mod; currentKey = k;
     el.innerHTML = '';
     await mod.render(el, params.map(decodeURIComponent), query); if (stale()) return;
-    // Einstellungen: Karten aufklappbar, seltene Bereiche anfangs eingeklappt
-    if (['profile', 'ridesettings', 'notify', 'appsettings', 'devices'].includes(k)) import('./fold.js').then(F => {
-      const page = k === 'ridesettings' && jump ? 'sound' : k, run = () => { if (currentKey !== k) return; if (k === 'ridesettings') { F.foldCards(el.children[0] || el, 'ridesettings'); F.foldCards(el.children[1] || el, 'sound'); } else if (k === 'appsettings') { F.foldCards(el.children[0] || el, 'appsettings'); F.foldCards(el.children[1] || el, 'connect'); } else F.foldCards(el, page); };
+    // Erweiterte Einstellungen und Geräte: Karten aufklappbar, anfangs eingeklappt
+    if (['advanced', 'devices'].includes(k)) import('./fold.js').then(F => {
+      const run = () => { if (currentKey === k) F.foldCards(el, k); };
       run(); setTimeout(run, 700); setTimeout(run, 2000); // später nachgeladene Karten auch
     }).catch(() => { });
     if (jump) requestAnimationFrame(() => (el.querySelector('.lbright') || el.children[jump])?.scrollIntoView({ block: 'start' }));
-    if ((grp?.k === 'profile' && k !== 'help' && k !== 'legal')) import('./setsearch.js').then(m => m.attach(el, k, PAGES, mod)).catch(e => console.warn(e)); // Suche in den Einstellungen (nicht unter Geräte; Treffer dort findet sie trotzdem)
+    if (grp?.k === 'settings' && !['help', 'legal', 'avatar', 'account'].includes(k)) import('./setsearch.js').then(m => m.attach(el, k, PAGES, mod)).catch(e => console.warn(e)); // Suche in den Einstellungen (nicht unter Geräte; Treffer dort findet sie trotzdem)
     else if (k === 'devices' && sessionStorage.getItem('setFind')) import('./setsearch.js').then(m => { let f = null; try { f = JSON.parse(sessionStorage.getItem('setFind')); sessionStorage.removeItem('setFind'); } catch (e) { } if (f) setTimeout(() => m.highlight(el, f.t, f.nth), 250); }); // Suchtreffer auf der Geräteseite hervorheben
     msgUpd();
     sessionStorage.removeItem('vvReloaded');
@@ -730,6 +731,13 @@ init();
   // Aktiven Reiter in der Leiste sichtbar halten
   addEventListener('hashchange', () => setTimeout(() => { const a = document.querySelector('#subnav a.on'), n = a?.parentElement; if (a && n) n.scrollLeft = a.offsetLeft - n.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2; }, 50));
 }
+
+// „Freie Fahrt“: bewusst ohne Workout losfahren, auch wenn noch eines vorgemerkt ist (data-free = Strecke, leer = die gewählte)
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[data-free]'); if (!a) return;
+  sel.workoutId = null; if (a.dataset.free) sel.routeId = a.dataset.free; saveSel();
+  try { sessionStorage.removeItem('vvPickRoute'); } catch (er) { }
+}, true);
 
 // Strecke doppelt antippen/anklicken (Streckenliste, Startseite): sofort mit dieser Strecke losfahren.
 // In der Streckenliste wartet der erste Tipp kurz (0,35 s), ob ein zweiter folgt – erst dann öffnen sich die Details.

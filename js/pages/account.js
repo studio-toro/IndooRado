@@ -307,7 +307,7 @@ async function renderAccount(el) {
     </div>
     <div class="card form"><h2>Freunde & Erreichbarkeit</h2>
       <p class="small muted">Wer dich finden, anrufen und dir schreiben darf und ob Freunde deine Fahrten sehen, stellst du bei den Freunden ein.</p>
-      <div class="row"><a class="btn sm" href="#/notify">🔔 Benachrichtigungen & Privatsphäre</a></div>
+      <div class="row"><a class="btn sm" href="#/notify">🔔 Mitteilungen & Privatsphäre</a></div>
     </div>
   </section>
   <h2 class="accsec" id="accData">☁️ Daten & Tresor</h2>
@@ -349,12 +349,13 @@ async function renderAccount(el) {
     ${verified.length === 1 ? '<p class="small warn">💡 Ersatz einrichten: Füge einen zweiten Authenticator hinzu (z. B. auf einem Tablet oder in einem Passwortmanager). Geht das Handy verloren, kommst du damit weiter ins Konto. Sonst hilft nur noch der Admin.</p>' : ''}
     <div class="row"><button class="btn sm ${verified.length ? 'ghost' : 'pri'}" id="mOn">${verified.length ? '+ Weitere App hinzufügen' : '2FA einrichten'}</button></div><div id="mWant"></div><div id="mBox"></div>
   </section>
-  <h2 class="accsec" id="accDiag">📶 Verbindung</h2>
+  <details class="accmore" id="accDiag"><summary class="accsec">📶 Verbindung</summary>
   <section class="card form"><div class="row between"><h2>Verbindungstest</h2><button class="btn sm" id="dgGo">Test starten</button></div><p class="small muted">Prüft Schritt für Schritt Anmeldung, Profil, Zugang, Admin, Speicher und Live-Kanäle mit Dauer und genauer Fehlermeldung.</p><div id="dgOut" class="dglist small"></div></section>
   <section class="card form" id="clCard"><div class="row between"><h2>📶 Verbindungsprotokoll</h2><span class="row"><select class="inp sm" id="clMin" aria-label="Dauer des Langzeittests"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="60">60 min</option><option value="120">2 h</option></select><button class="btn sm pri" id="clGo">Langzeittest starten</button></span></div>
     <p class="small muted">Läuft immer im Hintergrund mit (auch während der Fahrt) und hält jeden Abriss mit Uhrzeit und Grund fest. Der Langzeittest fragt zusätzlich alle 10 Sekunden beim Server an und misst die Antwortzeit. Alles bleibt nur auf diesem Gerät.</p>
     <div class="kpis" id="clKpi"></div><div class="cllog" id="clLog"></div>
     <div class="row"><button class="btn sm" id="clCopy">📋 Protokoll kopieren</button><button class="btn sm ghost" id="clClear">Leeren</button></div></section>
+  </details>
   <h2 class="accsec" id="accDel">🗑️ Datenschutz & Löschen</h2>
   <section class="card"><details><summary><b>Hinweis zu Datenschutz und Nutzung</b></summary>${NOTICE}</details></section>
   <section class="card form dangerzone"><h2>Daten und Konto löschen</h2>
@@ -363,7 +364,7 @@ async function renderAccount(el) {
   </section>`;
   wirePw(el);
   // Sprungleiste: zum Abschnitt scrollen
-  el.querySelector('.accnav').onclick = e => { const b = e.target.closest('[data-acc]'); if (b) el.querySelector('#' + b.dataset.acc)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  el.querySelector('.accnav').onclick = e => { const b = e.target.closest('[data-acc]'); const t = b && el.querySelector('#' + b.dataset.acc); if (t?.matches('details')) t.open = true; t?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('#aOut', el).onclick = async () => { await O.signOut(); window.__loginUpd?.(); render(el); };
   { let t = 0; const inp = $('#pName', el), hint = $('#pNameHint', el); inp.oninput = () => { clearTimeout(t); const v = inp.value.trim(); hint.className = 'fieldhint'; hint.textContent = ''; if (!v || v === O.online.profile?.display_name) return;
     t = setTimeout(async () => { const r = await O.nameAvailable(v); if (inp.value.trim() !== v || !r) return; hint.textContent = r === 'ok' ? '✓ frei' : O.nameMsg(r); hint.className = 'fieldhint ' + (r === 'ok' ? 'ok' : 'bad'); }, 450); }; }

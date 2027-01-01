@@ -5,6 +5,9 @@ import { profile, progress, saveProfile } from '../state.js';
 import { BADGES } from '../analysis.js';
 import { t } from '../i18n.js';
 
+// Der Rückblick ist nur vom 15. Dezember bis 31. Januar zu sehen: liefert das Jahr, um das es geht, sonst 0
+export function reviewYear(d = new Date()) { const m = d.getMonth(), y = d.getFullYear(); return m === 11 && d.getDate() >= 15 ? y : m === 0 ? y - 1 : 0; }
+
 /* ---------- Jahresziel ---------- */
 export const YG = { km: ['Kilometer', 'km', 2000], h: ['Stunden', 'h', 100], hm: ['Höhenmeter', 'm', 25000], n: ['Fahrten', '', 100] };
 export function yearStats(rides, y = new Date().getFullYear()) {
@@ -62,7 +65,9 @@ function paint(c, s, i, n) {
 }
 export function leave() { }
 export async function render(el, [yy]) {
-  const rides = (await db.all('rides')).filter(r => r.sum), years = [...new Set(rides.map(r => new Date(r.date).getFullYear()))].sort((a, b) => b - a), y = years.includes(+yy) ? +yy : years[0], S = y && yearStats(rides, y);
+  const ry = reviewYear();
+  if (!ry) { el.innerHTML = '<section class="pagehead"><h1>📖 Jahresrückblick</h1></section><section class="card"><p class="muted">Den Jahresrückblick gibt es jedes Jahr vom 15. Dezember bis 31. Januar.</p><a class="btn sm" href="#/progress">Fortschritt</a></section>'; return; }
+  const rides = (await db.all('rides')).filter(r => r.sum), years = [...new Set(rides.map(r => new Date(r.date).getFullYear()))].sort((a, b) => b - a), y = years.includes(+yy) ? +yy : years.includes(ry) ? ry : years[0], S = y && yearStats(rides, y);
   if (!S?.n) { el.innerHTML = '<section class="pagehead"><h1>📖 Jahresrückblick</h1></section><section class="card"><p class="muted">Noch keine Fahrten gespeichert. Nach deiner ersten Fahrt beginnt hier deine Geschichte.</p></section>'; return; }
   try { await document.fonts?.load('800 100px "Barlow Condensed"'); await document.fonts?.ready; } catch (e) { }
   const L = slides(S); let i = 0;

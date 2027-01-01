@@ -40,3 +40,5 @@ jobs:
         run: node tests/ble.mjs
       - name: Level im Online-Profil
         run: node tests/level.mjs
+      - name: Menüs und Einstellungen
+        run: node tests/menu.mjs

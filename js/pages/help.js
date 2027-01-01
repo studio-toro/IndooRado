@@ -9,9 +9,9 @@ const DE = [
     <li><b>Strecken</b>: alle Strecken, Baukasten, GPX- und Videofahrten.</li>
     <li><b>Fahrten</b>: Verlauf aller Fahrten, Fortschritt &amp; Saison, Wochen- und Monatsberichte.</li>
     <li><b>Online</b>: Lobby, Freunde und Chat, Events &amp; Teams (mit Konto).</li>
-    <li><b>Geräte</b> und <b>Einstellungen</b>: am Computer links im Menü, am Handy unter <b>⋯ Mehr</b>. Einstellungen: Profil · Fahrt &amp; Ton · Benachrichtigungen &amp; Privatsphäre · App &amp; Daten · Konto · Hilfe. Oben auf jeder Einstellungsseite gibt es eine <b>Suche</b>.</li>
-    <li>Oben rechts: Geräte-Status, Nachrichten, dein <b>Konto-Menü</b> (Konten wechseln, Abmelden) und <b>⚡ Schnellstart</b>.</li>
-    <li>In der Fahrt: unten die Knopfleiste, <b>⚙️ Optionen</b> öffnet Fahransicht und Ton ohne die Fahrt zu verlassen, <b>⋯</b> zeigt „Häufig“ und aufklappbar „Weitere“.</li></ul>`],
+    <li><b>Geräte</b> und <b>Einstellungen</b>: am Computer links im Menü, am Handy unter <b>⋯ Mehr</b>. Einstellungen: Profil · Avatar · Konto · Fahrt · Ton · App &amp; Daten · Mitteilungen &amp; Privatsphäre · Verbindungen · <b>Erweiterte Einstellungen</b> · Hilfe. Oben auf jeder Einstellungsseite gibt es eine <b>Suche</b>.</li>
+    <li>Oben rechts: Geräte-Status, Nachrichten, dein <b>Konto-Menü</b> (Konten wechseln, Abmelden) und <b>⚡ Schnellstart</b>. <b>🚴 Freie Fahrt</b> (Startseite und bei jeder Strecke) fährt bewusst ohne Workout, auch wenn noch eines vorgemerkt ist.</li>
+    <li>In der Fahrt: unten die Knopfleiste, <b>⚙️ Optionen</b> öffnet Fahrt, Ton und Erweitert, ohne die Fahrt zu verlassen, <b>⋯</b> zeigt „Häufig“ und aufklappbar „Weitere“.</li></ul>`],
   ['start', '🚀', 'Erste Schritte', `<ol class="tips">
     <li><b>Profil</b> (Einstellungen › Profil): Name, <b>FTP</b> und Gewicht eintragen. Alle Workout-Watt und Zonen hängen an der FTP. FTP unbekannt? Fahr ein paar Mal – die App schätzt sie und schlägt sie auf der Startseite vor.</li>
     <li><b>Geräte</b> verbinden: Smart-Trainer, Pulsgurt, Trittfrequenz-Sensor, Lenkertasten. Ohne Geräte probierst du alles mit den <b>Demo-Geräten</b> aus.</li>
@@ -25,7 +25,7 @@ const DE = [
     <li>Bekannte Geräte verbindet die App beim Start selbst. <b>Demo-Geräte</b> lassen sich auch während der Fahrt über Mehr › Demo an- und ausschalten; solche Fahrten werden nur gespeichert, wenn du das unter Einstellungen › App erlaubst.</li>
     <li><b>Demo-Modus als Minispiel</b>: Mit Demo-Geräten erscheint links in der Fahrt eine Steuerung – Trittfrequenz und Watt mit − / + (gedrückt halten zählt schnell), 🛑 Bremse halten, 🚀 Sprint, Spur ⬅ ➡. Tastatur: Bild ↑/↓ = Watt, Pos1/Ende = Trittfrequenz.</li></ul>`],
   ['fahren', '🚴', 'Fahren', `<ul class="tips">
-    <li><b>Widerstand</b>: virtuelle Gänge (Gang × Kadenz × Steigung ergibt die Leistung, Schaltbereich unter Fahransicht), Steigung, ERG fix oder Puls-Ziel. Umschalten über den Modus-Knopf.</li>
+    <li><b>Widerstand</b>: virtuelle Gänge (Gang × Kadenz × Steigung ergibt die Leistung, Schaltbereich unter den erweiterten Einstellungen), Steigung, ERG fix oder Puls-Ziel. Umschalten über den Modus-Knopf.</li>
     <li><b>Anzeigen</b>: Watt mit Zonenfarbe und FTP-Ring, Tempo, Strecke, Zeit, Höhenmeter, Puls, Kadenz, Höhenprofil, Karte, Mitfahrerliste. Eine Anzeige <b>lange gedrückt halten</b> hebt sie an – direkt an die neue Stelle ziehen und loslassen (wie Apps auf dem Handy). Mit <b>Anordnen</b> verschiebst, vergrößerst, versteckst und ergänzt du Anzeigen – getrennt für Computer, Handy hochkant und Handy quer.</li>
     <li><b>Karte</b> (Taste K oder Minikarte antippen): zoomen, verschieben und an jede Stelle <b>beamen</b>. Gebeamte Fahrten zählen nicht als Streckenbestzeit.</li>
     <li><b>Kamera</b> (Tasten 1–6, C; 6 = Rückblick nach hinten aufs Feld), <b>Fotomodus</b> (O), Fotos (P) und automatische Fotos an Gipfeln und im Ziel.</li>
@@ -33,13 +33,13 @@ const DE = [
     <li><b>Mehr</b> (⋯): Kamera, Wetter, Musik, Trainingsbuddy, Demo-Geräte, Anordnen, Einführung, Tastenkürzel, Vollbild.</li>
     <li><b>Zum Menü</b> parkt die Fahrt pausiert, „Zurück zur Fahrt“ oder Treten setzt sie fort. Meldungen schließt du mit einmal Antippen.</li></ul>`],
   ['spielen', '🎮', 'Mitfahrer, Rennen und Spielmodi', `<ul class="tips">
-    <li><b>Mitfahrer</b> (Taste N) geben Windschatten (bis 33 % weniger Luftwiderstand) und zählen beim Überholen. Anzahl und Stärke unter Fahransicht.</li>
+    <li><b>Mitfahrer</b> (Taste N) geben Windschatten (bis 33 % weniger Luftwiderstand) und zählen beim Überholen. Stärke unter Fahrt, Anzahl unter „Erweiterte Einstellungen“.</li>
     <li><b>Rennen gegen Bots</b>, <b>Zeitfahren</b> (allein gegen die Uhr) und die <b>Tagesherausforderung</b> (für alle gleich, Serie zählt) startest du auf der Startseite oder bei der Strecke.</li>
     <li><b>Sprints und Gipfel</b> mit Bestzeiten, <b>Zieltore</b> am Ende jedes Intervalls, <b>Power-ups</b> (Taste U) und <b>Sammelglocken</b> für Extra-XP.</li>
     <li><b>Geist</b>: deine Bestfahrt auf dieser Strecke als durchsichtiger Fahrer.</li>
     <li><b>Freunde-Geister</b>: in der Auswertung „👻 Als Geist“ teilt eine Fahrt als Datei oder Code. Freunde öffnen sie unter Fahrten › Importieren › Geist und fahren dann gegen dich (bis zu fünf Geister gleichzeitig, ohne Puls und Watt).</li>
     <li><b>Trainingsbuddy</b> (Mehr › Buddy): fährt locker neben dir her und plaudert ein wenig.</li>    <li><b>🐇 Pace-Partner</b> (⋯ in der Fahrt): eine Gruppe mit festem W/kg zum Mitfahren. <b>🏆 Tour de IndooRado</b> (Online › Events): fünf Etappen pro Woche mit gelbem, rotem und grünem Trikot. <b>👑 Bergkönig:</b> Bestzeit je Anstieg, angezeigt am Fuß des Anstiegs.</li>
-    <li><b>🙋 Gesten</b> an echte Mitfahrer, <b>Wind</b> mit Böen (Fahrt &amp; Ton), <b>🎙️ Sprachsteuerung</b> (⋯ › Weitere › Sprache): Die App hört zu, solange der Knopf leuchtet. Du sprichst einfach einen Befehl, ohne Aktivierungswort: „Pause“ bzw. „weiter“, „schwerer“/„leichter“ (Gang bzw. Intensität), „nächstes Intervall“, „Intervall zurück“, „Foto“, „Kamera“, „Ride On“, „Musik“, „links“/„rechts“. Oben erscheint, was erkannt wurde, oder „nicht verstanden“. Die Erkennung macht der Browser (Chrome/Edge am besten, braucht Internet; Chrome schickt den Ton dazu an Google). In der eingestellten App-Sprache klappt es auch auf Englisch, Spanisch, Französisch, Italienisch und Niederländisch. Tipp: kurze, deutliche Befehle, laute Musik oder Lüfter direkt am Mikrofon stören.</li>
+    <li><b>🙋 Gesten</b> an echte Mitfahrer, <b>Wind</b> mit Böen (Erweiterte Einstellungen), <b>🎙️ Sprachsteuerung</b> (⋯ › Weitere › Sprache): Die App hört zu, solange der Knopf leuchtet. Du sprichst einfach einen Befehl, ohne Aktivierungswort: „Pause“ bzw. „weiter“, „schwerer“/„leichter“ (Gang bzw. Intensität), „nächstes Intervall“, „Intervall zurück“, „Foto“, „Kamera“, „Ride On“, „Musik“, „links“/„rechts“. Oben erscheint, was erkannt wurde, oder „nicht verstanden“. Die Erkennung macht der Browser (Chrome/Edge am besten, braucht Internet; Chrome schickt den Ton dazu an Google). In der eingestellten App-Sprache klappt es auch auf Englisch, Spanisch, Französisch, Italienisch und Niederländisch. Tipp: kurze, deutliche Befehle, laute Musik oder Lüfter direkt am Mikrofon stören.</li>
 </ul>`],
   ['neu', '🌍', 'Weltreise, Bosse, Begleittier und mehr', `<ul class="tips">
     <li><b>🎮 Spielmodi</b> (Startseite oder bei der Strecke): <b>Boss-Kampf</b> in drei Stufen, <b>Ausscheidungsrennen</b> (alle zwei Minuten fliegt der Letzte raus) und <b>Teamzeitfahren</b>. Mit echten Mitfahrern als Art der Gruppenfahrt in der Lobby.</li>
@@ -49,20 +49,20 @@ const DE = [
     <li><b>🗺️ Gebiete</b> (Online › Events &amp; Teams): Teams erobern jede Woche Felder, indem sie die Strecke dazu fahren.</li>
     <li><b>🫀 Ausdauer-Check</b> in der Auswertung: ob dein Puls bei gleicher Leistung wegdriftet.</li>
     <li><b>🧰 Pflege</b> (Fortschritt &amp; Saison): Kette, Reifen und Bremsen nutzen sich ab. Auf Wunsch mit Erinnerungen für dein echtes Rad.</li>
-    <li><b>🎯 Jahresziel</b> auf der Startseite und <b>📖 Jahresrückblick</b> unter Fortschritt, als Bilder zum Teilen.</li>
-    <li><b>🐾 Begleittier</b> (Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter Fahrt &amp; Ton ein.</li></ul>`],
+    <li><b>🎯 Jahresziel</b> auf der Startseite und <b>📖 Jahresrückblick</b> unter Fortschritt (vom 15. Dezember bis 31. Januar), als Bilder zum Teilen.</li>
+    <li><b>🐾 Begleittier</b> (Einstellungen › Avatar) wächst mit euren Kilometern. Jahreszeiten, Anstrengung, Reifenspuren und Zeitlupe stellst du unter „Erweiterte Einstellungen“ ein.</li></ul>`],
   ['training', '🏋️', 'Workouts, Pläne und FTP', `<ul class="tips">
     <li>Workout-Ziele sind Prozent deiner FTP – ändert sich die FTP, passt sich alles an. Jedes Intervall zeigt Kadenz-Ziel und Tipp, ein Countdown piept vor dem Wechsel.</li>
     <li><b>Adaptiv</b>: bricht die Kadenz ein, sinkt der Widerstand kurz; ist der Puls lange am Anschlag, sinkt die Intensität. Mit + und − änderst du die Intensität in 2-%-Schritten.</li>
     <li><b>Workout-Editor</b> und <b>Plan-Editor</b>: eigene Workouts aus Bausteinen, eigene Pläne Woche für Woche. Import von .zwo, .erg, .mrc und Plänen als Text.</li>
     <li><b>Trainingspläne</b> führen Woche für Woche, passen die Intensität an deine Leistung an und zeigen die nächste Einheit auf der Startseite.</li>
     <li><b>FTP-Schätzung</b>: aus deinen besten 20, 10 oder 5 Minuten der letzten 90 Tage. Weicht sie deutlich ab, schlägt die Startseite die neue FTP vor. Genauer ist ein FTP-Test (unter Workouts).</li>
-    <li><b>Empfehlung für heute</b> nach deiner Frische (TSB) und dem Plan.</li>    <li><b>Tagesform</b>: Vor einem Workout fragt die App „Wie fühlst du dich heute?“ – Müde oder Beine schwer senkt die Intensität, Wenig Zeit kürzt das Workout auf 20–60 Minuten (abschaltbar unter Fahrt &amp; Ton).</li>
+    <li><b>Empfehlung für heute</b> nach deiner Frische (TSB) und dem Plan.</li>    <li><b>Tagesform</b>: Vor einem Workout fragt die App „Wie fühlst du dich heute?“ – Müde oder Beine schwer senkt die Intensität, Wenig Zeit kürzt das Workout auf 20–60 Minuten (abschaltbar unter Fahrt).</li>
     <li><b>Export für den Radcomputer</b>: Workout › Export › .fit (Garmin, Wahoo, Hammerhead; Leistung in % FTP). Ganze Pläne als ZIP mit einer FIT-Datei je Einheit.</li>
     <li><b>⏱️ Nach Zeit suchen</b>: Unter Training › Workouts oben deine verfügbare Zeit wählen (20 bis 120 min oder frei). Passende Workouts stehen vorn, andere werden angepasst: ganze Intervall-Wiederholungen fallen weg oder kommen dazu, Ein- und Ausfahren bleiben. Mit „💾 Behalten“ wird die angepasste Fassung ein eigenes Workout.</li>
     <li><b>🎯 Plan für mein Ziel</b> (Training › Pläne): Ziel, Datum, Stunden pro Woche und Schwerpunkt angeben – die App baut den Plan rückwärts mit Grundlage, Aufbau, Spitze, Erholungswochen und lockerer Woche vor dem Ziel.</li>
     <li><b>Wie hart war's?</b> Nach jeder Workout-Fahrt kurz einschätzen – der Plan passt die nächsten Einheiten an. <b>🧬 Fahrertyp</b> unter Fortschritt zeigt Stärken und Schwächen. <b>🍌 Ernährung:</b> Erinnerungen bei langen Fahrten, Verbrauch in der Auswertung.</li>
-    <li><b>Spiel-Extras bei Workouts</b> (Power-ups, Werkstatt-Teile, Wind) sind standardmäßig aus, damit Tempo und Strava-Daten echt bleiben. Einschalten unter Fahrt &amp; Ton.</li>
+    <li><b>Spiel-Extras bei Workouts</b> (Power-ups, Werkstatt-Teile, Wind) sind standardmäßig aus, damit Tempo und Strava-Daten echt bleiben. Einschalten unter „Erweiterte Einstellungen“.</li>
 </ul>`],
   ['strecken', '🗺️', 'Strecken und Baukasten', `<ul class="tips">
     <li>Fast 30 eingebaute Welten von Hügelland bis Weltall, Tiefsee, Lava-Insel, Wolken und Zuckerland. Jede Strecke zeigt ein Vorschaubild.</li>
@@ -70,7 +70,7 @@ const DE = [
     <li><b>🏙️ Echte Gebäude</b> (bei importierten echten Strecken, mit Anmeldung): Häuser, Kirchen und Hallen entlang der Strecke aus OpenStreetMap, in echter Form und Höhe. Laden auf der Seite der Strecke.</li>
     <li><b>GPX und Strava-Routen</b> importieren; auf Wunsch mit <b>echtem Gelände</b> aus einem frei verfügbaren Höhenmodell.</li>
     <li>Einmal die ganze Strecke fahren bringt das <b>Routen-Abzeichen</b> 🏅 (+100 XP).</li>    <li><b>🎬 Videofahrt</b>: Eigene Aufnahme (GoPro, Handy) plus GPX der Ausfahrt laden. Das Video läuft so schnell, wie du trittst, der Widerstand folgt dem Anstieg. Das Video bleibt auf deinem Gerät. Taste V wechselt zwischen Video und 3D-Welt.</li>
-    <li><b>Echte Straßenbilder</b>: Bei eigenen GPX-Strecken zeigt die App Fotos der echten Straße (Mapillary), mit Konto und Einwilligung. Schlüssel unter App &amp; Daten.</li>
+    <li><b>Echte Straßenbilder</b>: Bei eigenen GPX-Strecken zeigt die App Fotos der echten Straße (Mapillary), mit Konto und Einwilligung. Schlüssel unter „Erweiterte Einstellungen“.</li>
 </ul>`],
   ['fortschritt', '🏆', 'Level, Saison und Werkstatt', `<ul class="tips">
     <li><b>XP</b> gibt es für Kilometer, Zeit, Höhenmeter, Gipfel, Sprints, Zieltore, Überholen, Bestwerte, Missionen, Plan-Einheiten und Multiplayer. Level schalten Trikotfarben, Räder, Tiere und Extras im <b>Avatar</b> frei.</li>
@@ -93,7 +93,7 @@ const DE = [
     <li><b>Gruppenanruf</b>: Im Anruffenster mit ➕ weitere Freunde dazuholen, bis zu 4 Personen.</li>
 </ul>`],
   ['ton', '🎵', 'Ton, Musik und Sprachansagen', `<ul class="tips">
-    <li><b>Geräusche</b> (Einstellungen › Fahrt & Ton): Fahrtwind, Reifen, Kette, Natur, Countdown, Fanfaren – jedes mit eigenem Regler. Taste M schaltet alles stumm.</li>
+    <li><b>Geräusche</b> (Einstellungen › Erweiterte Einstellungen): Fahrtwind, Reifen, Kette, Natur, Countdown, Fanfaren – jedes mit eigenem Regler. Taste M schaltet alles stumm.</li>
     <li><b>Musik</b>: zehn Stile (Chill, Lo-Fi, Ambient, Synthwave, House, Drive, Techno, Rock, Drum & Bass, 8-Bit) mit mehreren Stücken. Tempo nach Stil, fest oder <b>im Takt deiner Trittfrequenz</b>. Wird mit Leistung oder Puls intensiver. Nächstes Stück: Taste T oder Mehr › Nächstes Stück. Oder eigene Musikdateien.</li>
     <li><b>Sprachansagen</b>: eine Stimme sagt Intervalle, Anstiege, Gipfelzeiten, Bestleistungen, Runden und Zwischenstände (alle 1, 5 oder 10 km) an – ideal, wenn du nicht auf den Bildschirm schaust. Themen, Stimme und Tempo einstellbar.</li></ul>`],
   ['tasten', '⌨️', 'Tastenkürzel und Barrierefreiheit', `${KEYS}
@@ -103,20 +103,20 @@ const DE = [
     <li>Ohne Konto bleibt <b>alles im Browser</b> dieses Geräts; die App sendet dann nichts ins Internet. Unter Profil gibt es eine Sicherungsdatei zum Herunterladen und Einspielen.</li>
     <li><b>Online-Abgleich</b>: Mit Konto werden Einstellungen und Fahrten zwischen deinen Geräten abgeglichen (verschlüsselt übertragen über HTTPS). Fotos der Fahrten landen nie im Konto, nur in deinem verbundenen NAS oder Cloud-Speicher; die App zeigt Fahrt und Fotos zusammen an.</li>
     <li><b>🔐 Tresor</b> (Konto › Tresor, empfohlen): verschlüsselt deine Online-Daten schon im Browser mit einem eigenen Tresor-Passwort (AES-256). Dann kann sie auch der Server-Betreiber nicht lesen. Passwort gut aufheben – ohne es sind die Online-Daten nicht wiederherstellbar.</li>
-    <li>Alternativ Abgleich über <b>NAS</b>, OneDrive, Google Drive oder Dropbox (Einstellungen › App & Daten).</li>
+    <li>Alternativ Abgleich über <b>NAS</b>, OneDrive, Google Drive oder Dropbox (Einstellungen › Verbindungen).</li>
     <li><b>Strava</b>: „Zu Strava“ in der Auswertung speichert FIT-Datei und Bild und öffnet die Upload-Seite. Mit eigener Strava-API-App (braucht ein Strava-Abo) geht der Upload automatisch. Bisherige Fahrten übernimmst du unter Fahrten › Importieren (FIT, ZIP-Export oder Strava).</li>
     <li><b>Teilen</b>: „📤 Teilen“ erstellt ein schickes Bild mit Karte und Kennzahlen für soziale Netzwerke.</li></ul>`],
   ['handy', '📱', 'Handy und Tablet', `<ul class="tips">
     <li>Auf dem Handy wählt die App automatisch eine kompakte Ansicht. Die Fahrtanzeige passt sich hochkant und quer an, jede Lage hat ihre eigene Anordnung.</li>
-    <li><b>Wischen</b>: Seitlich über die Seite wischen springt zum nächsten bzw. vorherigen Reiter (z. B. Profil → Avatar → Fahrt & Ton).</li>
+    <li><b>Wischen</b>: Seitlich über die Seite wischen springt zum nächsten bzw. vorherigen Reiter (z. B. Workouts → Trainingspläne → Strecken).</li>
     <li>Als App installieren: im Browser-Menü „Zum Startbildschirm hinzufügen“.</li>
     <li><b>Live-Ansicht</b>: Läuft auf einem anderen Gerät deines Kontos eine Fahrt, siehst du sie live auf der Startseite. Pro Konto läuft immer nur eine Fahrt gleichzeitig.</li>    <li><b>👨‍👩‍👧 Familienprofile</b>: Unter Einstellungen › Profil mehrere Personen anlegen, jede mit eigenen Fahrten und Fortschritt. Kinderprofile haben sanften Widerstand, kurze bunte Fahrten und keinen Online-Bereich.</li>
-    <li><b>📺 Fernseher-Modus</b> (App &amp; Daten): große Schrift, Bedienung mit Pfeiltasten der Fernbedienung. Gamepads gehen immer. Das Handy wird mit demselben Konto in der Handy-Ansicht zur Fernbedienung: Pause, Gänge, Kamera, Ride On, Foto, Musik sowie Workout (Intervall zurück/neu/weiter, Intensität ±2 %) und Beenden mit Speichern.</li>
+    <li><b>📺 Fernseher-Modus</b> (Erweiterte Einstellungen): große Schrift, Bedienung mit Pfeiltasten der Fernbedienung. Gamepads gehen immer. Das Handy wird mit demselben Konto in der Handy-Ansicht zur Fernbedienung: Pause, Gänge, Kamera, Ride On, Foto, Musik sowie Workout (Intervall zurück/neu/weiter, Intensität ±2 %) und Beenden mit Speichern.</li>
     <li><b>📡 Auf Fernseher</b> (in der Fahrt unter ⋯, mit Konto): Android und Chrome am PC streamen die große Fahrtanzeige auf Chromecast/Google TV. Fernseher mit Browser (Fire TV, Android TV, Smart-TV): <code>indoorado.de/tv</code> öffnen und den angezeigten Code eingeben. iPhone/iPad: Kontrollzentrum › Bildschirmsynchronisierung zum Apple TV. Der Fernseher zeigt links das Live-Bild deiner Fahrt (3D-Welt bzw. Videofahrt) und rechts die großen Werte; das Bild geht direkt vom Fahrgerät zum Fernseher, am besten im selben WLAN.</li>
-    <li><b>🔔 Erinnerungen</b> (App &amp; Daten): Training des Tages, Serie in Gefahr, Freund fährt los. <b>📅 Kalender:</b> beim aktiven Plan unter Pläne. <b>📲 Als App installieren:</b> Hinweis auf der Startseite oder unter App &amp; Daten.</li>
+    <li><b>🔔 Erinnerungen</b> (Mitteilungen &amp; Privatsphäre): Training des Tages, Serie in Gefahr, Freund fährt los. <b>📅 Kalender:</b> beim aktiven Plan unter Pläne. <b>📲 Als App installieren:</b> Hinweis auf der Startseite oder unter App &amp; Daten.</li>
 </ul>`],
   ['probleme', '🛠️', 'Wenn etwas nicht klappt', `<ul class="tips">
-    <li><b>Ruckelt die Fahrt?</b> Die App senkt die Auflösung selbst. Zusätzlich hilft Einstellungen › Fahrt &amp; Ton › Grafik „Mittel“ oder „Niedrig“.</li>
+    <li><b>Ruckelt die Fahrt?</b> Die App senkt die Auflösung selbst. Zusätzlich hilft Einstellungen › Fahrt › Grafik „Mittel“ oder „Niedrig“.</li>
     <li><b>Gerät wird nicht gefunden?</b> Chrome oder Edge verwenden, Bluetooth am Gerät einschalten, andere Apps (z. B. auf dem Handy) vom Trainer trennen.</li>
     <li><b>Online-Probleme?</b> Einstellungen › Konto › Verbindung prüft Schritt für Schritt Anmeldung, Datenbank und Live-Verbindung. Das <b>Verbindungsprotokoll</b> darunter hält jeden Abriss fest (auch während der Fahrt); der Langzeittest prüft bis zu 2 Stunden lang alle 10 Sekunden.</li>
     <li><b>Neue Version?</b> Die App aktualisiert sich beim nächsten Öffnen. Die Versionsnummer steht unten links im Menü.</li></ul>`],

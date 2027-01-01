@@ -183,7 +183,7 @@ export { APP_VERSION } from '../version.js';
 import { APP_VERSION } from '../version.js';
 // App-Thema und Akzentfarbe sofort anwenden, für den nächsten Start auch in localStorage merken
 export { applyAppTheme }; // liegt in theme.js (klein), damit der App-Start nicht auf diese Seite wartet
-// sec: 'profile' (Fahrer, Trainer, Avatar), 'notify' (Benachrichtigungen, Privatsphäre), 'app' (Darstellung, Grafik, Daten), 'connect' (Strava, Cloud)
+// sec: 'adv' (Seltenes: genaue Fahrerwerte, Bedienung, Technik), 'profile' (Fahrer, Familie), 'notify' (Benachrichtigungen, Privatsphäre), 'app' (Darstellung, Grafik, Daten), 'connect' (Strava, Cloud)
 export async function render(el, params = []) {
   const sec = params[0] || 'profile';
   const u = await usage(), pers = await persist(), lv = levelOf(progress.xp).lv;
@@ -191,27 +191,20 @@ export async function render(el, params = []) {
   const html = {
   profile: `
   <section class="pagehead"><h1>Profil</h1></section>
-  <section class="card avteaser"><div class="row between"><div><h2>🎨 Avatar</h2><p class="small muted">Trikotmuster, Helm, Brille, Bart, Socken, Schuhe und Extras im 3D-Designer.</p></div><a class="btn pri" href="#/avatar">Avatar gestalten</a></div>
-  </section>
-  <section class="card form" id="famCard"></section>
   <section class="grid2">
     <div class="card form"><h2>Fahrer</h2>
       ${F('name', 'Name', 'text', 'maxlength="30"')}
       <div class="grid2 tight">${F('ftp', 'FTP (Watt)', 'number', 'min="50" max="600" inputmode="numeric"')}${F('kg', 'Gewicht (kg)', 'number', 'min="30" max="200" step="0.5" inputmode="decimal"')}</div>
-      <div class="grid2 tight">${F('hrMax', 'Max. Puls', 'number', 'min="120" max="230" inputmode="numeric"')}${F('bike', 'Radgewicht (kg)', 'number', 'min="5" max="25" step="0.5" inputmode="decimal"')}</div>
-      <div class="grid2 tight">${F('age', 'Alter', 'number', 'min="10" max="99" inputmode="numeric"')}<label class="f">Geschlecht (für Kalorien aus dem Puls)<select class="inp" id="sex"><option value="m" ${profile.sex !== 'f' ? 'selected' : ''}>männlich</option><option value="f" ${profile.sex === 'f' ? 'selected' : ''}>weiblich</option></select></label></div>
-      <div class="grid2 tight">${F('hrRest', 'Ruhepuls', 'number', 'min="30" max="100" inputmode="numeric"')}<span></span></div>
-      <label class="f">Sitzposition<select class="inp" id="cda">${[['0.40', 'Aufrecht (CdA 0,40)'], ['0.32', 'Oberlenker (CdA 0,32)'], ['0.28', 'Unterlenker (CdA 0,28)'], ['0.24', 'Zeitfahren (CdA 0,24)']].map(([v, l]) => `<option value="${v}" ${+v === +profile.cda ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <div class="grid2 tight">${F('hrMax', 'Max. Puls', 'number', 'min="120" max="230" inputmode="numeric"')}${F('age', 'Alter', 'number', 'min="10" max="99" inputmode="numeric"')}</div>
+      <label class="f">Geschlecht (für Kalorien aus dem Puls)<select class="inp" id="sex"><option value="m" ${profile.sex !== 'f' ? 'selected' : ''}>männlich</option><option value="f" ${profile.sex === 'f' ? 'selected' : ''}>weiblich</option></select></label>
       <p class="small muted">Leistungszonen: ${[['Z2', .56, .75], ['Z3', .76, .9], ['Z4', .91, 1.05], ['Z5', 1.06, 1.2]].map(([z, a, b]) => `${z} ${Math.round(a * profile.ftp)}–${Math.round(b * profile.ftp)} W`).join(' · ')}</p>
     </div>
-    <div class="card form"><h2>Trainer</h2>
-      <div class="grid2 tight">${F('circ', 'Radumfang (mm)', 'number', 'min="1800" max="2400" inputmode="numeric"', '700×25c: 2105, 700×28c: 2136')}${F('maxW', 'Max. Trainerleistung (W)', 'number', 'min="200" max="2500" inputmode="numeric"', 'Wird beim Verbinden erkannt (z. B. Van Rysel D100: 600 W), mehr unter Geräte')}</div>
-      <p class="small muted">Fahrgefühl, automatische Pause, Fotos und Hinweise stellst du unter <a href="#/ridesettings">Fahransicht</a> ein.</p>
-    </div>
+    <div class="card form" id="famCard"></div>
   </section>
+  <a class="advlink" href="#/advanced"><span>⚙️ Mehr Optionen in den erweiterten Einstellungen</span><i>›</i></a>
 `,
   notify: `
-  <section class="pagehead"><h1>Benachrichtigungen & Privatsphäre</h1></section>
+  <section class="pagehead"><h1>Mitteilungen & Privatsphäre</h1></section>
   <section class="grid2">
     <div class="card form"><h2>Benachrichtigungen</h2>
       <label class="switch"><input type="checkbox" id="remOn" ${profile.reminders === true ? 'checked' : ''}><span></span> <div class="swt"><i style="font-style:normal">🔔 Benachrichtigungen</i><small class="muted">Erinnerungen und Hinweise des Geräts, solange IndooRado geöffnet ist (auch im Hintergrund). Was genau, wählst du darunter.</small></div></label>
@@ -224,25 +217,19 @@ export async function render(el, params = []) {
     <div class="card form" id="privCard"><h2>Privatsphäre</h2><p class="small muted">Wird geladen …</p></div>
   </section>`,
   app: `
-  <section class="pagehead"><h1>App</h1></section>
+  <section class="pagehead"><h1>App & Daten</h1></section>
   <section class="grid2">
     <div class="card form"><h2>Erscheinungsbild</h2>
       <label class="f"><span data-noi18n>🌍 Sprache · Language</span><select class="inp" id="appLang" data-noi18n>${I18N.LANGS.map(([k, n, f]) => `<option value="${k}" ${I18N.lang() === k ? 'selected' : ''}>${f} ${n}</option>`).join('')}</select></label>
       <label class="f">Thema<select class="inp" id="appTheme">${[['dark', 'Dunkel'], ['light', 'Hell'], ['system', 'Wie das Gerät']].map(([v, l]) => `<option value="${v}" ${theme === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <div class="f">Akzentfarbe<div class="swatches" id="appAcc">${['#ff6a3d', '#3fa7f5', '#4fd18b', '#f5c542', '#b06cf0', '#ef4458', '#00c2c7'].map(c => `<button style="background:${c}" data-c="${c}" aria-pressed="${acc === c}" aria-label="Farbe ${c}"></button>`).join('')}</div></div>
-      <p class="small muted">Gilt für Menüs und Seiten. Die Anzeige während der Fahrt hat einen eigenen Stil unter <a href="#/ridesettings">Fahransicht</a>.</p>
-      <p class="small muted">🔔 Benachrichtigungen und Push stellst du unter <a href="#/notify">Einstellungen › Benachrichtigungen</a> ein.</p>
+      <p class="small muted">Gilt für Menüs und Seiten. Die Anzeige während der Fahrt hat einen eigenen Stil unter <a href="#/ridesettings">Fahrt</a>.</p>
       <div class="row" id="instRow" hidden><button class="btn" id="instBtn">📲 IndooRado als App installieren</button></div>
-      <label class="f">Mapillary-Schlüssel für Straßenbilder <span class="muted small">(optional)</span><input class="inp" id="mlyTok" autocomplete="off" spellcheck="false" placeholder="MLY|…" value="${esc(profile.mlyToken || '')}"><small class="muted">Öffentlicher Client-Schlüssel von mapillary.com › Developers (kostenlos). Ohne Eintrag gilt der Schlüssel des Betreibers, falls vorhanden.</small></label>
-      <label class="switch"><input type="checkbox" id="tvMode" ${localStorage.getItem('vvTv') === '1' ? 'checked' : ''}><span></span> <div class="swt"><i style="font-style:normal">📺 Fernseher-Modus <b class="muted small" style="font-weight:400">(nur dieses Gerät)</b></i><small class="muted">Große Schrift, Bedienung mit den Pfeiltasten der Fernbedienung (Enter = auswählen, Zurück = zurück). Gamepads gehen immer: Steuerkreuz, A, B, Start = Pause, LB/RB = Gang, X = Kamera, Y = Ride On. Handy als Fernbedienung: in der Handy-Ansicht mit demselben Konto.</small></div></label>
-      <label class="f">Ansicht der Startseite<select class="inp" id="phoneView">${[['auto', 'Automatisch: auf Handys kompakt'], ['always', 'Immer kompakte Handy-Ansicht'], ['never', 'Immer volle Ansicht']].map(([v, l]) => `<option value="${v}" ${(profile.phoneView || 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <p class="small muted">Die kompakte Ansicht zeigt nächste Fahrt, Woche, Missionen und eine laufende Fahrt, gut lesbar auf dem Handy. Dieses Gerät wird gerade als ${(await import('../app.js')).isPhone() ? '<b>Handy</b>' : '<b>Tablet oder Computer</b>'} erkannt.</p>
       <h2 style="margin-top:18px">Barrierefreiheit</h2>
       <label class="f">Schriftgröße<select class="inp" id="fontScale">${[['0.9', 'Klein (90 %)'], ['1', 'Normal'], ['1.15', 'Groß (115 %)'], ['1.3', 'Sehr groß (130 %)']].map(([v, l]) => `<option value="${v}" ${+v === +(profile.fontScale || 1) ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="switch"><input type="checkbox" id="highContrast" ${profile.highContrast ? 'checked' : ''}><span></span> <div class="swt">Hoher Kontrast<small class="muted">Kräftigere Schrift, deutlichere Ränder und Fokusrahmen</small></div></label>
       <label class="f">Bewegung und Animationen<select class="inp" id="reduceMotion">${[['auto', 'Wie im Gerät eingestellt'], ['on', 'Reduzieren (keine Wackler, weniger Kamerafahrten)'], ['off', 'Alle Animationen']].map(([v, l]) => `<option value="${v}" ${(profile.reduceMotion === true ? 'on' : profile.reduceMotion === false ? 'off' : 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <p class="small muted">Alle Knöpfe sind per Tastatur erreichbar (Tab, Enter). Mit <kbd>?</kbd> siehst du alle Tastenkürzel. Sprachansagen für die Fahrt findest du unter <a href="#/sound">Ton</a>.</p>
-      <p class="small muted">Grafikqualität findest du unter <a href="#/ridesettings">Fahrt &amp; Ton</a>.</p>
     </div>
     <div class="card form"><h2>Daten</h2>
       <p class="small muted">Gespeichert werden Profil, Einstellungen, gekoppelte Geräte und Tastenbelegung, Fahrten mit Fotos, Level, Abzeichen, Missionen, Bestzeiten, Trainingsplan-Fortschritt sowie eigene Strecken, Pläne und Workouts. Die Sicherung enthält alles davon in einer Datei, aber keine Passwörter oder Schlüssel.</p>
@@ -250,17 +237,32 @@ export async function render(el, params = []) {
       <p class="small muted">Belegt: ${u ? (u.usage / 1048576).toFixed(1).replace('.', ',') + ' MB' : 'unbekannt'} · Dauerhafter Speicher: ${pers ? 'ja' : 'nicht bestätigt'}</p>
       <label class="switch"><input type="checkbox" id="bkSec"><span></span> <div class="swt">Anmeldungen mitsichern<small class="muted">Strava, Cloud-Speicher und NAS, mit einem Passwort verschlüsselt. So bist du nach dem Einspielen sofort wieder angemeldet.</small></div></label>
       <div class="row"><button class="btn" id="bk">Sicherung herunterladen</button><label class="btn">Sicherung einspielen<input type="file" id="rs" accept=".json" hidden></label></div>
-      <div class="row"><button class="btn ghost danger" id="wp">🗑 App zurücksetzen</button></div><p class="small muted">Löscht alle Daten der App auf diesem Gerät (Werkseinstellungen). Was in deinem Konto online gespeichert ist, bleibt erhalten.</p>
     </div>
   </section>
   <section class="card form"><h2>Einwilligungen</h2>
     <p class="small muted">Funktionen, die Daten an einen fremden Dienst schicken, fragen vor der ersten Nutzung. Hier siehst du den Stand, kannst Zustimmungen widerrufen oder abgelehnte nachträglich erteilen.</p>
     <div id="cnsList">${(() => { const N = { osm: 'Echte Gebäude (OpenStreetMap / Overpass)', call: 'Videoanrufe (WebRTC, TURN)', mly: 'Echte Straßenbilder (Mapillary)', voice: 'Sprachsteuerung (Spracherkennung des Browsers)' }, c = profile.consents || {}; const no = profile.consentsNo || {}; return Object.keys(N).map(k => c[k] ? `<div class="row between cnsrow"><span>✅ ${N[k]}</span><button class="btn xs ghost" data-revoke="${k}">Widerrufen</button></div>` : `<div class="row between cnsrow"><span>${no[k] ? '🚫' : '⚪'} ${N[k]}${no[k] ? ' <small class="muted">(abgelehnt)</small>' : ''}</span>${k === 'mly' ? `<button class="btn xs" data-grant="${k}">Zustimmen</button>` : '<small class="muted">wird bei der Nutzung gefragt</small>'}</div>`).join(''); })()}</div>
   </section>
-  <section class="card form"><h2>Technik</h2>
+  <a class="advlink" href="#/advanced"><span>⚙️ Mehr Optionen in den erweiterten Einstellungen</span><i>›</i></a>`,
+  adv: `
+  <section class="grid2">
+    <div class="card form"><h2>Fahrer und Trainer genau</h2>
+      <div class="grid2 tight">${F('hrRest', 'Ruhepuls', 'number', 'min="30" max="100" inputmode="numeric"')}${F('bike', 'Radgewicht (kg)', 'number', 'min="5" max="25" step="0.5" inputmode="decimal"')}</div>
+      <label class="f">Sitzposition<select class="inp" id="cda">${[['0.40', 'Aufrecht (CdA 0,40)'], ['0.32', 'Oberlenker (CdA 0,32)'], ['0.28', 'Unterlenker (CdA 0,28)'], ['0.24', 'Zeitfahren (CdA 0,24)']].map(([v, l]) => `<option value="${v}" ${+v === +profile.cda ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <div class="grid2 tight">${F('circ', 'Radumfang (mm)', 'number', 'min="1800" max="2400" inputmode="numeric"', '700×25c: 2105, 700×28c: 2136')}${F('maxW', 'Max. Trainerleistung (W)', 'number', 'min="200" max="2500" inputmode="numeric"', 'Wird beim Verbinden erkannt (z. B. Van Rysel D100: 600 W), mehr unter Geräte')}</div>
+    </div>
+    <div class="card form"><h2>App und Bedienung</h2>
+      <label class="f">Ansicht der Startseite<select class="inp" id="phoneView">${[['auto', 'Automatisch: auf Handys kompakt'], ['always', 'Immer kompakte Handy-Ansicht'], ['never', 'Immer volle Ansicht']].map(([v, l]) => `<option value="${v}" ${(profile.phoneView || 'auto') === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <p class="small muted">Die kompakte Ansicht zeigt nächste Fahrt, Woche, Missionen und eine laufende Fahrt, gut lesbar auf dem Handy. Dieses Gerät wird gerade als ${(await import('../app.js')).isPhone() ? '<b>Handy</b>' : '<b>Tablet oder Computer</b>'} erkannt.</p>
+      <label class="switch"><input type="checkbox" id="tvMode" ${localStorage.getItem('vvTv') === '1' ? 'checked' : ''}><span></span> <div class="swt"><i style="font-style:normal">📺 Fernseher-Modus <b class="muted small" style="font-weight:400">(nur dieses Gerät)</b></i><small class="muted">Große Schrift, Bedienung mit den Pfeiltasten der Fernbedienung (Enter = auswählen, Zurück = zurück). Gamepads gehen immer: Steuerkreuz, A, B, Start = Pause, LB/RB = Gang, X = Kamera, Y = Ride On. Handy als Fernbedienung: in der Handy-Ansicht mit demselben Konto.</small></div></label>
+      <label class="f">Mapillary-Schlüssel für Straßenbilder <span class="muted small">(optional)</span><input class="inp" id="mlyTok" autocomplete="off" spellcheck="false" placeholder="MLY|…" value="${esc(profile.mlyToken || '')}"><small class="muted">Öffentlicher Client-Schlüssel von mapillary.com › Developers (kostenlos). Ohne Eintrag gilt der Schlüssel des Betreibers, falls vorhanden.</small></label>
+    </div>
+    <div class="card form"><h2>Technik</h2>
     <label class="switch"><input type="checkbox" id="saveDemo" ${profile.saveDemo ? 'checked' : ''}><span></span> <div class="swt">Fahrten mit Demo-Geräten speichern<small class="muted">Zum Testen, z. B. des Strava-Uploads. Solche Fahrten zählen dann wie echte Fahrten (XP, Rekorde, Trainingsplan) und sind in der Zusammenfassung als Demo markiert. Danach am besten wieder ausschalten.</small></div></label>
     <p class="small muted"><span id="buildInfo">Version ${esc(APP_VERSION)}</span> · ${navigator.bluetooth ? 'Bluetooth verfügbar' : 'Kein Web-Bluetooth in diesem Browser (Chrome oder Edge nötig)'} · ${location.protocol === 'https:' ? 'Offline-Betrieb aktiv' : 'Offline-Betrieb nur über https'}</p>
     <div class="row"><button class="btn sm" id="onbAgain">Einrichtung erneut starten</button><button class="btn sm" id="appReload" title="Zwischengespeicherte App-Dateien verwerfen und neu laden, Daten bleiben erhalten">App aktualisieren</button></div>
+      <div class="row"><button class="btn ghost danger" id="wp">🗑 App zurücksetzen</button></div><p class="small muted">Löscht alle Daten der App auf diesem Gerät (Werkseinstellungen). Was in deinem Konto online gespeichert ist, bleibt erhalten.</p>
+    </div>
   </section>`,
   connect: `
   <section class="pagehead"><h1>Verbindungen</h1></section>

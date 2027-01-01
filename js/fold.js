@@ -1,22 +1,14 @@
-// Einstellungsseiten übersichtlich: Jede Karte mit Überschrift wird aufklappbar. Beim ersten Besuch sind nur die
-// wichtigsten Karten offen, der Rest ist eingeklappt; was der Nutzer auf- oder zuklappt, merkt sich die App.
+// Lange Seiten (Erweiterte Einstellungen, Geräte): Jede Karte mit Überschrift wird aufklappbar und ist anfangs
+// eingeklappt; was der Nutzer auf- oder zuklappt, merkt sich die App.
 const KEY = 'vvFold';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
 const store = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } };
 // Seite → Kartentitel, die anfangs offen sind (Anfang des Titels genügt)
-export const OPEN = {
-  profile: ['Fahrer', 'Trainer', '🎨 Avatar'],
-  ridesettings: ['Anzeige'],
-  sound: ['Ton', 'Musik'],
-  notify: ['Benachrichtigungen', 'Privatsphäre'],
-  appsettings: ['Erscheinungsbild'],
-  connect: ['Strava', 'Cloud-Speicher'],
-  devices: [],
-};
+export const OPEN = { advanced: [], devices: [] };
 export function foldCards(root, page, openList = OPEN[page] || []) {
   const st = load();
   for (const card of root.querySelectorAll('.card')) {
-    if (card.dataset.fold || card.closest('.modal,.dlg,details.fold')) continue;
+    const box = card.closest('.modal,.dlg,details.fold'); if (card.dataset.fold || box && !box.contains(root)) continue; // Fenster über der Seite auslassen, außer die Seite selbst steht im Fenster
     const first = card.firstElementChild; if (!first) continue;
     const head = first.matches('h2') ? first : first.matches('.row') && first.querySelector(':scope > h2') ? first : null;
     if (!head || card.children.length < 2) continue;

@@ -1009,12 +1009,12 @@ body[data-page="ride"] .netbar { top: auto; bottom: calc(env(safe-area-inset-bot
 .combo + .combo > .pagehead .row:has(a[href="#/ride"]) { display: none; }
 /* Einstellungsseiten: Karten in Spalten stapeln (keine auf gleiche Höhe gestreckten Karten mit Leerraum) */
 @media (min-width: 900px) {
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) .view { display: block; columns: 2 420px; column-gap: 16px; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > * { column-span: all; margin-bottom: 16px; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) { display: contents; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) > *,
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.card { column-span: none; break-inside: avoid; width: 100%; margin: 0 0 16px; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) .view > .combo { display: contents; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) .view { display: block; columns: 2 420px; column-gap: 16px; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > * { column-span: all; margin-bottom: 16px; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) { display: contents; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) > *,
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.card { column-span: none; break-inside: avoid; width: 100%; margin: 0 0 16px; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) .view > .combo { display: contents; }
 }
 /* Sonst: Karten nebeneinander nicht mehr künstlich auf gleiche Höhe ziehen */
 .grid2:not(.tight) { align-items: start; }
@@ -1596,7 +1596,6 @@ html.pwa .fsbtn, html.pwa #tFull { display: none !important; }
 .dmb.brake.on { background: rgba(239,68,88,.75); transform: scale(.97); } .dpb svg { display: block; margin: auto; pointer-events: none; }
 /* Hauptnavigation: am Computer alle Bereiche, am Handy fünf (Geräte und Einstellungen unter „Mehr“) */
 .navmore { display: none; }
-body:not(.isphone) .nav a.mob { display: none; }
 @media (max-width: 900px) {
   .nav a.desk { display: none; }
   .navmore { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex: 1 1 0; min-width: 0; padding: 6px 1px; font: inherit; font-size: 11px; font-weight: 500; color: var(--soft); background: none; border: 0; border-radius: 10px; cursor: pointer; }
@@ -1607,8 +1606,7 @@ body:not(.isphone) .nav a.mob { display: none; }
 .moresheet[hidden] { display: none; }
 @media (min-width: 901px) { .moresheet { display: none !important; } }
 .mshead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-left: 4px; }
-.msgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-@media (max-width: 360px) { .msgrid { grid-template-columns: repeat(3, 1fr); } }
+.msgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .msgrid a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; background: var(--panel2); color: var(--ink); text-align: center; font-size: 11.5px; font-weight: 600; line-height: 1.15; }
 .msgrid a.on { outline: 2px solid var(--acc); outline-offset: -2px; }
 .msgrid .msi { font-size: 22px; line-height: 1; }
@@ -1621,7 +1619,8 @@ body:not(.isphone) .nav a.mob { display: none; }
 .tbpop .tbhd { grid-column: 1 / -1; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .7; padding: 2px 2px 0; color: var(--hudfg, #e6ebf0); }
 .tbpop .tbexp { grid-column: 1 / -1; border: 0; border-radius: 10px; background: rgba(255,255,255,.08); color: var(--hudfg, #e6ebf0); font: inherit; font-size: 12px; font-weight: 600; padding: 8px; cursor: pointer; }
 .tbpop .tbexp:hover { background: rgba(255,255,255,.14); }
-.tbpop .tbtn.tbext { display: none; }
+.tbpop .tbext { display: none; }
+.tbpop.xopen .tbhd.tbext { display: block; margin-top: 4px; }
 .tbpop.xopen .tbtn.tbext { display: flex; }
 /* Startseite: anpassbare Felder */
 .homegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 16px; }
@@ -1873,14 +1872,14 @@ html.kbpage body { padding-bottom: var(--kb, 0px); }
 .mason > * { break-inside: avoid; margin: 0 0 12px; width: 100%; display: inline-block; vertical-align: top; }
 .mason > .card { display: block; }
 @media (min-width: 740px) and (max-width: 899px) {
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) .view { display: block; columns: 2 330px; column-gap: 12px; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > * { column-span: all; margin-bottom: 12px; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) { display: contents; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) > *,
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.card { column-span: none; break-inside: avoid; width: 100%; margin: 0 0 12px; }
-  body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) .view > .combo { display: contents; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) .view { display: block; columns: 2 330px; column-gap: 12px; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > * { column-span: all; margin-bottom: 12px; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) { display: contents; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) > *,
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.card { column-span: none; break-inside: avoid; width: 100%; margin: 0 0 12px; }
+  body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) .view > .combo { display: contents; }
 }
-@media (min-width: 900px) { body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > * , body:is([data-page=ridesettings],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) > * { margin-bottom: 12px; } }
+@media (min-width: 900px) { body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > * , body:is([data-page=ridesettings],[data-page=sound],[data-page=advanced],[data-page=connect],[data-page=profile],[data-page=appsettings],[data-page=account]) :is(.view, .view > .combo) > section.grid2:not(.tight) > * { margin-bottom: 12px; } }
 /* Workout-Karten: Knöpfe in einer Zeile */
 .wcard .row.end { gap: 6px; }
 .wcard .btn.sm { padding: 6px 9px; font-size: 12.5px; white-space: nowrap; }
@@ -2868,3 +2867,16 @@ body.rideload .modal.ridechat .frdlg{background:rgba(18,22,28,.97)}
 /* Baukasten am Handy: lange Namen brechen um statt über die Knöpfe zu laufen */
 .kitli{min-width:0}.kitli>span:nth-child(2){min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:420px){.kitli{grid-template-columns:22px 1fr;gap:0 6px}.kitli .ki{grid-row:span 2}.kitli small{grid-column:2}}
+
+/* Einstellungen: Übersicht mit Gruppen, Zurück-Zeile auf den Unterseiten, Weg zu „Erweitert“ */
+.sethub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px 16px;align-items:start}
+.sethub h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 8px 4px}
+.setlist{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.setlist a{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;color:var(--ink)}
+.setlist a+a{border-top:1px solid var(--line)}.setlist a:hover{background:var(--panel2)}
+.seti{flex:none;width:38px;height:38px;display:grid;place-items:center;font-size:20px;border-radius:11px;background:var(--panel2)}.setlist a:hover .seti{background:var(--panel)}
+.sett{flex:1;min-width:0}.sett b,.sett small{display:block}.sett b{font-size:15.5px}.sett small{color:var(--soft);font-size:12.5px;line-height:1.3}
+.setgo,.advlink i{flex:none;font-style:normal;font-size:22px;line-height:1;color:var(--soft)}
+.subnav.back{border:0;margin-bottom:-4px}.subnav a.setback{padding:8px 10px 8px 0;color:var(--acc)}.setback i{font-style:normal;font-size:20px;line-height:0;vertical-align:-1px}
+.view .advlink{margin-top:4px}.advlink{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;color:var(--ink);font-weight:600}.advlink:hover{border-color:var(--acc)}
+details.accmore>summary{cursor:pointer}details.accmore>.card{margin-top:12px}

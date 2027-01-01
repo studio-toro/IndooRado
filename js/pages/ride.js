@@ -529,10 +529,11 @@ function bindUi() {
   // Mehr-Menü: klappt über der Knopfleiste auf, schließt nach Auswahl oder Tippen daneben
   // „Mehr“-Menü in zwei Gruppen: oben das Häufige, darunter (aufklappbar) alles Weitere
   { const P = $('#tbPop', el), lbl = t => { const h = document.createElement('div'); h.className = 'tbhd'; h.textContent = t; return h; };
-    const first = ['tMap', 'tEnv', 'tSnd', 'tChat', 'tShot', 'tPhoto', 'tLayout', 'tMode', 'tNpc'], rest = ['tMenu', 'tFull', 'tMusic', 'tPace', 'tBuddy', 'tCast', 'tWatch', 'tVoice', 'tEmo', 'tTour', 'tKeys', 'tDemo']; // Häufig: Karte, Wetter, Ton, Foto, Fotomodus, Anordnen, Widerstand, Mitfahrer
+    const first = ['tMap', 'tChat', 'tShot', 'tMode', 'tEnv', 'tSnd'];
+    const rest = [['Ansicht', ['tPhoto', 'tLayout', 'tFull', 'tCast', 'tWatch']], ['Mitfahren', ['tNpc', 'tPace', 'tBuddy', 'tEmo']], ['Sonstiges', ['tMusic', 'tVoice', 'tMenu', 'tTour', 'tKeys', 'tDemo']]];
     const tg = document.createElement('button'); tg.className = 'tbexp'; tg.type = 'button'; tg.setAttribute('aria-expanded', 'false'); tg.innerHTML = '<span>Weitere</span> <b>▾</b>';
     P.prepend(lbl('Häufig')); for (const id of first) { const b = $('#' + id, el); if (b) P.append(b); }
-    P.append(tg); for (const id of rest) { const b = $('#' + id, el); if (b) { b.classList.add('tbext'); P.append(b); } }
+    P.append(tg); for (const [t, ids] of rest) { const h = lbl(t); h.classList.add('tbext'); P.append(h); for (const id of ids) { const b = $('#' + id, el); if (b) { b.classList.add('tbext'); P.append(b); } } }
     for (const b of P.querySelectorAll('.tbtn:not(.tbext)')) if (!first.includes(b.id)) { b.classList.add('tbext'); P.append(b); } // neue Knöpfe landen sicher unter „Weitere“
     let open = false; try { open = localStorage.getItem('vvTbMore') === '1'; } catch (e) { }
     // über das Dokument verdrahtet: die Anzeige wird beim Anordnen umgebaut, direkte Klick-Handler gingen dabei verloren
@@ -773,18 +774,18 @@ function toggleNpcs() {
   if (!S.npcOn) { S.world.npcs.forEach(n => n.rider.root.visible = false); S.draft = 0; }
   updNpcBtn(); flash(S.npcOn ? 'Mitfahrer an' : 'Mitfahrer aus');
 }
-// Einstellungen „Fahransicht“ und „Ton“ als Fenster über der Fahrt (die Fahrt läuft weiter, Änderungen gelten sofort)
+// Einstellungen „Fahrt“, „Ton“ und „Erweitert“ als Fenster über der Fahrt (die Fahrt läuft weiter, Änderungen gelten sofort)
 async function rideSettings(sec = 'view') {
   document.querySelector('.rsdlgw')?.remove();
   const w = document.createElement('div'); w.className = 'modal on rsdlgw';
-  w.innerHTML = `<div class="card dlg rsdlg" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="row between rshead"><div class="seg sm"><button data-sec="view">👁 Fahransicht</button><button data-sec="sound">🔊 Ton</button></div><button class="btn sm ghost" data-x aria-label="Schließen">✕</button></div><div class="rsbody"></div></div>`;
+  w.innerHTML = `<div class="card dlg rsdlg" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="row between rshead"><div class="seg sm"><button data-sec="view">🚴 Fahrt</button><button data-sec="sound">🔊 Ton</button><button data-sec="adv">⚙️ Erweitert</button></div><button class="btn sm ghost" data-x aria-label="Schließen">✕</button></div><div class="rsbody"></div></div>`;
   document.body.appendChild(w);
   const mod = await import('./ridesettings.js'), body = w.querySelector('.rsbody');
-  const show = async k => { w.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === k))); try { mod.leave?.(); } catch (e) { } await mod.render(body, [k, 'live']); body.scrollTop = 0; };
+  const show = async k => { w.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === k))); try { mod.leave?.(); } catch (e) { } await mod.render(body, [k, 'live']); if (k === 'adv') (await import('../fold.js')).foldCards(body, 'advanced'); body.scrollTop = 0; };
   const close = () => { try { mod.leave?.(); } catch (e) { } w.remove(); document.removeEventListener('keydown', escK, true); if (S?.el) updSnd(); };
   const escK = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
   document.addEventListener('keydown', escK, true);
-  w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-x]')) return close(); const b = e.target.closest('[data-sec]'); if (b) show(b.dataset.sec); if (e.target.closest('a[href="#/ride"]')) { e.preventDefault(); close(); } });
+  w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-x]')) return close(); const b = e.target.closest('[data-sec]'); if (b) show(b.dataset.sec); if (e.target.closest('.advlink')) { e.preventDefault(); show('adv'); } if (e.target.closest('a[href="#/ride"]')) { e.preventDefault(); close(); } });
   show(sec);
 }
 // Ride On: Daumen hoch zwischen Fahrern (gibt etwas XP)
@@ -1089,7 +1090,7 @@ async function dayForm(S) {
     <div class="fdwo"><div class="row between"><b>${esc(S.wo.name)}</b><span class="small muted num">${Math.round(tot / 60)} min</span></div><div id="fdProf">${woProfile(S.wo)}</div><div class="small fdeff" id="fdEff">wie geplant</div></div>
     <div class="formgrid" role="radiogroup">${FORMS.filter(f => f[0] !== 'short' || mins.length).map(([k, i, l, d]) => `<button class="formbtn ${k === 'ok' ? 'on' : ''}" role="radio" aria-checked="${k === 'ok'}" data-form="${k}"><span class="fdi" aria-hidden="true">${i}</span><span class="fdl"><b>${l}</b><small>${FORM_TXT[k]}</small></span><em class="fdchip ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${k === 'short' ? 'kürzer' : k === 'legs' ? d + ' %, ohne Spitzen' : d ? (d > 0 ? '+' : '') + d + ' %' : 'wie geplant'}</em></button>`).join('')}</div>
     <div class="formmins" id="formMins" hidden><span class="small muted">Wie viel Zeit hast du?</span><div class="row">${mins.map(m => `<button class="btn sm" data-min="${m}">${m} min</button>`).join('')}</div></div>
-    <div class="fdfoot"><label class="chk small"><input type="checkbox" id="fdNever"> Nicht mehr fragen <span class="muted">(Einstellungen › Fahrt &amp; Ton)</span></label>
+    <div class="fdfoot"><label class="chk small"><input type="checkbox" id="fdNever"> Nicht mehr fragen <span class="muted">(Einstellungen › Fahrt)</span></label>
       <div class="row end"><button class="btn ghost" data-form="skip">Überspringen</button><button class="btn pri" data-go>Los geht’s</button></div></div></div>`;
   document.body.appendChild(wrap);
   let cur = 'ok', curMin = null;
@@ -1112,7 +1113,7 @@ async function dayForm(S) {
     box.innerHTML = `<div class="small muted">⌚ Garmin, letzte Nacht</div>${h}${sg && sg.form !== 'ok' ? `<div class="small fdsug">Vorschlag: <b>${lbl}</b>${sg.why.length ? ' – ' + sg.why.join(', ') : ''}</div>` : ''}`; box.hidden = false;
     if (sg && !touched && sg.form !== 'ok') sel_(sg.form); }).catch(() => { });
   return new Promise(res => {
-    const done = k => { if (wrap.querySelector('#fdNever').checked) { profile.askForm = false; saveProfile(); toast('Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt & Ton', 4000); } wrap.remove(); removeEventListener('keydown', key); if (k && k !== 'skip' && k !== 'ok') applyForm(S, k, curMin); res(); };
+    const done = k => { if (wrap.querySelector('#fdNever').checked) { profile.askForm = false; saveProfile(); toast('Tagesform-Abfrage aus – wieder einschalten unter Einstellungen › Fahrt', 4000); } wrap.remove(); removeEventListener('keydown', key); if (k && k !== 'skip' && k !== 'ok') applyForm(S, k, curMin); res(); };
     const key = e => { if (e.key === 'Escape') done(null); else if (e.key === 'Enter' && !e.target.closest('button,input')) { e.preventDefault(); done(cur); } }; addEventListener('keydown', key);
     wrap.onclick = e => {
       const m = e.target.closest('[data-min]'); if (m) { curMin = +m.dataset.min; wrap.querySelectorAll('[data-min]').forEach(x => x.classList.toggle('pri', x === m)); sel_('short'); return; }

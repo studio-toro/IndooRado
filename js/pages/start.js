@@ -65,7 +65,7 @@ function featuredRoute(r) {
       <p class="small fr-desc">${esc(r.desc || '')}</p>
       <div class="fr-stats num"><span><b>${fmtKm(st.dist)}</b> km</span><span><b>${Math.round(st.asc)}</b> hm</span>${best ? `<span>Bestzeit <b>${fmtDur(best.time)}</b></span>` : ''}</div>
       <div class="fr-prof">${routeSvg(r, 600, 60)}</div>
-      <div class="row"><a class="btn pri" href="#/ride">${ICON.ride} Fahren</a><button class="btn" data-race>🏁 Rennen gegen Bots</button><button class="btn" data-modes>🎮 Spielmodi</button></div></div>
+      <div class="row">${sel.workoutId ? '<a class="btn pri" href="#/ride">🏋️ Mit Workout fahren</a>' : ''}<a class="btn ${sel.workoutId ? '' : 'pri'}" href="#/ride" data-free="${esc(r.id)}" title="Nur diese Strecke fahren, ohne Workout">🚴 Freie Fahrt</a><button class="btn" data-race>🏁 Rennen gegen Bots</button><button class="btn" data-modes>🎮 Spielmodi</button></div></div>
   </section>`;
 }
 // Woche als Kalender: Balken = Trainingsbelastung (TSS) je Tag
@@ -120,8 +120,9 @@ export async function render(el) {
       </button>`; }).join('')}</div>
     <div class="setup">
       <div>
-        <h3 class="sub">Workout</h3>
-        <select id="woSel" class="inp" aria-label="Workout"><option value="">Kein Workout, freie Fahrt</option>${planOpts()}${cats.map(c => `<optgroup label="${esc(c)}">${wos.filter(w => w.cat === c).map(w => `<option value="${esc(w.id)}" ${w.id === sel.workoutId ? 'selected' : ''}>${esc(w.name)} · ${fmtDur(wStats(w).dur)}</option>`).join('')}</optgroup>`).join('')}</select>
+        <h3 class="sub">Art der Fahrt</h3>
+        <div class="seg" id="kindSeg"><button data-kind="free">🚴 Freie Fahrt</button><button data-kind="wo">🏋️ Workout</button></div>
+        <select id="woSel" class="inp" aria-label="Workout" style="margin-top:10px"><option value="">Workout wählen …</option>${planOpts()}${cats.map(c => `<optgroup label="${esc(c)}">${wos.filter(w => w.cat === c).map(w => `<option value="${esc(w.id)}" ${w.id === sel.workoutId ? 'selected' : ''}>${esc(w.name)} · ${fmtDur(wStats(w).dur)}</option>`).join('')}</optgroup>`).join('')}</select>
         <div class="wprev"><canvas id="woPrev"></canvas><div class="small muted" id="woInfo"></div></div>
         <div class="form" style="margin-top:14px">
           <label class="switch"><input type="checkbox" id="optNpc" ${sel.npcs !== false ? 'checked' : ''}><span></span> Mitfahrer auf der Strecke (Windschatten, Überholen)</label>
@@ -184,7 +185,10 @@ export async function render(el) {
   updMode();
   $('#modeSeg', el).onclick = e => { const b = e.target.closest('[data-m]'); if (b) { sel.mode = b.dataset.m; saveSel(); updMode(); } };
   $('#pacerSeg', el).onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; sel.pacer = b.dataset.p === 'buddy' ? 'buddy' : +b.dataset.p; saveSel(); for (const x of $('#pacerSeg', el).children) x.setAttribute('aria-pressed', String(x === b)); };
+  let wantWo = !!sel.workoutId; // „Workout“ angetippt, aber noch keins gewählt
   const updWo = async () => {
+    for (const b of $('#kindSeg', el).children) b.setAttribute('aria-pressed', String((b.dataset.kind === 'wo') === wantWo));
+    $('#woSel', el).hidden = !wantWo; $('#featR', el).innerHTML = featuredRoute(routes.find(r => r.id === sel.routeId) || routes[0]);
     const w = await getWorkout(sel.workoutId);
     const cv = $('#woPrev', el); cv.parentElement.hidden = !w;
     if (w) { drawWorkout(cv, w); const s = wStats(w); $('#woInfo', el).textContent = `${fmtDur(s.dur)} · TSS ${s.tss} · IF ${s.IF.toFixed(2).replace('.', ',')} · ${w.desc || ''}`; }
@@ -192,6 +196,7 @@ export async function render(el) {
   $('#optNpc', el).onchange = e => { sel.npcs = e.target.checked; saveSel(); };
   $('#optGhost', el).onchange = e => { sel.ghost = e.target.checked; saveSel(); };
   $('#optAdapt', el).onchange =e => { sel.adaptive = e.target.checked; saveSel(); };
+  $('#kindSeg', el).onclick = e => { const b = e.target.closest('[data-kind]'); if (!b) return; wantWo = b.dataset.kind === 'wo'; sel.workoutId = wantWo ? $('#woSel', el).value || null : null; saveSel(); updWo(); };
   $('#woSel', el).onchange =e => { sel.workoutId = e.target.value || null; saveSel(); updWo(); };
   updWo();
   // Nächste Plan-Einheit als Mini-Diagramm
