@@ -48,3 +48,5 @@ jobs:
         run: node tests/online.mjs
       - name: Freischaltung und Verbindung zu GTA (nachgebautes Backend)
         run: node tests/gta.mjs
+      - name: GTA-Fernbedienung zwischen zwei Geräten (nachgebautes Backend)
+        run: node tests/gtafern.mjs

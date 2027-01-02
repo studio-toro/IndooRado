@@ -93,6 +93,7 @@ async function open_(O) {
   rch.on('broadcast', { event: 'revoke' }, () => import('./online/devices.js').then(m => m.checkRevoked()).catch(() => { })); // Gerät wurde anderswo abgemeldet
   // Ein anderes Gerät des Kontos meldet sich (z. B. Handy als Fernbedienung geöffnet): sofort den letzten Live-Stand schicken
   rch.on('broadcast', { event: 'hello' }, () => { if (inRide() && lastSent) rch.send({ type: 'broadcast', event: 'live', payload: { ...lastSent, ts: Date.now() } }); });
+  rch.on('broadcast', { event: 'gta' }, ({ payload }) => bus.emit('gtaFern', payload)); // GTA-Fernbedienung (js/gtafern.js)
   rch.on('broadcast', { event: 'ack' }, ({ payload }) => { if (payload?.ok) bus.emit('remoteAck', payload); }); // Absagen älterer App-Stände ignorieren
   // Live-Stand einer Fahrt auf einem anderen Gerät desselben Kontos (sofort, ohne Umweg über den Speicher)
   rch.on('broadcast', { event: 'live' }, ({ payload }) => { if (payload) { lastLive = { ...payload, hist: payload.hist || lastLive?.hist, rx: Date.now() }; bus.emit('liveRt', lastLive); } }); // Verlauf kommt nur alle 5 s mit

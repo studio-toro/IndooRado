@@ -10,7 +10,7 @@ import { rideFromGta } from './importer.js';
 
 export const GTA_ORIGIN = 'http://localhost:47800';
 const V = 1, FULL = 30; // so viele Fahrten gehen mit Sekundenwerten hinüber, ältere nur als Zusammenfassung
-// Zustand: leer | warten | frage | abgleich | uebertragen | fertig | fehler
+// Zustand: leer | warten | frage | abgleich | uebertragen | fertig | fehler | fern (Fenster vermittelt zum Handy, siehe unten)
 export const link = { state: 'leer', text: '', added: 0 };
 let peer = null, running = false;
 const set = (state, text = '') => { link.state = state; link.text = text; bus.emit('gtalink'); };
@@ -28,6 +28,7 @@ export function start() {
   addEventListener('message', async e => {
     const m = e.data; if (e.origin !== GTA_ORIGIN || e.source !== peer || m?.app !== 'indoorado-gta') return;
     if (m.v !== V) { set('fehler', 'Die GTA-Seite und IndooRado haben verschiedene Versionen. Bitte beide aktualisieren.'); return send({ type: 'fehler', text: link.text }); }
+    if (m.type === 'fern') return relay(m);
     if (m.type === 'hallo') {
       hello = m; send({ type: 'da', state: link.state });
       if (['warten', 'fertig'].includes(link.state)) (await allowed()) ? go() : set('frage');
@@ -70,4 +71,26 @@ async function receive(m) {
   let up = true; try { const S = await import('./sync.js'); if (S.sync.online) await S.pushNow(); } catch (e) { up = false; }
   running = false; set('fertig', up ? '' : 'Noch nicht ins Konto hochgeladen, das holt der nächste Abgleich nach.');
   if (up) setTimeout(() => { if (link.state === 'fertig') window.close(); }, 2500);
+}
+
+/* ---------- Handy-Fernbedienung ----------
+   Die GTA-Seite öffnet dafür ein eigenes Fenster, das offen bleibt. Sie meldet sich viermal je Sekunde mit dem, was das Handy
+   anzeigen soll, und bekommt zurück, was dort gedrückt wird. Gelesen wird dabei nichts aus dem Konto, deshalb ohne Erlaubnisfrage. */
+let fern = null, viewT = 0, lastPage = 0;
+async function relay(m) {
+  lastPage = Date.now();
+  if (!fern) {
+    if (running) return; fern = {}; const F = await import('./gtafern.js');
+    fern = new F.Fern(true, d => send({ type: 'handy', ...F.control(d), direkt: fern.direct }), state);
+    setInterval(() => { if (window.opener?.closed !== false) return window.close(); state(); }, 1000);
+  }
+  if (!fern.on) return;
+  const now = Date.now(); if (now - viewT < (fern.direct ? 200 : 900)) return; viewT = now;
+  fern.send({ view: m.view && typeof m.view === 'object' ? m.view : null, game: !!m.game });
+}
+async function state() {
+  const { remote } = await import('./tv.js'), on = !!fern.on, err = on ? '' : remote.err || '';
+  link.handy = on; link.direct = on && fern.direct; link.page = Date.now() - lastPage < 4000;
+  const key = [on, link.direct, link.page, err].join(); if (key !== state.key) { state.key = key; set('fern', err); }
+  send({ type: 'handystand', da: on, direkt: link.direct, fehler: err });
 }

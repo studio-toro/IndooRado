@@ -4,10 +4,20 @@ const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), now = Dat
 export const user = { id: UID, aud: 'authenticated', role: 'authenticated', email: 'test@example.com', app_metadata: {}, user_metadata: {}, created_at: iso(-9e5) };
 const jwt = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: UID, aal: 'aal2', role: 'authenticated', exp: Math.floor(now / 1000) + 86400, amr: [{ method: 'password', timestamp: 1 }] })}.c2ln`;
 export const session = { access_token: jwt, refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: Math.floor(now / 1000) + 86400, user };
+// Echtzeitkanal: gibt Nachrichten an alle anderen Verbindungen mit demselben Kanal weiter (M.hub = new Set() schaltet ihn ein)
+function realtime(M, ws) {
+  const me = { ws, topics: new Set() }; M.hub.add(me); ws.onClose(() => M.hub.delete(me));
+  ws.onMessage(t => {
+    const m = JSON.parse(t), reply = { topic: m.topic, event: 'phx_reply', ref: m.ref, payload: { status: 'ok', response: { postgres_changes: [] } } };
+    if (m.event === 'phx_join') me.topics.add(m.topic); if (m.event === 'phx_leave') me.topics.delete(m.topic);
+    if (['phx_join', 'phx_leave', 'heartbeat'].includes(m.event)) return ws.send(JSON.stringify(reply));
+    if (m.event === 'broadcast') { (M.sent ||= []).push([m.topic, m.payload]); for (const o of M.hub) if (o !== me && o.topics.has(m.topic)) o.ws.send(JSON.stringify({ topic: m.topic, event: 'broadcast', ref: null, payload: m.payload })); }
+  });
+}
 // M: { profile, users, files: Map, patches: [] }. Die Anmeldung gelingt mit jedem Passwort
 export async function mock(ctx, M) {
   await ctx.route('**/online.json', r => r.fulfill({ json: { url: SB, anonKey: 'anon' } }));
-  await ctx.routeWebSocket(/online\.invalid/, () => { });
+  await ctx.routeWebSocket(/online\.invalid/, ws => M.hub ? realtime(M, ws) : undefined);
   await ctx.route(/strava\.com/, r => r.abort());
   await ctx.route(SB + '/**', (r, q) => {
     const u = new URL(q.url()), h = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' }, one = (q.headers().accept || '').includes('vnd.pgrst.object');
