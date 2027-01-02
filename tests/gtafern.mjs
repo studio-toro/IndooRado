@@ -12,11 +12,12 @@ const world = gta => ({ patches: [], hub: new Set(), sent: [], profile: { id: UI
 const device = async (M, opt, rtc) => {
   const ctx = await b.newContext({ serviceWorkers: 'block', ...opt }); ctx.on('page', p => p.on('pageerror', e => errs.push(e.message)));
   await ctx.addInitScript(([s, o, rtc]) => { delete Element.prototype.requestFullscreen; if (!rtc) delete window.RTCPeerConnection; else { window.pcs = []; const R = window.RTCPeerConnection; window.RTCPeerConnection = class extends R { constructor(c) { super(c); pcs.push(this); } }; } if (location.origin !== o) return; localStorage.setItem('vvLang', 'de'); localStorage.setItem('vvRemember', '1'); localStorage.setItem('vv-auth', s); }, [JSON.stringify(session), new URL(BASE).origin, rtc]);
+  await ctx.addInitScript(() => new MutationObserver(() => document.querySelectorAll('.modal.onboard,.tour').forEach(m => m.remove())).observe(document, { childList: true, subtree: true })); // Erststart-Dialog gehört nicht zum Test
   await mock(ctx, M); return ctx;
 };
 const VIEW = { watts: 184, kmh: 27, grade: 3.5, gear: 2, auto: true, ftp: 250, hr: 141, state: 'run', wo: ['Test <img src=x>', '2/5', '230 W', '4', '3:20', '', '', 'links', 'rechts', '400', 'H3H3X5X5'] };
 const PHONE = { viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36' };
-const openPhone = async ctx => { const h = await ctx.newPage(); await h.goto(BASE + '#/gta'); await h.waitForFunction(async () => !!(await import('/js/sync.js')).sync.last, null, { timeout: 20000 }); await h.waitForTimeout(1200); /* neues Gerät: nach dem Erstabgleich zeichnet die App neu */ await h.evaluate(() => document.querySelectorAll('.modal,.tour').forEach(m => m.remove())); await h.click('#gtaRemote', { timeout: 8000 }); await h.waitForSelector('.gtah'); return h; };
+const openPhone = async ctx => { const h = await ctx.newPage(); await h.goto(BASE + '#/gta'); await h.waitForFunction(async () => !!(await import('/js/sync.js')).sync.last, null, { timeout: 20000 }); await h.waitForTimeout(1200); /* neues Gerät: nach dem Erstabgleich zeichnet die App neu */ await h.click('#gtaRemote', { timeout: 8000 }); await h.waitForSelector('.gtah'); return h; };
 
 await Promise.all([true, false].map(async rtc => {
   const way = rtc ? 'direkt: ' : 'über den Server: ', M = world(true), A = await device(M, { viewport: { width: 1200, height: 800 } }, rtc), B = await device(M, PHONE, rtc);
@@ -51,6 +52,8 @@ await Promise.all([true, false].map(async rtc => {
 }));
 // Ohne Freischaltung keine Fernbedienung
 { const M = world(false), A = await device(M, PHONE, true), h = await A.newPage(); await h.goto(BASE + '#/gta'); await until(h, () => location.hash === '#/'); check(!await h.locator('#gtaRemote').count(), 'Ohne Freischaltung keine Fernbedienung'); await A.close(); }
+// Neues Gerät, langsames Netz: Die Online-Einstellung kommt spät. Die Seite muss trotzdem aufgehen statt zur Startseite zu schicken
+{ const M = world(true), A = await device(M, PHONE, true), h = await A.newPage(); await A.route('**/online.json', async r => { await new Promise(f => setTimeout(f, 1500)); await r.fallback(); }); await h.goto(BASE + '#/gta'); check(await h.waitForSelector('#gtaRemote', { timeout: 15000 }).then(() => true, () => false), 'Erster Aufruf bei langsamem Netz führt zur GTA-Seite'); await A.close(); }
 // Ungültige Steuerwerte
 { const A = await b.newContext(), p = await A.newPage(); await p.goto(BASE); const r = await p.evaluate(async () => { const { control } = await import('/js/gtafern.js'); return JSON.stringify([control({ steer: 9, brake: 'x', keys: 99, cmds: ['rm', 'pilot', {}] }), control(null), control({ steer: 'NaN', cmds: 'pilot' })]); }); check(r === '[{"steer":1,"brake":1,"keys":7,"cmds":["pilot"]},{"steer":null,"brake":0,"keys":0,"cmds":[]},{"steer":0,"brake":0,"keys":0,"cmds":[]}]', 'Ungültige Steuerwerte werden verworfen'); await A.close(); }
 check(!errs.length, 'Keine Skriptfehler ' + errs.slice(0, 3));

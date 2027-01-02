@@ -226,6 +226,7 @@ async function route() {
   const need = featOf(k), F = FEAT[need], has = () => document.documentElement.classList.contains(F.cls);
   if (F && !has()) {
     const O = await import('./online/client.js');
+    await O.loadSiteConfig().catch(() => { }); // vorher weiß configured() noch nichts und wir würden zu früh wegschicken
     if (O.configured() && !O.online.ready && O.hasStoredSession()) await new Promise(r => { const o = bus.on('online', () => { o(); r(); }); setTimeout(() => { o(); r(); }, 10000); });
     await window.__featUpd?.();
     // Gespeichertes Profil sagt „nein“? Erst das frische Profil vom Server abwarten, bevor wir wegschicken
